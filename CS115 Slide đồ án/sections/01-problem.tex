@@ -42,7 +42,7 @@
             \textbf{(b)}
         \end{minipage}
         
-        \caption{\textbf{(a)} Đường cong chữ U cổ điển (đánh đổi độ chệch-phương sai); \textbf{(b)} Đường cong \textit{double descent} với lỗi huấn luyện bằng 0 và lỗi kiểm thử tiếp tục giảm sau ngưỡng nội suy\cite{belkin2018}.}
+        \caption{\textbf{(a)} Đường cong chữ U cổ điển (đánh đổi độ chệch-phương sai); \textbf{(b)} Đường cong \textit{double descent} với lỗi huấn luyện bằng 0 và lỗi kiểm thử tiếp tục giảm sau ngưỡng nội suy\cite{belkinReconcilingModernMachine2019}.}
         \label{fig:u-shape}
     \end{figure}
 
@@ -56,8 +56,8 @@
 
 \begin{frame}{Mô hình có quá nhiều tham số}
     \begin{itemize}
-        \item Nhiều mô hình mạng neural sâu (số lượng tham số $\gg$ dữ liệu huấn luyện) có khả năng học tốt là nhờ chúng có thể ghi nhớ dữ liệu huấn luyện. Hệ quả là chúng rất dễ bị \textbf{quá khớp (overfitting)}. \cite{zhang}
-        \item Vì mỗi điểm cực tiểu (kể cả cục bộ lẫn toàn cục) cho ta một mức độ tổng quát hóa mô hình khác nhau \cite{Keskar2017}, nên nếu chỉ đặt mục tiêu tối thiểu hóa hàm mất mát là không đủ để mô hình đạt được mức độ tổng quát hóa mong muốn.
+        \item Nhiều mô hình mạng neural sâu (số lượng tham số $\gg$ dữ liệu huấn luyện) có khả năng học tốt là nhờ chúng có thể ghi nhớ dữ liệu huấn luyện. Hệ quả là chúng rất dễ bị \textbf{quá khớp (overfitting)}. \cite{zhangUnderstandingDeepLearning2017}
+        \item Vì mỗi điểm cực tiểu (kể cả cục bộ lẫn toàn cục) cho ta một mức độ tổng quát hóa mô hình khác nhau \cite{keskarLargeBatchTrainingDeep2017}, nên nếu chỉ đặt mục tiêu tối thiểu hóa hàm mất mát là không đủ để mô hình đạt được mức độ tổng quát hóa mong muốn.
     \end{itemize}
 
     \begin{figure}
