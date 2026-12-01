@@ -1,0 +1,61 @@
+\section{Thuật toán, Bảng biểu \& Hiệu ứng (Animation)}
+% ====================================================================
+
+% --- MẪU 5: THUẬT TOÁN & BẢNG SỐ LIỆU ---
+\begin{frame}{Mẫu 5: Trình bày Thuật toán \& Bảng thực nghiệm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.52\textwidth}
+            \begin{block}{Thuật toán tổng quát}
+                \footnotesize
+                \begin{algorithmic}[1]
+                    \State Khởi tạo tham số phân phối $\bth^{(0)}$, $t \gets 0$
+                    \While{chưa thỏa điều kiện dừng}
+                        \State Sinh mẫu $\bx_1, \dots, \bx_\lambda \sim P_{\bth^{(t)}}$
+                        \State Đánh giá $f(\bx_i)$ và tính trọng số $w_i$
+                        \State Cập nhật $\bth^{(t+1)} \gets \bth^{(t)} + \eta F(\bth^{(t)})^{-1}\widehat{\nabla} J$
+                        \State $t \gets t + 1$
+                    \EndWhile
+                \end{algorithmic}
+            \end{block}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \begin{table}
+                \centering
+                \footnotesize
+                \caption{So sánh hiệu năng mô hình.}
+                \begin{tabular}{lcc}
+                    \toprule
+                    \textbf{Phương pháp} & \textbf{Mean} & \textbf{Std} \\
+                    \midrule
+                    Baseline A           & 0.782         & 0.015 \\
+                    Baseline B           & 0.845         & 0.012 \\
+                    \textbf{Đề xuất}     & \textbf{0.914}& \textbf{0.008} \\
+                    \bottomrule
+                \end{tabular}
+            \end{table}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- MẪU 6: ANIMATION / HIỆN DẦN TỪNG BƯỚC (OVERLAYS) ---
+\begin{frame}{Mẫu 6: Tạo Animation / Hiện từng bước trong Beamer}
+    % Hiệu ứng chuyển trang (chỉ hiện khi mở Full Screen bằng Adobe Reader / pdfpc)
+    \transfade[duration=0.3]
+
+    \textbf{Cách 1: Hiện lần lượt từng gạch đầu dòng với \texttt{<+->} hoặc \texttt{\textbackslash pause}}
+    \begin{itemize}[<+->]
+        \item Ý thứ nhất xuất hiện ở bước 1.
+        \item Ý thứ hai xuất hiện khi bấm chuyển slide (bước 2).
+        \item Ý thứ ba kèm công thức: $\bth^{(t+1)} = \bth^{(t)} - \eta F^{-1}\nabla J(\bth^{(t)})$ (bước 3).
+    \end{itemize}
+
+    \vspace{0.3cm}
+    % Cách 2: Điều khiển chính xác bước xuất hiện và thay thế nội dung tại chỗ
+    \textbf{Cách 2: Thay thế hoặc tô sáng có chọn lọc (\texttt{\textbackslash only}, \texttt{\textbackslash onslide})}
+    \begin{center}
+        \only<1-2>{\fbox{Đang ở bước 1--2: Chưa hiện kết luận cuối.}}
+        \only<3>{\textcolor{red}{\textbf{Bước 3: Kết luận quan trọng xuất hiện đúng lúc thuyết trình!}}}
+    \end{center}
+\end{frame}
+
+% ====================================================================

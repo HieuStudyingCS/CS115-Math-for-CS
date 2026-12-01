@@ -1,0 +1,84 @@
+\section{Đặt vấn đề}
+\begin{frame}{Mô hình tổng quát hóa}
+    \begin{itemize}
+        \item Dữ liệu huấn luyện $\mathcal{S} = \{(x_i, y_i)\}_{i=1}^n$ được lấy mẫu \textbf{i.i.d} từ phân phối chưa biết $\mathcal{D}$.
+        \item Lỗi huấn luyện $L_\mathcal{S} = \frac{1}{n}\sum_{i=1}^n \ell(w, x_i, y_i)$ - phản ánh khả năng dự đoán của mô hình trên tập dữ liệu huấn luyện $\mathcal{S}$ (memorizing aspect).
+        \item Lỗi tổng quát hóa $L_\mathcal{D}(w) = \underset{(x, y)\sim \mathcal{D}}{\mathbb{E}}\left[\ell(w, x, y)\right]$ - phản ánh khả năng dự đoán của mô hình trên dữ liệu chưa từng thấy (generalization aspect).
+        \item Dự đoán tốt trên dữ liệu huấn luyện ($L_\mathcal{S} \approx 0$) chỉ là điều kiện cần, một mô hình tốt phải đáp ứng thêm  $L_\mathcal{D} \approx L_\mathcal{S}$ (hay $\vert{}L_\mathcal{D} - L_\mathcal{S}\vert{}$ nhỏ).
+        \item Nếu xét trên lĩnh vực Deep learning nói chung hay Deep Neural Networks nói riêng bài toán này khó giải quyết hơn rất nhiều.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Tổng quát hóa \& Đánh đổi Bias-Variance}
+    \begin{itemize}
+        \item Phân rã Bias-Variance ta thu được, $L_\mathcal{D}(w) = \text{Bias}^2+\text{Variance} + \sigma^2$. 
+    \end{itemize}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.4\linewidth]{figures/bias variance tradeoff/u-shaped.pdf}
+        \caption{Mối liên hệ giữa độ phức tạp mô hình, độ chệch, phương sai và lỗi mô hình}
+        \label{fig:model_complexity_bias_variance}
+    \end{figure}
+
+    \begin{itemize}
+        \item Muốn tổng quát hóa tốt ta cần 
+        \item Lý thuyết này đúng trên các mô hình máy học cổ điển, nhưng lại không thể giải thích được vì sao các mô hình hàng tỷ tham số trong deep learning vẫn có thể tổng quát hóa tốt.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Double Descent}
+    \begin{figure}
+        \centering
+        \setbeamerfont{caption}{size=\scriptsize}
+        
+        \begin{minipage}[b]{0.37\textwidth}
+            \centering
+            \includegraphics[height=3.4cm, width=\linewidth, keepaspectratio]{figures/bias variance tradeoff/u-shaped.pdf}\\[4pt]
+            \textbf{(a)}
+        \end{minipage}\hfill
+        \begin{minipage}[b]{0.59\textwidth}
+            \centering
+            \includegraphics[height=3.4cm, width=\linewidth, keepaspectratio]{figures/bias variance tradeoff/doubledescent.pdf}\\[4pt]
+            \textbf{(b)}
+        \end{minipage}
+        
+        \caption{\textbf{(a)} Đường cong chữ U cổ điển (đánh đổi độ chệch-phương sai); \textbf{(b)} Đường cong \textit{double descent} với lỗi huấn luyện bằng 0 và lỗi kiểm thử tiếp tục giảm sau ngưỡng nội suy\cite{belkin2018}.}
+        \label{fig:u-shape}
+    \end{figure}
+
+    \begin{itemize}
+        \item Double Descent 
+    \end{itemize}
+
+    
+\end{frame}
+
+
+\begin{frame}{Mô hình có quá nhiều tham số}
+    \begin{itemize}
+        \item Nhiều mô hình mạng neural sâu (số lượng tham số $\gg$ dữ liệu huấn luyện) có khả năng học tốt là nhờ chúng có thể ghi nhớ dữ liệu huấn luyện. Hệ quả là chúng rất dễ bị \textbf{quá khớp (overfitting)}. \cite{zhang}
+        \item Vì mỗi điểm cực tiểu (kể cả cục bộ lẫn toàn cục) cho ta một mức độ tổng quát hóa mô hình khác nhau \cite{Keskar2017}, nên nếu chỉ đặt mục tiêu tối thiểu hóa hàm mất mát là không đủ để mô hình đạt được mức độ tổng quát hóa mong muốn.
+    \end{itemize}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.25\linewidth]{figures/loss landscape/no_sam.png}
+        \caption{Bề mặt hàm mất mát trên tập huấn luyện của mô hình mạng neural sâu - hàm không lồi (nhiều cực trị và điểm yên ngựa).}
+        \label{fig:no_sam}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Các hướng tiếp cận khác}
+    \begin{itemize}
+        \item Có nhiều hướng tiếp cận để giải quyết bài toán này có thể kể tới như:
+        \begin{itemize}
+            \item Điều chuẩn kiến trúc/dữ liệu (Dropout, Weight Decay, AutoAugment, Mixup): Phụ thuộc vào bài toán/kiến trúc, không tác động trực tiếp vào hình học bề mặt loss.
+            \item Thay đổi bộ tối ưu (SGD, Adam, RMSProp): Mối liên hệ với tổng quát hóa vẫn mang tính kinh nghiệm, khó kiểm soát trực tiếp.
+            \item Tìm cực tiểu phẳng trước SAM (MDL, Entropy-SGD, SWA): Thước đo độ sắc nhọn khó tính toán và khó lấy đạo hàm trực tiếp $\implies$ khó mở rộng (scale).
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{}
+    
+\end{frame}

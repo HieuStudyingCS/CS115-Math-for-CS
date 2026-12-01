@@ -1,0 +1,144 @@
+\section{Ý tưởng}
+\begin{frame}{Mở đầu}
+    \begin{figure}[htp]
+    \flushright
+    \centering
+    \resizebox{0.5\textwidth}{!}
+    {\begin{tikzpicture}
+    \draw[step=1cm,gray,very thin,dotted] (-3,0) grid (6,4);
+    \draw (0,0) parabola (4.5,4);
+    \draw (0,0) parabola (-3,4);
+    \draw (5,0) parabola (4.5,4);
+    \draw (5,0) parabola (5.5,4);
+    \draw[red,dashed] (0.5,0) parabola (5.0,4);
+    \draw[red,dashed] (0.5,0) parabola (-2.5,4);
+    \draw[red,dashed] (5.5,0) parabola (5.,4);
+    \draw[red,dashed] (5.5,0) parabola (6.0,4);
+    \filldraw[black] (0,0) circle (1pt) node[anchor=north west] {Flat Minimum};
+    \filldraw[black] (5,0) circle (1pt) node[anchor=north west] {Sharp Minimum};
+    \filldraw[black] (5.5,4) circle(1pt) node[anchor=south east] {Training Function};
+    \filldraw[red] (6,4) circle(1pt) node[anchor=north west] {Testing Function};
+    \filldraw[black] (-3,2) circle(0pt) node[anchor=east] {$f(x)$};
+    \filldraw[black] (-2,0) circle(0pt) node[anchor=north  west] {$x$};
+    \end{tikzpicture}}
+    \end{figure}
+    
+\end{frame}
+
+\begin{frame}{Cơ sở hình thành ý tưởng}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{itemize}
+                \item SGD (Stochastic Gradient Descent) tối ưu mô hình bằng cách cập nhật tham số ngược chiều gradient nhằm đưa hàm loss huấn luyện về các điểm cực tiểu. 
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{figure}
+                \centering
+
+                \includegraphics[width=1\linewidth]{figures/Định lý 1/convexs.png}
+            \end{figure}
+        \end{column}
+    \end{columns}
+\end{frame}
+\begin{frame}{Cơ sở hình thành ý tưởng}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{itemize}
+                \item SGD (Stochastic Gradient Descent) tối ưu mô hình bằng cách cập nhật tham số ngược chiều gradient nhằm đưa hàm loss huấn luyện về các điểm cực tiểu. 
+                \item Trong thực tế, bề mặt của hàm loss chứa nhiều đáy nhọn (sharp minima). SGD dễ hội tụ vào các đáy nhọn từ đó làm cho hàm loss tăng cao trên mẫu dữ liệu mới.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{figure}
+                \centering
+
+                \includegraphics[width=1\linewidth]{figures/Định lý 1/non-convex.png}
+            \end{figure}
+        \end{column}
+    \end{columns}
+\end{frame}
+\begin{frame}{Ý tưởng SAM}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{itemize}
+                \item Để hạn chế các mô hình rơi vào các đáy nhọn, SAM (Sharpness-Aware Minimization) hướng về các cực tiểu phẳng (flat minima) từ đó cải thiện khả năng tổng quát hóa của mô hình.
+                \item Điểm đặc biệt ở SAM, thay vì tối thiểu hóa hàm loss tại điểm trọng số $w$, SAM đồng thời tối thiểu hóa giá trị loss lớn nhất trong vùng bán kính xung quanh $w$, điều này đảm bảo rằng mọi điểm lân cận đều có loss thấp.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{figure}
+                \centering
+
+                \includegraphics[width=1\linewidth]{figures/Định lý 1/YtuongSAM.png}
+            \end{figure}
+        \end{column}
+    \end{columns}
+\end{frame}
+\begin{frame}{Định lý 1}
+    \begin{block}{Phát biểu}
+        Đối với bất kỳ $\rho > 0$ nào, với xác suất cao trên tập huấn luyện $S$ được tạo từ phân phối $\mathcal{D}$:
+        \[
+            L_{\mathcal{D}}(w) \le \max_{\|\boldsymbol{\epsilon}\|_2 \le \rho} L_S(w + \boldsymbol{\epsilon}) + h\left(\frac{\|w\|_2^2}{\rho^2}\right)
+        \]
+    \end{block}
+
+    \begin{alertblock}{Kí hiệu}
+        \begin{itemize}
+            \item $w$: vector trọng số ; $\rho > 0$: bán kính vùng lân cận.
+            \item $\mathcal{D}, S$: phân phối dữ liệu thực tế và tập dữ liệu huấn luyện.
+            \item $L_{\mathcal{D}}(w), L_S(w)$: hàm mất mát trên phân phối thực tế $\mathcal{D}$ và tập huấn luyện $S$.
+            \item $\boldsymbol{\epsilon}$: vector nhiễu tác động lên trọng số.
+            \item $h: \mathbb{R}_+ \to \mathbb{R}_+$: hàm đồng biến chặt đóng vai trò thành phần phạt.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+\begin{frame}{Phân rã Định lý 1}
+    \centering
+    \small
+    Thêm bớt $L_S(w)$ vào bất đẳng thức ở Định lý 1 để tách thành 3 thành phần để dễ hình dung về phần sai số tăng thêm trong vùng bán kính:
+    \[
+        L_{\mathcal{D}}(w) \le
+        \underbrace{\left[\max_{\|\boldsymbol{\epsilon}\|_2 \le \rho} L_S(w + \boldsymbol{\epsilon}) - L_S(w)\right]}_{\text{Độ nhọn (Sharpness)}}
+        + \underbrace{L_S(w)}_{\text{Lỗi huấn luyện}}
+        + \underbrace{h\left(\frac{\|w\|_2^2}{\rho^2}\right)}_{\text{Phạt trọng số}}
+    \]
+
+    \vspace{0.25cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.32\textwidth}
+            \centering
+            \structure{\textbf{Độ nhọn (Sharpness)}}
+            \includegraphics[width=1\linewidth]{figures/Định lý 1/YtuongSAM.png}
+            \vspace{0.15cm}
+            \footnotesize
+        \end{column}
+
+        \begin{column}{0.32\textwidth}
+            \centering
+            \structure{\textbf{Lỗi huấn luyện}}
+            \includegraphics[width=1\linewidth]{figures/Định lý 1/YtuongSAM.png}
+            \vspace{0.15cm}
+            \footnotesize
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \centering
+            \structure{\textbf{Phạt trọng số}}
+            \includegraphics[width=1\linewidth]{figures/Định lý 1/YtuongSAM.png}
+            \vspace{0.15cm}
+            \footnotesize
+        \end{column}
+    \end{columns}
+\end{frame}
+\begin{frame}{Bài toán cần giải}
+    \small
+    \begin{itemize}
+        \item Ta không thể tìm trực tiếp $w$ để làm nhỏ $L_{\mathcal{D}}(w)$. Thay vào đó, vì $L_{\mathcal{D}}(w)$ bị chặn trên bởi $\max_{\|\boldsymbol{\epsilon}\|_2 \le \rho} L_S(w + \boldsymbol{\epsilon}) + h\left(\frac{\|w\|_2^2}{\rho^2}\right)$, ta chuyển sang tìm $w$ sao cho $\max_{\|\boldsymbol{\epsilon}\|_2 \le \rho} L_S(w + \boldsymbol{\epsilon}) + h\left(\frac{\|w\|_2^2}{\rho^2}\right)$ đạt nhỏ $\implies L_{\mathcal{D}}(w)$ cũng nhỏ theo.
+        \vspace{0.2cm}
+        \item Ở phần định lý này, $h\left(\frac{\|w\|_2^2}{\rho^2}\right)$ được thay bằng $\lambda \|w\|_2^2$ theo dạng \textit{weight decay} quen thuộc:
+        \[
+            \min_{w} \max_{\|\boldsymbol{\epsilon}\|_2 \le \rho} L_S(w + \boldsymbol{\epsilon}) + \lambda \|w\|_2^2, \quad \text{với } L_S^{\text{SAM}}(w) = \max_{\|\boldsymbol{\epsilon}\|_2 \le \rho} L_S(w + \boldsymbol{\epsilon}).
+        \]
+        $L_S^{\text{SAM}}(w)$: lỗi tệ nhất xung quanh $w$.
+    \end{itemize}
+\end{frame}
