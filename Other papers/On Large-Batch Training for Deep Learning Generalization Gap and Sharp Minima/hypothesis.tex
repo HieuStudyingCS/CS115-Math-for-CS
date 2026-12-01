@@ -1,0 +1,283 @@
+\section{Drawbacks of Large-Batch Methods}
+\label{sec:hypothesis}
+%In this section, we describe our hypothesis in detail and also summarize numerical experiments aimed at ratifying the conjecture.  
+\subsection{Our Main Observation}
+As mentioned in Section \ref{sec:introduction},  practitioners have observed a generalization gap when using large-batch methods for training deep learning models. Interestingly, this is despite the fact that large-batch methods usually yield a similar value of the training function as small-batch methods. One may put forth the following as possible causes for this phenomenon: (i) LB methods over-fit the model; (ii) LB methods are attracted to saddle points; (iii) LB methods lack the \textit{explorative} properties of SB methods and tend to zoom-in on the minimizer closest to the initial point; (iv) SB and LB methods converge to qualitatively different minimizers with differing generalization properties.
+%, (iv) a minimum number of iterations are necessary for good generalization for an objective function as complex as deep neural networks and due to their computational cost, one cannot perform as many iterations as in a SB method, and (v) LB methods converge to saddle points. 
+The data presented in this paper  supports the last two conjectures.
+%\footnote{We cite personal communication with Yann LeCun for these conjectures.}.
+
+%\begin{figure}
+%    \centering
+%    \label{fig:baseline}
+%    \dummyfig{Baselining Plot} 
+%    \caption{BaseLine Experiment}
+%\end{figure}
+
+The main observation of this paper is as follows:
+
+\begin{framed}
+The lack of generalization ability is due to the fact that large-batch methods tend to converge to \textit{sharp minimizers} of the training function.  These minimizers are characterized by a significant number of large positive eigenvalues in $\nabla^2 f(x)$,  and tend to generalize less well. In contrast, small-batch methods converge to \textit{flat minimizers} characterized by having numerous small  eigenvalues of $\nabla^2 f(x)$. We have observed that the loss function landscape of deep neural networks is such that large-batch methods are  attracted to regions with sharp minimizers and that, unlike small-batch methods, are unable to escape basins of attraction of these minimizers.
+\end{framed}
+
+The concept of sharp and flat minimizers have been discussed  in the statistics and machine learning literature. \citep{hochreiter1997flat} (informally) define a flat minimizer $\bar x$ as one for which the function varies slowly in a relatively large neighborhood of $\bar x$. In contrast, a sharp minimizer $\hat x$ is such that the function increases rapidly in a small neighborhood of $\hat x$.  A flat minimum can be described with low precision, whereas a sharp minimum requires high precision. The large sensitivity of the training function  at a sharp minimizer negatively impacts the ability of the trained model to generalize on new data; see Figure \ref{fig:cartoon} for a hypothetical illustration. This can be explained through the lens of  the minimum description length (MDL) theory, which states that statistical models that require fewer bits to describe (i.e., are of low complexity) generalize better \citep{rissanen1983universal}. Since flat minimizers can be specified with lower precision than to sharp minimizers, they tend to have better generalization performance. Alternative explanations are proffered through the Bayesian view of  learning \citep{mackay1992practical}, and  through the lens of free Gibbs energy; see e.g. \cite{entropy-sgd}.
+%If the training and the testing data differ significantly, a sharp minimizer of the training loss function can correspond to a large value of the testing loss owing to the sharpness of both functions.
+%In \citep{hardt2015train}, the authors show that for pure-SGD (i.e., with $|B_k|=1$ for all $k$), the solution is stable in terms of the uniform stability notion of \citep{bousquet2002stability}, thus implying generalization. This is true irrespective of the sampling order, and also when employed for a finite number of passes over the data set. Further, the authors state that they were unable to prove any reasonable form of stability for large-batch gradient descent, and that lower bounds for this approach are necessary before ruling its viability for non-convex machine learning.
+%The sharpness of a minimizer can be best characterized by the magnitude of the eigenvalues of $\nabla^2 f(x)$, however, given the prohibitive cost of computation in large deep learning applications, we propose a heuristic metric which is computationally feasible, even for large networks. The underlying idea is to search for the worst-case loss function value in a small vicinity of the current solution; we discuss this metric in detail in Section \ref{sec:sharpness-tables}.  
+%We emphasize again that, for our purposes, we ignore the computational cost of the two regimes. The purpose of this section is not to answer the question \textit{What is the cost--accuracy trade-off for SB and LB methods?} but rather \textit{Why does using gradient information from more points (and in turn, spending more computational effort) hurt generalization?}
+
+\begin{figure}[htp]
+\flushright
+\begin{tikzpicture}
+\draw[step=1cm,gray,very thin,dotted] (-3,0) grid (6,4);
+\draw (0,0) parabola (4.5,4);
+\draw (0,0) parabola (-3,4);
+\draw (5,0) parabola (4.5,4);
+\draw (5,0) parabola (5.5,4);
+\draw[red,dashed] (0.5,0) parabola (5.0,4);
+\draw[red,dashed] (0.5,0) parabola (-2.5,4);
+\draw[red,dashed] (5.5,0) parabola (5.,4);
+\draw[red,dashed] (5.5,0) parabola (6.0,4);
+\filldraw[black] (0,0) circle (1pt) node[anchor=north west] {Flat Minimum};
+\filldraw[black] (5,0) circle (1pt) node[anchor=north west] {Sharp Minimum};
+\filldraw[black] (5.5,4) circle(1pt) node[anchor=south east] {Training Function};
+\filldraw[red] (6,4) circle(1pt) node[anchor=north west] {Testing Function};
+\filldraw[black] (-3,2) circle(0pt) node[anchor=east] {$f(x)$};
+%\filldraw[black] (-2,0) circle(0pt) node[anchor=north  west] {$x$};
+\end{tikzpicture}
+\caption{A Conceptual Sketch of Flat and Sharp Minima. The Y-axis indicates value of the loss function and the X-axis the variables (parameters) \label{fig:cartoon}}
+\end{figure}
+
+
+\subsection{Numerical Experiments}
+\label{sec:evidence}
+In this section, we present numerical results to support the observations made above. To this end, we make use of the visualization technique employed by \citep{goodfellow2014qualitatively} and a proposed heuristic metric of sharpness (Equation \eqref{eqn:sharpness}).
+We consider 6 multi-class classification network configurations for our experiments; they are described in Table \ref{table:configs}. The details about the data sets and network configurations are presented in Appendices \ref{app:data} and \ref{app:arch} respectively. As is common for such problems, we use the mean cross entropy loss as the objective function $f$. 
+
+\begin{table}[htp]
+    
+    \caption{Network Configurations\label{table:configs}}
+    \centering
+    \begin{tabular}{l|l|l|l}
+    Name & Network Type    & Architecture & Data set  \\ \hline
+    $F_1$            & Fully Connected & Section \ref{sec:f1}             & MNIST \citep{lecun1998gradient}   \\
+    $F_2$            & Fully Connected & Section \ref{sec:f2}            & TIMIT \citep{garofolo1993timit}   \\
+    $C_1$            & (Shallow) Convolutional & Section \ref{sec:c1c3}            & CIFAR-10 \citep{krizhevsky2009learning} \\
+    $C_2$            & (Deep) Convolutional   & Section \ref{sec:c2c4}           & CIFAR-10    \\
+    $C_3$            & (Shallow) Convolutional   & Section \ref{sec:c1c3}            & CIFAR-100 \citep{krizhevsky2009learning}\\
+    $C_4$            & (Deep) Convolutional   & Section \ref{sec:c2c4}            & CIFAR-100 \\
+    \end{tabular}
+\end{table}
+
+The networks were chosen to exemplify popular configurations used in practice like AlexNet \citep{krizhevsky2012imagenet} and VGGNet \citep{simonyan2014very}. Results on other networks and using other initialization strategies, activation functions, and data sets showed similar behavior. Since the goal of our work is not to achieve state-of-the-art accuracy or time-to-solution on these tasks but rather to characterize the \textit{nature} of the minima for LB and SB methods, we only describe the final testing accuracy in the main paper and ignore convergence trends.
+
+For all experiments, we used $10\%$ of the training data as batch size for the large-batch experiments and $256$ data points for small-batch experiments. We used the ADAM optimizer for both regimes. Experiments with other optimizers for the large-batch experiments, including ADAGRAD \citep{duchi2011adaptive}, SGD \citep{sutskever2013importance} and adaQN \citep{keskar2015adaqn}, led to similar results. All experiments were conducted $5$ times from different (uniformly distributed random) starting points and we report both mean and standard-deviation of measured quantities. 
+The baseline performance for our setup is presented Table \ref{table:baseline}. From this, we can observe that on all networks, both approaches led to high training accuracy but there is a significant difference in the generalization performance. The networks were trained, without any budget or limits, until the loss function ceased to improve. 
+
+
+\begin{table}[htp]
+\caption{Performance of small-batch (SB) and large-batch (LB) variants of ADAM on the 6 networks listed in Table \ref{table:configs} \label{table:baseline}}
+\centering
+    \begin{tabular}{l|l|l|l|l}
+    ~ & \multicolumn{2}{|c|}{Training Accuracy} & \multicolumn{2}{|c}{Testing Accuracy} \\ 
+    Name & SB & LB  & SB  & LB  \\ \hline    
+    $F_1$            & $99.66\% \pm 0.05\%$                            & $99.92\% \pm 0.01\%$                      & $98.03\% \pm 0.07\%$                           & $97.81\% \pm 0.07\%$                       \\
+    $F_2$            & $99.99\% \pm 0.03\%$                            & $98.35\% \pm 2.08\%$                       & $64.02\% \pm 0.2\%	$                          &                 $59.45\% \pm 1.05\%$       \\
+    $C_1$            & $99.89\% \pm 0.02\%$                            & $99.66\% \pm 0.2\%$                       & $80.04\% \pm 0.12\%$                           & $77.26\% \pm 0.42\%$                      \\
+    $C_2$            & $99.99\% \pm 0.04\%$                            & $99.99\% \pm 0.01\%$                       & $89.24\% \pm 0.12\%$                           & $87.26\% \pm 0.07\%$                      \\
+    $C_3$            & $99.56\% \pm 0.44\%$                            & $99.88\% \pm 0.30\%$                       & $49.58\% \pm 0.39\%$                           &               $46.45\% \pm 0.43\%$        \\
+    $C_4$            & $99.10\% \pm 1.23\%$                            & $99.57\% \pm 1.84\% $                       & $63.08\% \pm 0.5\%$                           & $57.81\% \pm 0.17\%$                      \\
+\end{tabular}
+\end{table}
+
+We emphasize that the generalization gap is not due to \textit{over-fitting} or \textit{over-training} as commonly observed in statistics. This phenomenon manifest themselves in the form of a testing accuracy curve that, at a certain iterate peaks, and then decays due to the model learning idiosyncrasies of the training data. This is not what we observe in our experiments; see Figure \ref{fig:not-overfitting} for the training--testing curve of the $F_2$ and $C_1$ networks, which are representative of the rest. As such, early-stopping heuristics aimed at preventing models from over-fitting would not help reduce the generalization gap. The difference between the \textit{training and testing} accuracies for the networks is due to the specific choice of the network (e.g. AlexNet, VGGNet etc.) and is not the focus of this study. Rather, our goal is to study the source of the testing performance disparity of the two regimes, SB and LB, on a given network model.
+
+
+\begin{figure}[htp] % "[t!]" placement specifier just for this example
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/NotOverfit-F2.pdf}
+\caption{Network $F_2$} \label{fig:not-overfit-1a}
+\end{subfigure}\hspace*{\fill}
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/NotOverfit-C1.pdf}
+\caption{Network $C_1$} \label{fig:not-overfit-1b}
+\end{subfigure}
+\caption{Training and testing accuracy for SB and LB methods as a function of epochs.} \label{fig:not-overfitting}
+\end{figure}
+
+
+\subsubsection{Parametric Plots}
+We first present parametric 1-D plots of the function as described in \citep{goodfellow2014qualitatively}. Let $x_{s}^\star$ and $x_{\ell}^\star$ indicate the solutions obtained by running ADAM using small and large batch sizes respectively. We plot the loss function, on both training and testing data sets, along a line-segment containing the two points. Specifically, for $\alpha \in [-1,2]$, we plot the function $f(\alpha x_{\ell}^\star + (1-\alpha)x_{s}^\star)$ and also superimpose the classification accuracy at the intermediate points; see Figure \ref{fig:goodfellow-linear}\footnote{The code to reproduce the parametric plot on exemplary networks can be found in our GitHub repository: \url{https://github.com/keskarnitish/large-batch-training}.}. For this experiment, we randomly chose a pair of SB and LB minimizers  from the $5$ trials used to generate the data in Table \ref{table:baseline}. The plots show that the LB minima are strikingly sharper than the SB minima in this one-dimensional manifold. The plots in Figure \ref{fig:goodfellow-linear} only explore a linear slice of the function, but in Figure \ref{fig:goodfellow-curvilinear} in Appendix \ref{sec:curvilinear}, we plot $f( \sin(\frac{\alpha \pi}{2})x_{\ell}^\star + \cos(\frac{\alpha \pi}{2}) x_{s}^\star )$ to monitor the function along a curved path between the two minimizers . There too, the relative sharpness of the minima is evident. 
+
+\begin{figure}[t!] % "[t!]" placement specifier just for this example
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/F1.pdf}
+\caption{$F_1$} \label{fig:1a}
+\end{subfigure}\hspace*{\fill}
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/F2.pdf}
+\caption{$F_2$} \label{fig:1b}
+\end{subfigure}
+
+\medskip
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/C1.pdf}
+\caption{$C_1$} \label{fig:1c}
+\end{subfigure}\hspace*{\fill}
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/C2.pdf}
+\caption{$C_2$} \label{fig:1d}
+\end{subfigure}
+
+\medskip
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/C3.pdf}
+\caption{$C_3$} \label{fig:1e}
+\end{subfigure}\hspace*{\fill}
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/C4.pdf}
+\caption{$C_4$} \label{fig:1f}
+\end{subfigure}
+
+\caption{Parametric Plots -- Linear (Left vertical axis corresponds to cross-entropy loss, $f$, and right vertical axis corresponds to classification accuracy; solid line indicates training data set and dashed line indicated testing data set); $\alpha=0$ corresponds to the SB minimizer and $\alpha=1$  to the LB minimizer.} \label{fig:goodfellow-linear}
+\end{figure}
+
+%Experiments connecting random points in space with the two minima lead to similar results; we eliminate them for brevity. 
+
+\subsubsection{Sharpness of Minima}
+\label{sec:sharpness-tables}
+
+So far, we have used the term \emph{sharp minimizer} loosely, but we noted that this concept has received attention in the literature \citep{hochreiter1997flat}. 
+%The parametric plots presented in the previous section describe the function along one-dimensional subspaces. These plots, however, do not provide any information about the behavior of the function around the minimizer in the entire space. To characterize minimizers, we propose and present values for a metric for approximating the relative sensitivity of the solution, i.e., sharpness. 
+Sharpness of a minimizer can be  characterized by the magnitude of the eigenvalues of $\nabla^2 f(x)$, but given the prohibitive cost of this computation in  deep learning applications, we employ a sensitivity measure that, although imperfect, is computationally feasible, even for large networks. It is based on exploring a small neighborhood of a solution and computing the largest value that the function $f$ can attain in that neighborhood. We use that value to measure the sensitivity of the training function at the given local minimizer. Now, since the maximization process is not accurate, and to avoid being mislead by the case when a large value of $f$ is attained only in a tiny subspace of $\mathbb{R}^n$, we perform the maximization both in the entire space $\mathbb{R}^n$ as well as in random manifolds.
+%if $f$ attains a large value only in a small subspace of $\mathbb{R}^n$, our measure could be misleading. To verify that such a subspace is not small, we also choose random manifolds and compute the largest value of $f$ in a small neighborhood of a minimizer restricted to those manifolds. 
+For that purpose, we introduce an $n \times p$ matrix $A$, whose columns are randomly generated. Here $p$ determines the dimension of the manifold, which in our experiments is chosen as $p=100$.
+
+Specifically, let $\mathcal{C}_\epsilon$ denote a box  around the solution over which the maximization of $f$ is performed, and let $A \in \mathbb{R}^{n\times p}$ be the matrix defined above.
+%denote the matrix whose column-space defines the subspace over which the maximization may be restricted. 
+In order to ensure invariance of sharpness to problem dimension and sparsity, we define the constraint set $\mathcal{C}_\epsilon$  as: 
+\begin{equation}   \label{eps}
+ \mathcal{C}_\epsilon = \{z \in  \mathbb{R}^p: 
+-\epsilon  (|(A^+x)_i| +1 ) \leq z_i \leq \epsilon  (|(A^+x)_i|  +1)
+\quad \forall i \in \{1,2,\cdots,p\} \},
+\end{equation}
+where $A^+$ denotes the pseudo-inverse of $A$.  Thus $\epsilon$ controls the size of the box. We can now define our  measure of sharpness (or sensitivity).
+
+\begin{metric}
+\label{def:sharpness}
+Given $x\in \mathbb{R}^n$, $\epsilon>0$ and $A\in \mathbb{R}^{n \times p}$, we define the $(\mathcal{C}_\epsilon,A)$-sharpness of $f$ at $x$ as:
+\begin{align}
+\label{eqn:sharpness}
+\phi_{x,f}(\epsilon,A) &:= \frac{  \left( \max_{y \in \mathcal{C}_\epsilon} f(x+Ay) \right) - f(x)} {1 + f(x)} \times 100 .
+\end{align}
+\end{metric}
+Unless specified otherwise, we use this metric for sharpness for the rest of the paper;
+% and use the value of this metric and the term \textit{sharpness} interchangeably. Further, 
+if $A$ is not specified, it is assumed to be the identity matrix, $I_{n}$. (We note in passing that, in the convex optimization literature, the term sharp minimum has a different definition \citep{ferris1988weak}, but that concept is not useful for our purposes.) 
+
+In Tables \ref{table:sharpness-full} and \ref{table:sharpness-random}, we present the values of the sharpness metric \eqref{eqn:sharpness} for the minimizers of the various problems. 
+Table \ref{table:sharpness-full} explores the full-space (i.e., $A=I_n$) whereas Table~\ref{table:sharpness-random} uses a randomly sampled $n \times 100$ dimensional matrix $A$. We report results with two values of $\epsilon$, $(10^{-3}, 5\cdot 10^{-4})$. In all experiments, we solve the maximization problem in Equation \eqref{eqn:sharpness} inexactly by applying 10 iterations of L-BFGS-B \citep{byrd1995limited}. This limit on the number of iterations was necessitated by the large cost of evaluating the true objective $f$. Both tables show a $1$--$2$ order-of-magnitude difference between the values of our metric for the SB and LB regimes. These results reinforce the view that the solutions obtained by a large-batch method defines points of larger sensitivity of the training function. In Appedix \ref{sec:remedies}, we describe approaches to attempt to remedy this generalization problem of LB methods. These approaches include data augmentation, conservative training and adversarial training. Our preliminary findings show that these approaches help reduce the generalization gap but still lead to relatively sharp minimizers and as such, do not completely remedy the problem.  
+
+
+
+\begin{table}
+    
+    \caption{Sharpness of Minima in Full Space; $\epsilon$ is defined in \eqref{eps}. \label{table:sharpness-full}}
+    \centering
+    \begin{tabular}{c|c|c|c|c}
+    ~        & \multicolumn{2}{|c|}{$\epsilon=10^{-3}$} & \multicolumn{2}{|c}{$\epsilon= 5\cdot 10^{-4}$} \\ 
+    ~        & SB & LB & SB & LB \\ \hline
+ $F_1$	&	$1.23 	\pm	0.83$	&	$205.14 	\pm	69.52$	&	$0.61 	\pm	0.27$	&	$42.90 	\pm	17.14$	\\
+$F_2$	&	$1.39 	\pm	0.02$	&	$310.64 	\pm	38.46$	&	$0.90 	\pm	0.05$	&	$93.15 	\pm	6.81$	\\
+$C_1$	&	$28.58 	\pm	3.13$	&	$707.23 	\pm	43.04$	&	$7.08 	\pm	0.88$	&	$227.31 	\pm	23.23$	\\
+$C_2$	&	$8.68 	\pm	1.32$	&	$925.32 	\pm	38.29$	&	$2.07 	\pm	0.86$	&	$175.31 	\pm	18.28$	\\
+$C_3$	&	$29.85 	\pm	5.98$	&	$258.75 	\pm	8.96$	&	$8.56 	\pm	0.99$	&	$105.11 	\pm	13.22$	\\
+$C_4$	&	$12.83 	\pm	3.84$	&	$421.84 	\pm	36.97$	&	$4.07 	\pm	0.87$	&	$109.35 	\pm	16.57$	\\
+
+    \end{tabular}
+\end{table}
+
+
+\begin{table}
+    
+    \caption{Sharpness of Minima in Random Subspaces of Dimension $100$ \label{table:sharpness-random}}
+    \centering
+    \begin{tabular}{c|c|c|c|c}
+    ~        & \multicolumn{2}{|c|}{$\epsilon=10^{-3}$} & \multicolumn{2}{|c}{$\epsilon= 5\cdot 10^{-4}$} \\ 
+    ~        & SB & LB & SB & LB \\ \hline
+ $F_1$	&	$0.11 	\pm	0.00$	&	$9.22 	\pm	0.56$	&	$0.05 	\pm	0.00$	&	$9.17 	\pm	0.14$	\\
+$F_2$	&	$0.29 	\pm	0.02$	&	$23.63 	\pm	0.54$	&	$0.05 	\pm	0.00$	&	$6.28 	\pm	0.19$	\\
+$C_1$	&	$2.18 	\pm	0.23$	&	$137.25 	\pm	21.60$	&	$0.71 	\pm	0.15$	&	$29.50 	\pm	7.48$	\\
+$C_2$	&	$0.95 	\pm	0.34$	&	$25.09 	\pm	2.61$	&	$0.31 	\pm	0.08$	&	$5.82 	\pm	0.52$	\\
+$C_3$	&	$17.02 	\pm	2.20$	&	$236.03 	\pm	31.26$	&	$4.03 	\pm	1.45$	&	$86.96 	\pm	27.39$	\\
+$C_4$	&	$6.05 	\pm	1.13$	&	$72.99 	\pm	10.96$	&	$1.89 	\pm	0.33$	&	$19.85 	\pm	4.12$	\\
+
+    \end{tabular}
+\end{table}
+
+Note that Metric~2.1 is closely related to the spectrum of $\nabla^2 f(x)$. Assuming $\epsilon$ to be small enough, when $A=I_{n}$, the value \eqref{eqn:sharpness} relates to the largest eigenvalue of  $\nabla^2 f(x)$ and when $A$ is randomly sampled it approximates the Ritz value of $\nabla^2 f(x)$ projected onto the column-space of $A$. 
+
+We conclude this section by noting that the sharp minimizers identified in our experiments do not resemble a cone, i.e.,  the function does not increase rapidly along all (or even most)  directions. By sampling the loss function in a neighborhood of  LB solutions, we observe that it rises steeply only along a small dimensional subspace (e.g. 5\% of the whole space); on most other directions, the function is relatively flat.
+
+\section{Success of Small-Batch Methods}  \label{sbs}
+It is often reported that when increasing the batch size for a problem, there exists a threshold after which there is a deterioration in the quality of the model. This behavior can be observed for the $F_2$ and $C_1$ networks in Figure \ref{fig:batch-and-sharpness}. In both of these experiments, there is a batch size ($\approx 15000$ for $F_2$ and $\approx 500$ for $C_1$) after which there is a large drop in testing accuracy. Notice also that the upward drift in value of the sharpness is considerably reduced around this threshold. Similar thresholds exist for the other networks in Table~\ref{table:configs}. 
+%This experiment also attempts to answer the question \textit{Why do SB methods not converge to sharp minimizers?} as we explain next.
+
+\begin{figure} % "[t!]" placement specifier just for this example
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/TIMIT-Batch-Acc-Sharp.pdf}
+\caption{$F_2$} \label{fig:3a}
+\end{subfigure}\hspace*{\fill}
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/Batch-Acc-Sharp.pdf}
+\caption{$C_1$} \label{fig:3b}
+\end{subfigure}
+\caption{Testing Accuracy and Sharpness v/s Batch Size. The X-axis corresponds to the batch size used for training the network for $100$ epochs, left Y-axis corresponds to the testing accuracy at the final iterate and right Y-axis corresponds to the sharpness of that iterate. We report sharpness for two values of $\epsilon$: $10^{-3}$ and $ 5\cdot 10^{-4}$.}
+\label{fig:batch-and-sharpness}
+\end{figure}
+Let us now consider the behavior of SB methods, which use noisy gradients in the step computation. From the results reported in the previous section, it appears that noise in the gradient  pushes the iterates out of the basin of attraction of sharp minimizers and encourages  movement towards a flatter minimizer where noise will not cause exit from that basin. When the batch size is greater than the threshold mentioned above, the noise in the stochastic gradient is not sufficient to cause ejection from the initial basin leading to convergence to sharper a minimizer.
+
+To explore that in more detail, consider the following experiment. 
+We train the network for 100 epochs using ADAM with a batch size of $256$, and retain the iterate after each epoch in memory. Using these $100$ iterates as starting points we train the network using a LB method for $100$ epochs and receive a $100$ \textit{piggybacked} (or warm-started) large-batch solutions. We  plot in Figure \ref{fig:piggyback} the testing accuracy and sharpness of these large-batch solutions, along with the testing accuracy of the small-batch iterates. 
+%The results provide additional insights in the behavior of SB and LB methods. 
+Note that when warm-started with only a few initial epochs, the  LB method does not yield a generalization improvement. The concomitant sharpness of the iterates also stays high. 
+%It appears that this is the region wherein the noise is crucial to avoid sharp minima. However, 
+On the other hand, after certain number of epochs of warm-starting, the accuracy improves and sharpness of the large-batch iterates drop. This happens, apparently, when the SB method has ended its exploration phase and discovered a flat minimizer; the LB method is then able to converge towards it, leading to good testing accuracy. 
+
+\begin{figure} % "[t!]" placement specifier just for this example
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/TIMIT_Numberline.pdf}
+\caption{$F_2$} 
+\end{subfigure}\hspace*{\fill}
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/Numberline.pdf}
+\caption{$C_1$} 
+\end{subfigure}
+\caption{ Warm-starting experiments. The upper figures report the testing accuracy of the SB method (blue line) and the testing accuracy of the warm started (piggybacked) LB method (red line), as a function of the number of epochs of the SB method. The lower figures plot the sharpness measure \eqref{eqn:sharpness} for the solutions obtained by the piggybacked LB method v/s the number of warm-starting epochs of the SB method. 
+%Piggybacking (warm-starting) experiment.   (X-axis denotes the number of SB training epochs and Y-axis denotes the testing accuracy for: (i) the SB method iterates, and (b) minimizers obtained using current SB iterate as warm-start for a $100$-epoch training of the LB method)
+}
+\label{fig:piggyback}
+\end{figure}
+
+It has been speculated that LB methods tend to be attracted to  minimizers close to the starting point $x_0$, whereas SB methods move away and locate minimizers that are farther away. Our numerical experiments support this view: we observed that the ratio of $\|x^\star_s - x_0\|_2$ and $\|x^\star_\ell - x_0\|_2$ was in the range of $3$--$10$. 
+
+In order to further illustrate the qualitative difference between the solutions obtained by SB and LB methods, we plot in Figure \ref{fig:sharp-vs-xent} our sharpness measure \eqref{eqn:sharpness} against the loss function (cross entropy) for one random trial of the $F_2$ and $C_1$ networks.
+ For larger values of the loss function, i.e., near the initial point, SB and LB method yield similar values of sharpness. As the loss function reduces, the sharpness of the iterates corresponding to the LB method rapidly increases, whereas for the SB method the sharpness stays relatively constant initially and then reduces, suggesting an exploration phase followed by convergence to a flat minimizer. 
+%The lack of exploration and the resulting \textit{zooming-in} towards the closest minimizer to the starting point is often quoted as the reason for failure of large-batch methods \citep{lecun2012efficient}. However, it is unclear why by itself such \textit{zooming-in} would be detrimental. Our numerical evidence concerning the sharpness of the minima aims to complete this explanation. 
+
+\begin{figure} % "[t!]" placement specifier just for this example
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/TIMIT_Sharp_XENT.pdf}
+\caption{$F_2$} \label{fig:sharp-xent-1a}
+\end{subfigure}\hspace*{\fill}
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/Sharp_XENT.pdf}
+\caption{$C_1$} \label{fig:sharp-xent-1b}
+\end{subfigure}
+\caption{Sharpness v/s Cross Entropy Loss for SB and LB methods.}
+\label{fig:sharp-vs-xent}
+\end{figure}
+
+
+
+

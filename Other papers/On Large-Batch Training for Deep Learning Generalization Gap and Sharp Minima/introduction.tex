@@ -1,0 +1,32 @@
+\section{Introduction}
+\label{sec:introduction}
+Deep Learning has emerged as one of the cornerstones of large-scale machine learning. Deep Learning models are used for achieving state-of-the-art results on a wide variety of tasks including computer vision, natural language processing and reinforcement learning; see \citep{Goodfellow-et-al-2016-Book} and the references therein. The problem of training these networks is one of non-convex optimization. Mathematically, this can be represented as:
+\begin{align}
+\min_{x \in \mathbb{R}^n} & \quad f(x) := \frac{1}{M} \sum_{i=1}^M f_i(x) ,
+\end{align}
+where $f_i$ is a loss function for data point $i\in \{1,2,\cdots,M\}$ which captures the deviation of the model prediction from the data, and $x$ is the vector of weights being optimized. The process of optimizing this function is also  called \textit{training} of the network. Stochastic Gradient Descent (SGD) \citep{bottou1998online,sutskever2013importance} and its variants are often used for training deep networks. These methods minimize the objective function $f$ by iteratively taking steps of the form:
+\begin{align}
+x_{k+1} &= x_k - \alpha_k \left( \frac{1}{|B_k|} \sum_{i \in B_k} \nabla f_{i}(x_k) \right),
+\end{align}
+where $B_k \subset \{1,2,\cdots,M\}$ is the batch sampled from the data set and $\alpha_k$ is the step size at iteration $k$. These methods can be interpreted as gradient descent using noisy gradients, which and are often referred to as mini-batch gradients with batch size $|B_k|$. 
+%\citep{bottou1998online}. 
+SGD and its variants are  employed in a small-batch regime, where $|B_k| \ll M$ and typically $|B_k| \in \{32,64,\cdots,512\}$. These configurations have been successfully used in practice for a large number of applications; see e.g. \citep{simonyan2014very,graves2013speech,mnih2013playing}. Many theoretical properties of these methods are known. These include guarantees of: (a) convergence to minimizers of strongly-convex functions and to stationary points for non-convex functions \citep{siamreview}, (b) saddle-point avoidance \citep{ge2015escaping,lee2016gradient}, and (c) robustness to input data \citep{hardt2015train}.
+
+Stochastic gradient methods have, however, a major drawback: owing to the sequential nature of the iteration and small batch sizes, there is limited avenue for parallelization. While some efforts have been made to parallelize SGD for Deep Learning \citep{dean2012large,das2016distributed,zhang2015deep}, the speed-ups and scalability obtained are often limited by the small batch sizes. One natural avenue for improving parallelism is to increase the batch size $|B_k|$. This increases the amount of computation per iteration, which can be effectively distributed. However,  practitioners have observed that this leads to a  loss in generalization performance; see e.g. \citep{lecun2012efficient}. In other words, the performance of the model on testing data sets is often worse when trained with large-batch methods as compared to small-batch methods. In our experiments, we have found the drop in generalization (also called generalization gap) to be as high as $5\%$ even for smaller networks.  
+
+ In this paper, we present numerical results that shed light into this drawback of large-batch methods. We observe that the generalization gap is correlated with a marked sharpness  of the minimizers obtained by large-batch methods. This motivates efforts at remedying the generalization problem, as
+ %; the success of such a strategy would have significant ramifications. Indeed, a 
+a training algorithm that employs large batches without sacrificing generalization performance would have the ability to scale to a much larger number of nodes than is possible today. This could potentially reduce the training time 
+ by orders-of-magnitude; we present an idealized performance model in the Appendix \ref{app:perf-model} to support this claim. % We emphasize that the goal of our work is not to assess the computation -– batch-size trade-off but rather to explore the reasons for the poor performance of large-batch methods for deep learning. To this end, in all our experiments, we place no computational or time budget on the training of networks. \textcolor{blue}{[I don't think that the two previous sentences are needed]}
+ 
+The paper is organized as follows. In the remainder of this section, we define the notation used in this paper, and in Section~\ref{sec:hypothesis} we present our main findings and their supporting numerical evidence. In Section~\ref{sbs} we explore the performance of small-batch methods, and in Section \ref{sec:discussion} we briefly discuss the relationship between our results and recent theoretical work.
+% \citep{choromanska2015loss,soudry2016no,lee2016gradient}. 
+We conclude with open questions concerning the generalization gap, sharp minima, and possible modifications to make large-batch training viable. In Appendix \ref{sec:remedies}, we present some attempts to overcome the problems of large-batch training.
+
+\subsection{Notation}
+We use the notation $f_i$ to denote the composition of loss function and a prediction function corresponding to the $i^{th}$ data point. The vector of weights is denoted by $x$ and is subscripted by $k$ to denote an iteration. We use the term small-batch (SB) method to denote SGD, or one of its variants like ADAM \citep{kingma2014adam} and ADAGRAD \citep{duchi2011adaptive}, with the proviso that the gradient approximation is based on a small mini-batch. 
+In our setup, the batch $B_k$ is randomly sampled and its size is kept fixed for every iteration. We use the term large-batch (LB) method to denote any training algorithm that uses a large mini-batch. In our experiments, ADAM is used to explore the behavior of both a small or a large batch method.
+
+
+%We use the term ``minima''  loosely to mean the point obtained by training the network to large number of iterations; quitting after observing stagnation in the loss function value. We do not verify first- and second-order satisfiability of the KKT conditions to claim a point to be a minima. 
+

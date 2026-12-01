@@ -1,0 +1,86 @@
+\section{Attempts to Improve LB Methods}
+\label{sec:remedies}
+In this section, we discuss a few strategies that aim to remedy the problem of poor generalization for large-batch methods. As in Section \ref{sec:hypothesis}, we use $10\%$ as the percentage batch-size for large-batch experiments and $256$ for small-batch methods. For all experiments, we use ADAM as the optimizer irrespective of batch-size.  
+
+\subsection{Data Augmentation}
+Given that large-batch methods appear to be attracted to sharp minimizers, one can ask whether it is possible to modify the geometry of the loss function so that it is more benign to large-batch methods. The loss function depends both on the geometry of the objective function and to the size and properties of the training set.  One approach we consider is data augmentation; see e.g. \citep{krizhevsky2012imagenet,simonyan2014very}. The application of this technique is domain specific but generally involves augmenting the data set through controlled modifications on the training data. For instance, in the case of image recognition, the training set can be augmented through translations, rotations, shearing and flipping of the training data. This technique leads to regularization of the network and has been employed for improving testing accuracy on several data sets.
+
+In our experiments, we train the 4 image-based (convolutional) networks using aggressive data augmentation and present the results in Table \ref{table:remedies-daug}. For the augmentation, we use horizontal reflections, random rotations up to $10^\circ$ and random translation of up to $0.2$ times the size of the image. It is evident from the table that, while the LB method achieves accuracy comparable to the SB method (also with training data augmented), the sharpness of the minima still exists, suggesting sensitivity to images contained in neither training or testing set. In this section, we exclude parametric plots and sharpness values for the SB method owing to space constraints and the similarity to those presented in Section \ref{sec:evidence}.
+
+	
+
+\begin{table}
+    \caption{Effect of Data Augmentation}
+    \label{table:remedies-daug}
+    \centering
+    \begin{tabular}{c|c|c|c|c}
+        ~        & \multicolumn{2}{|c|}{Testing Accuracy} & \multicolumn{2}{|c}{Sharpness (LB method)} \\ 
+    ~        & Baseline (SB) & Augmented LB & $\epsilon=10^{-3}$ & $\epsilon=5\cdot 10^{-4}$\\ \hline
+    $C_1$ & $83.63\% \pm 0.14\%$ & $82.50\% \pm 0.67\%$ & $231.77 \pm 30.50$& $45.89 \pm 3.83$ \\
+    $C_2$ &$89.82\% \pm 0.12\%$ & $90.26\% \pm 1.15\%$ & $468.65 \pm 47.86$ & $105.22 \pm  19.57$\\
+
+    $C_3$ & $54.55\% \pm 0.44\%$ & $53.03\% \pm 0.33\%$ & $103.68 \pm 11.93$ & $37.67 \pm 3.46$ \\
+    $C_4$ &$63.05\% \pm 0.5\%$ & $65.88 \pm 0.13\%$ & $271.06 \pm 29.69$ & $45.31 \pm 5.93$\\
+    \end{tabular}
+\end{table}
+
+\subsection{Conservative Training}
+In \citep{li2014efficient}, the authors argue that the convergence rate of SGD for the large-batch setting can be improved by obtaining iterates through the following proximal sub-problem.
+\begin{align}
+\label{eqn:conservative-smola}
+x_{k+1} = \argmin_x \frac{1}{|B_k|} \sum_{i \in B_k} f_i (x) + \frac{\lambda}{2} \| x - x_k\|_2^2
+\end{align}
+The motivation for this strategy is, in the context of large-batch methods, to better utilize a batch before moving onto the next one. The minimization problem is solved inexactly using $3$--$5$ iterations of gradient descent, co-ordinate descent or L-BFGS. \citep{li2014efficient} report that this not only improves the convergence rate of SGD but also leads to improved empirical performance on convex machine learning problems. The underlying idea of utilizing a batch is not specific to convex problems and we can apply the same framework for deep learning, however, without theoretical guarantees. Indeed, similar algorithms were proposed in \citep{zhang2015deep} and \citep{mobahi2016training} for Deep Learning. The former placed emphasis on parallelization of small-batch SGD and asynchrony while the latter on a diffusion-continuation mechanism for training. The results using the conservative training approach are presented in Figure \ref{table:remedies-smola}. In all experiments, we solve the problem \eqref{eqn:conservative-smola} using $3$ iterations of ADAM and set the regularization parameter $\lambda$ to be $10^{-3}$. Again, there is a statistically significant improvement in the testing accuracy of the large-batch method but it does not solve the problem of sensitivity. 
+
+
+\begin{table}
+    \caption{Effect of Conservative Training}
+    \label{table:remedies-smola}
+    \centering
+    \begin{tabular}{c|c|c|c|c}
+        ~        & \multicolumn{2}{|c|}{Testing Accuracy} & \multicolumn{2}{|c}{Sharpness (LB method)} \\ 
+    ~        & Baseline (SB)& Conservative LB & $\epsilon=10^{-3}$ & $\epsilon=5\cdot 10^{-4}$\\ \hline 
+    $F_1$ &$98.03\% \pm 0.07\%$ & $98.12\% \pm 0.01\%$ & $232.25 \pm 63.81$ & $46.02 \pm 12.58$\\
+    $F_2$ &$64.02\% \pm 0.2\%	$ & $61.94\% \pm 1.10\%$ & $928.40\pm 51.63$& $190.77 \pm 25.33$\\
+    $C_1$ &$80.04\% \pm 0.12\%$ & $78.41\% \pm 0.22\%$ & $520.34 \pm 34.91$& $171.19 \pm 15.13$\\
+
+    $C_2$ & $89.24\% \pm 0.05\%$ & $88.495\% \pm 0.63\% $ & $632.01 \pm 208.01$ & $108.88 \pm 47.36$ \\    
+    $C_3$ &$49.58\% \pm 0.39\%$ & $45.98\% \pm 0.54\%$ & $337.92 \pm 33.09$& $110.69 \pm 3.88$\\
+    $C_4$ & $63.08\% \pm 0.10\%$ & $62.51
+ \pm 0.67 $ & $354.94 \pm 20.23$ & $68.76 \pm 16.29$ \\
+
+
+    \end{tabular}
+\end{table}
+
+\iffalse
+\subsection{Leader-Follower Batch Training}
+Given that stochastic methods are able to navigate through the landscape of minima to locate flatter minima and that batch methods perform well locally, it is natural to explore a hybrid scheme. We propose a \textit{Leader-Follower} training approach wherein, at each iteration, we first take a step using a stochastic method and then perform conservative training as in the previous subsection. In other words, given an iterate $x_k$, we compute $y_k$ as one step of a stochastic algorithm from $x_k$ (such as ADAM or SGD). Then, we obtain $x_{k+1}$ as
+\begin{align}
+\label{eqn:leader-follower}
+x_{k+1} = \argmin_x f_{B_k}(x) + \frac{\lambda}{2} \| x - y_k\|_2^2
+\end{align}
+
+Notice that the anchor point in the quadratic penalty is $y_k$ which is in contrast to $x_k$ as before. If the penalty parameter ($\lambda$) is large enough, the sub-problem will set $x_{k+1} = y_k$ leading to a solution that would be identical to continually taking stochastic steps. With a carefully chosen $\lambda$, one can hope to attain the same quality of solution as the stochastic method while still leveraging the benefits that come with choosing larger batch sizes. As can be seen from Figure \ref{fig:leader-follower}, it is again possible to bridge the gap in performance of the two regimes and in this case, the minima obtained is comparatively flatter. 
+\fi
+
+\subsection{Robust Training}
+A natural way of avoiding sharp minima is through \emph{robust optimization} techniques. These methods attempt to optimize a worst-case cost as opposed to the nominal (or true) cost. Mathematically, given an $\epsilon>0$, these techniques solve the problem
+\begin{align}
+\min_x &\quad \phi(x) := \max_{\|\Delta x\| \leq \epsilon}  f(x+\Delta x)
+\end{align}
+Geometrically, classical (nominal) optimization attempts to locate the lowest point of a valley, while robust optimization attempts to lower an $\epsilon$--disc down the loss surface. We refer an interested reader to \citep{bertsimas2010robust}, and the references therein, for a review of non-convex robust optimization. A direct application of this technique is, however, not feasible in our context since each iteration is prohibitively expensive because it involves solving a large-scale second-order conic program (SOCP). 
+
+\begin{figure}[H]
+    \centering
+    \label{fig:RO-Cartoon}
+	\includegraphics[width=0.75\textwidth]{Figures/ROCartoon.pdf}
+    \caption{Illustration of Robust Optimization}
+\end{figure}
+
+In the context of Deep Learning, there are two inter-dependent forms of robustness: robustness to the data and robustness to the solution. The former exploits the fact that the function $f$ is inherently a statistical model, while the latter treats $f$ as a black-box function. In \citep{shaham2015understanding}, the authors prove the equivalence between robustness of the solution (with respect to the data) and adversarial training \citep{goodfellow2014explaining}.
+
+
+Given the partial success of the data augmentation strategy, it is natural to question the efficacy of adversarial training. As described in \citep{goodfellow2014explaining}, adversarial training also aims to artificially increase the training set but, unlike randomized data augmentation, uses the model's sensitivity to construct new examples. Despite its intuitive appeal, in our experiments, we found that this strategy did not improve generalization. Similarly, we observed no generalization benefit from the stability training proposed by \citep{zheng2016improving}. In both cases, the testing accuracy, sharpness values and the parametric plots were similar to the unmodified (baseline) case discussed in Section \ref{sec:hypothesis}. It remains to be seen whether adversarial training (or any other form of robust training) can increase the viability of large-batch training. 
+
+

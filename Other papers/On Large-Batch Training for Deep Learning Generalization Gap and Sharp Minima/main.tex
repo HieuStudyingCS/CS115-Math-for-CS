@@ -1,0 +1,106 @@
+%Verified
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2017_conference,times}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{amsmath}       % blackboard math symbols
+\usepackage{amsthm}
+\usepackage{gensymb}
+\usepackage{subcaption}
+%\theoremstyle{definition}
+%\newtheorem{definition}{Definition}[section]
+\newtheorem{metric}{Metric}[section]
+\usepackage{framed}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{multirow}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\dummyfig}[1]{
+  \centering
+  \fbox{
+    \begin{minipage}[c][0.33\textheight][c]{0.5\textwidth}
+      \centering{#1}
+    \end{minipage}
+  }
+}
+
+\usepackage{todonotes}
+\usepackage{changebar}
+\usepackage{soul}
+\usepackage{color}
+\newcommand{\comment}[2]{\begin{changebar} \end{changebar} \todo{\color{red}{#1}:: \color{blue}\footnotesize#2}}
+
+\newcommand{\inlinecomment}[1]{\textcolor{red}{
+\textit{COMMENT}-- {#1} --\textit{END COMMENT}}}
+
+\newcommand{\highlight}[2]{\textcolor{#1}{{#2}}}
+
+ \iclrfinalcopy
+\title{On Large-Batch Training for Deep Learning: Generalization Gap and Sharp Minima}
+
+
+\author{Nitish Shirish Keskar\thanks{Work was performed when author was an intern at Intel Corporation}\\
+  Northwestern University\\
+  Evanston, IL 60208 \\
+  \texttt{keskar.nitish@u.northwestern.edu} \\
+  %% examples of more authors
+   \And
+   Dheevatsa Mudigere \\
+   Intel Corporation \\
+   Bangalore, India \\
+   \texttt{dheevatsa.mudigere@intel.com}
+   \And
+   Jorge Nocedal \\
+  Northwestern University\\
+  Evanston, IL 60208 \\
+  \texttt{j-nocedal@northwestern.edu} \\      
+   \And
+   Mikhail Smelyanskiy\\
+   Intel Corporation \\
+   Santa Clara, CA 95054 \\
+   \texttt{mikhail.smelyanskiy@intel.com} \\
+   \And
+   Ping Tak Peter Tang \\
+   Intel Corporation \\
+   Santa Clara, CA 95054 \\
+   \texttt{peter.tang@intel.com} \\
+}
+
+% The \author macro works with any number of authors. There are two commands
+% used to separate the names and addresses of multiple authors: \And and \AND.
+%
+% Using \And between authors leaves it to \LaTeX{} to determine where to break
+% the lines. Using \AND forces a linebreak at that point. So, if \LaTeX{}
+% puts 3 of 4 authors names on the first line, and the last on the second
+% line, try using \AND instead of \And before the third author name.
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+%\iclrfinalcopy % Uncomment for camera-ready version
+
+\begin{document}
+% \nipsfinalcopy is no longer used
+
+\maketitle
+
+\begin{abstract}
+The stochastic gradient descent (SGD) method and its variants are algorithms of choice for many Deep Learning tasks. These methods operate in a small-batch regime wherein a fraction of the training data,  say $32$--$512$ data points, is sampled to compute an approximation to the gradient. It has been observed in practice that when using a larger batch there is a  degradation in the quality of the model, as measured by its ability to generalize. We investigate the cause for this generalization drop in the large-batch regime and present numerical evidence that supports the view that large-batch methods tend to converge to sharp minimizers of the training and testing functions---and as is well known, sharp minima lead to poorer generalization. In contrast, small-batch methods consistently converge to flat minimizers, and our experiments support a commonly held view that this is due to the inherent noise in the gradient estimation. We  discuss several  strategies to attempt to help large-batch methods eliminate this generalization gap.
+%, and conclude with a set of open questions. 
+\end{abstract}
+
+
+\input{introduction}
+\input{hypothesis}
+\input{discussion}
+
+
+\bibliographystyle{iclr2017_conference}
+\bibliography{iclr2017_conference}
+
+
+\appendix
+\input{appendix}
+\input{remedies}
+\end{document}

@@ -1,0 +1,428 @@
+\begin{thebibliography}{64}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abu-Mostafa et~al.(2012)Abu-Mostafa, Magdon-Ismail, and
+  Lin]{Abu-Mostafa:2012:LD:2207825}
+Abu-Mostafa, Y.~S., Magdon-Ismail, M., and Lin, H.-T.
+\newblock \emph{Learning From Data}.
+\newblock AMLBook, 2012.
+
+\bibitem[Advani \& Saxe(2017)Advani and Saxe]{Advani2017HighdimensionalDO}
+Advani, M.~S. and Saxe, A.~M.
+\newblock High-dimensional dynamics of generalization error in neural networks.
+\newblock \emph{CoRR}, abs/1710.03667, 2017.
+
+\bibitem[Arpit et~al.(2017)Arpit, Jastrzebski, Ballas, Krueger, Bengio, Kanwal,
+  Maharaj, Fischer, Courville, Bengio, and Lacoste-Julien]{arpit17}
+Arpit, D., Jastrzebski, S., Ballas, N., Krueger, D., Bengio, E., Kanwal, M.~S.,
+  Maharaj, T., Fischer, A., Courville, A., Bengio, Y., and Lacoste-Julien, S.
+\newblock A closer look at memorization in deep networks.
+\newblock \emph{ICML 2017}, 70:\penalty0 233--242, 06--11 Aug 2017.
+
+\bibitem[Balduzzi et~al.(2017)Balduzzi, Frean, Leary, Lewis, Ma, and
+  McWilliams]{shattered_gradient}
+Balduzzi, D., Frean, M., Leary, L., Lewis, J.~P., Ma, K. W.-D., and McWilliams,
+  B.
+\newblock The shattered gradients problem: If resnets are the answer, then what
+  is the question?
+\newblock In Precup, D. and Teh, Y.~W. (eds.), \emph{Proceedings of the 34th
+  International Conference on Machine Learning}, volume~70 of \emph{Proceedings
+  of Machine Learning Research}, pp.\  342--350, International Convention
+  Centre, Sydney, Australia, 06--11 Aug 2017. PMLR.
+
+\bibitem[Belkin et~al.(2019{\natexlab{a}})Belkin, Hsu, Ma, and
+  Mandal]{belkin2018}
+Belkin, M., Hsu, D., Ma, S., and Mandal, S.
+\newblock Reconciling modern machine-learning practice and the classical
+  bias{\textendash}variance trade-off.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 116\penalty0
+  (32):\penalty0 15849--15854, 2019{\natexlab{a}}.
+
+\bibitem[Belkin et~al.(2019{\natexlab{b}})Belkin, Hsu, and
+  Xu]{belkin2019models}
+Belkin, M., Hsu, D., and Xu, J.
+\newblock Two models of double descent for weak features, 2019{\natexlab{b}}.
+
+\bibitem[Bengio et~al.(1994)Bengio, Simard, and
+  Frasconi]{long-term_dependencies}
+Bengio, Y., Simard, P., and Frasconi, P.
+\newblock Learning long-term dependencies with gradient descent is difficult.
+\newblock \emph{IEEE Transactions on Neural Networks}, 5\penalty0 (2):\penalty0
+  157--166, March 1994.
+
+\bibitem[Bishop(2006)]{Bishop:2006}
+Bishop, C.~M.
+\newblock \emph{Pattern Recognition and Machine Learning (Information Science
+  and Statistics)}.
+\newblock Springer-Verlag, Berlin, Heidelberg, 2006.
+
+\bibitem[Bousquet \& Elisseeff(2002)Bousquet and Elisseeff]{Bousquet2002}
+Bousquet, O. and Elisseeff, A.
+\newblock Stability and generalization.
+\newblock \emph{Journal of Machine Learning Research}, 2:\penalty0 499--526,
+  March 2002.
+
+\bibitem[B{\"u}hlmann \& Yu(2003)B{\"u}hlmann and Yu]{buhlmann2003boosting}
+B{\"u}hlmann, P. and Yu, B.
+\newblock Boosting with the l 2 loss: regression and classification.
+\newblock \emph{Journal of the American Statistical Association}, 98\penalty0
+  (462):\penalty0 324--339, 2003.
+
+\bibitem[Canziani et~al.(2016)Canziani, Paszke, and
+  Culurciello]{DBLP:journals/corr/CanzianiPC16}
+Canziani, A., Paszke, A., and Culurciello, E.
+\newblock An analysis of deep neural network models for practical applications.
+\newblock \emph{CoRR}, abs/1605.07678, 2016.
+
+\bibitem[Domingos(2000)]{Domingos00aunified}
+Domingos, P.
+\newblock A unified bias-variance decomposition and its applications.
+\newblock In \emph{In Proc. 17th International Conf. on Machine Learning}, pp.\
+   231--238. Morgan Kaufmann, 2000.
+
+\bibitem[Du \& Lee(2018)Du and Lee]{pmlr-v80-du18a}
+Du, S. and Lee, J.
+\newblock On the power of over-parametrization in neural networks with
+  quadratic activation.
+\newblock In Dy, J. and Krause, A. (eds.), \emph{Proceedings of the 35th
+  International Conference on Machine Learning}, volume~80 of \emph{Proceedings
+  of Machine Learning Research}, pp.\  1329--1338, Stockholmsmässan, Stockholm
+  Sweden, 10--15 Jul 2018. PMLR.
+
+\bibitem[Du et~al.(2019)Du, Zhai, Poczos, and Singh]{globalminima_iclr2019}
+Du, S., Zhai, X., Poczos, B., and Singh, A.
+\newblock Gradient descent provably optimizes over-parameterized neural
+  networks.
+\newblock volume abs/1810.02054, 2019.
+
+\bibitem[Duda et~al.(2001)Duda, Hart, and Stork]{DudaHart2001}
+Duda, R.~O., Hart, P.~E., and Stork, D.~G.
+\newblock \emph{Pattern Classification}.
+\newblock Wiley, New York, 2 edition, 2001.
+
+\bibitem[Efron(1979)]{efron1979}
+Efron, B.
+\newblock Bootstrap methods: Another look at the jackknife.
+\newblock \emph{Ann. Statist.}, 7\penalty0 (1):\penalty0 1--26, 01 1979.
+
+\bibitem[EliteDataScience(2018)]{wtf_is_bv}
+EliteDataScience.
+\newblock Wtf is the bias-variance tradeoff? (infographic), May 2018.
+
+\bibitem[Fortmann-Roe(2012)]{fortmann-roe_2012}
+Fortmann-Roe, S.
+\newblock Understanding the bias-variance tradeoff, June 2012.
+
+\bibitem[Geiger et~al.(2019)Geiger, Jacot, Spigler, Gabriel, Sagun, d'Ascoli,
+  Biroli, Hongler, and Wyart]{scaling}
+Geiger, M., Jacot, A., Spigler, S., Gabriel, F., Sagun, L., d'Ascoli, S.,
+  Biroli, G., Hongler, C., and Wyart, M.
+\newblock Scaling description of generalization with number of parameters in
+  deep learning.
+\newblock \emph{arXiv preprint arXiv:1901.01608}, 2019.
+
+\bibitem[Geman et~al.(1992)Geman, Bienenstock, and Doursat]{geman}
+Geman, S., Bienenstock, E., and Doursat, R.
+\newblock Neural networks and the bias/variance dilemma.
+\newblock \emph{Neural Computation}, 4\penalty0 (1):\penalty0 1--58, 1992.
+
+\bibitem[Glorot \& Bengio(2010)Glorot and Bengio]{xavier2010}
+Glorot, X. and Bengio, Y.
+\newblock Understanding the difficulty of training deep feedforward neural
+  networks.
+\newblock In Teh, Y.~W. and Titterington, M. (eds.), \emph{Proceedings of the
+  Thirteenth International Conference on Artificial Intelligence and
+  Statistics}, volume~9 of \emph{Proceedings of Machine Learning Research},
+  pp.\  249--256, Chia Laguna Resort, Sardinia, Italy, 13--15 May 2010. PMLR.
+
+\bibitem[Gonzalez(2016)]{linear_var_lecture}
+Gonzalez, J.~E.
+\newblock Linear regression and the bias variance tradeoff, 2016.
+\newblock lecture notes.
+
+\bibitem[Goodfellow et~al.(2016)Goodfellow, Bengio, and
+  Courville]{Goodfellow-et-al-2016}
+Goodfellow, I., Bengio, Y., and Courville, A.
+\newblock \emph{Deep Learning}.
+\newblock MIT Press, 2016.
+\newblock \url{http://www.deeplearningbook.org}.
+
+\bibitem[Gunasekar et~al.(2018)Gunasekar, Lee, Soudry, and
+  Srebro]{implicit_bias_opt_geo}
+Gunasekar, S., Lee, J., Soudry, D., and Srebro, N.
+\newblock Characterizing implicit bias in terms of optimization geometry.
+\newblock In Dy, J. and Krause, A. (eds.), \emph{Proceedings of the 35th
+  International Conference on Machine Learning}, volume~80 of \emph{Proceedings
+  of Machine Learning Research}, pp.\  1832--1841, Stockholmsmässan, Stockholm
+  Sweden, 10--15 Jul 2018. PMLR.
+
+\bibitem[Gur-Ari et~al.(2018)Gur-Ari, Roberts, and Dyer]{Gur-Ari2018}
+Gur-Ari, G., Roberts, D.~A., and Dyer, E.
+\newblock Gradient descent happens in a tiny subspace.
+\newblock \emph{arXiv preprint arXiv: arXiv:1812.04754}, 2018.
+
+\bibitem[Hastie \& Tibshirani(1990)Hastie and
+  Tibshirani]{hastie1990generalized}
+Hastie, T. and Tibshirani, R.
+\newblock \emph{Generalized additive models}.
+\newblock Wiley Online Library, 1990.
+
+\bibitem[Hastie et~al.(2001)Hastie, Tibshirani, and
+  Friedman]{hastie01statisticallearning}
+Hastie, T., Tibshirani, R., and Friedman, J.
+\newblock \emph{The Elements of Statistical Learning}.
+\newblock Springer Series in Statistics. Springer New York Inc., New York, NY,
+  USA, 2001.
+
+\bibitem[Hastie et~al.(2009)Hastie, Tibshirani, and Friedman]{hastie_09}
+Hastie, T., Tibshirani, R., and Friedman, J.
+\newblock \emph{The elements of statistical learning: data mining, inference
+  and prediction}.
+\newblock Springer, 2 edition, 2009.
+
+\bibitem[Hastie et~al.(2019)Hastie, Montanari, Rosset, and
+  Tibshirani]{hastie2019surprises}
+Hastie, T., Montanari, A., Rosset, S., and Tibshirani, R.~J.
+\newblock Surprises in high-dimensional ridgeless least squares interpolation,
+  2019.
+
+\bibitem[He et~al.(2016)He, Zhang, Ren, and Sun]{resnet1}
+He, K., Zhang, X., Ren, S., and Sun, J.
+\newblock Deep residual learning for image recognition.
+\newblock In \emph{2016 IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, pp.\  770--778, June 2016.
+
+\bibitem[Hochreiter(1991)]{Hochreiter:91}
+Hochreiter, S.
+\newblock {Untersuchungen zu dynamischen neuronalen Netzen. Diploma thesis,
+  Institut f\"{u}r Informatik, Lehrstuhl Prof. Brauer, Technische
+  Universit\"{a}t M\"{u}nchen}, 1991.
+
+\bibitem[Ioffe \& Szegedy(2015)Ioffe and Szegedy]{batchnorm}
+Ioffe, S. and Szegedy, C.
+\newblock Batch normalization: Accelerating deep network training by reducing
+  internal covariate shift.
+\newblock In Bach, F. and Blei, D. (eds.), \emph{Proceedings of the 32nd
+  International Conference on Machine Learning}, volume~37 of \emph{Proceedings
+  of Machine Learning Research}, pp.\  448--456, Lille, France, 07--09 Jul
+  2015. PMLR.
+
+\bibitem[James et~al.(2014)James, Witten, Hastie, and
+  Tibshirani]{James:2014:ISL:2517747}
+James, G., Witten, D., Hastie, T., and Tibshirani, R.
+\newblock \emph{An Introduction to Statistical Learning: With Applications in
+  R}.
+\newblock Springer Publishing Company, Incorporated, 2014.
+
+\bibitem[James(2003)]{James03varianceand}
+James, G.~M.
+\newblock Variance and bias for general loss functions.
+\newblock In \emph{Machine Learning}, pp.\  115--135, 2003.
+
+\bibitem[Jastrz{k{e}}bski et~al.(2017)Jastrz{k{e}}bski, Kenton, Arpit, Ballas,
+  Fischer, Bengio, and Storkey]{DBLP:journals/corr/abs-1711-04623}
+Jastrz{k{e}}bski, S., Kenton, Z., Arpit, D., Ballas, N., Fischer, A., Bengio,
+  Y., and Storkey, A.~J.
+\newblock Three factors influencing minima in {SGD}.
+\newblock \emph{CoRR}, abs/1711.04623, 2017.
+
+\bibitem[Keskar et~al.(2017)Keskar, Mudigere, Nocedal, Smelyanskiy, and
+  Tang]{Keskar2017}
+Keskar, N.~S., Mudigere, D., Nocedal, J., Smelyanskiy, M., and Tang, P. T.~P.
+\newblock On large-batch training for deep learning: Generalization gap and
+  sharp minima.
+\newblock In \emph{International Conference on Learning Representations}, 2017.
+
+\bibitem[Kohavi \& Wolpert(1996)Kohavi and Wolpert]{Kohavi:1996}
+Kohavi, R. and Wolpert, D.
+\newblock Bias plus variance decomposition for zero-one loss functions.
+\newblock In \emph{Proceedings of the Thirteenth International Conference on
+  International Conference on Machine Learning}, ICML'96, pp.\  275--283, San
+  Francisco, CA, USA, 1996. Morgan Kaufmann Publishers Inc.
+
+\bibitem[LeCun et~al.(1991)LeCun, Kanter, and Solla]{lecun1991}
+LeCun, Y., Kanter, I., and Solla, S.
+\newblock Eigenvalues of covariance matrices: Application to neural-network
+  learning.
+\newblock \emph{Physical Review Letters}, 66:\penalty0 2396--2399, 05 1991.
+
+\bibitem[LeCun et~al.(1998)LeCun, Bottou, Orr, and M\"{u}ller]{LeCun:1998}
+LeCun, Y., Bottou, L., Orr, G.~B., and M\"{u}ller, K.-R.
+\newblock Efficient backprop.
+\newblock In \emph{Neural Networks: Tricks of the Trade, This Book is an
+  Outgrowth of a 1996 NIPS Workshop}, pp.\  9--50, London, UK, UK, 1998.
+  Springer-Verlag.
+
+\bibitem[Ledoux(2001)]{ledoux2001concentration}
+Ledoux, M.
+\newblock \emph{The Concentration of Measure Phenomenon}.
+\newblock Mathematical surveys and monographs. American Mathematical Society,
+  2001.
+
+\bibitem[Lee et~al.(2018)Lee, Sohl-dickstein, Pennington, Novak, Schoenholz,
+  and Bahri]{lee2018deep}
+Lee, J., Sohl-dickstein, J., Pennington, J., Novak, R., Schoenholz, S., and
+  Bahri, Y.
+\newblock Deep neural networks as gaussian processes.
+\newblock In \emph{International Conference on Learning Representations}, 2018.
+
+\bibitem[Li et~al.(2018)Li, Farkhoor, Liu, and Yosinski]{Li18IntDim}
+Li, C., Farkhoor, H., Liu, R., and Yosinski, J.
+\newblock Measuring the intrinsic dimension of objective landscapes.
+\newblock \emph{ICLR 2018}, 2018.
+
+\bibitem[Liang et~al.(2017)Liang, Poggio, Rakhlin, and
+  Stokes]{fisher-rao_metric}
+Liang, T., Poggio, T.~A., Rakhlin, A., and Stokes, J.
+\newblock Fisher-rao metric, geometry, and complexity of neural networks.
+\newblock \emph{CoRR}, abs/1711.01530, 2017.
+
+\bibitem[Livni et~al.(2014)Livni, Shalev-Shwartz, and Shamir]{NIPS2014_5267}
+Livni, R., Shalev-Shwartz, S., and Shamir, O.
+\newblock On the computational efficiency of training neural networks.
+\newblock In Ghahramani, Z., Welling, M., Cortes, C., Lawrence, N.~D., and
+  Weinberger, K.~Q. (eds.), \emph{Advances in Neural Information Processing
+  Systems 27}, pp.\  855--863. Curran Associates, Inc., 2014.
+
+\bibitem[Neyshabur(2017)]{neyshaburthesis}
+Neyshabur, B.
+\newblock Implicit regularization in deep learning.
+\newblock \emph{arXiv preprint arXiv:1709.01953}, 2017.
+
+\bibitem[Neyshabur et~al.(2015)Neyshabur, Tomioka, and
+  Srebro]{DBLP:journals/corr/NeyshaburTS14}
+Neyshabur, B., Tomioka, R., and Srebro, N.
+\newblock In search of the real inductive bias: On the role of implicit
+  regularization in deep learning.
+\newblock \emph{International Conference on Learning Representations workshop
+  track}, 2015.
+
+\bibitem[Neyshabur et~al.(2019)Neyshabur, Li, Bhojanapalli, LeCun, and
+  Srebro]{neyshabur2018the}
+Neyshabur, B., Li, Z., Bhojanapalli, S., LeCun, Y., and Srebro, N.
+\newblock The role of over-parametrization in generalization of neural
+  networks.
+\newblock In \emph{International Conference on Learning Representations}, 2019.
+
+\bibitem[Novak et~al.(2018)Novak, Bahri, Abolafia, Pennington, and
+  Sohl-Dickstein]{novak2018sensitivity}
+Novak, R., Bahri, Y., Abolafia, D.~A., Pennington, J., and Sohl-Dickstein, J.
+\newblock Sensitivity and generalization in neural networks: an empirical
+  study.
+\newblock In \emph{International Conference on Learning Representations}, 2018.
+
+\bibitem[Park et~al.(2019)Park, Sohl-Dickstein, Le, and Smith]{park2019}
+Park, D., Sohl-Dickstein, J., Le, Q., and Smith, S.
+\newblock The effect of network width on stochastic gradient descent and
+  generalization: an empirical study.
+\newblock In Chaudhuri, K. and Salakhutdinov, R. (eds.), \emph{Proceedings of
+  the 36th International Conference on Machine Learning}, volume~97 of
+  \emph{Proceedings of Machine Learning Research}, pp.\  5042--5051, Long
+  Beach, California, USA, 09--15 Jun 2019. PMLR.
+
+\bibitem[Pennington et~al.(2017)Pennington, Schoenholz, and
+  Ganguli]{resurrecting_sigmoid}
+Pennington, J., Schoenholz, S., and Ganguli, S.
+\newblock Resurrecting the sigmoid in deep learning through dynamical isometry:
+  theory and practice.
+\newblock In Guyon, I., Luxburg, U.~V., Bengio, S., Wallach, H., Fergus, R.,
+  Vishwanathan, S., and Garnett, R. (eds.), \emph{Advances in Neural
+  Information Processing Systems 30}, pp.\  4785--4795. Curran Associates,
+  Inc., 2017.
+
+\bibitem[Sagun et~al.(2017)Sagun, Evci, Guney, Dauphin, and Bottou]{Sagun17}
+Sagun, L., Evci, U., Guney, V.~U., Dauphin, Y., and Bottou, L.
+\newblock Empirical analysis of the hessian of over-parametrized neural
+  networks.
+\newblock 2017.
+
+\bibitem[Saxe et~al.(2014)Saxe, Mcclelland, and Ganguli]{Saxe14exactsolutions}
+Saxe, A.~M., Mcclelland, J.~L., and Ganguli, S.
+\newblock Exact solutions to the nonlinear dynamics of learning in deep linear
+  neural network.
+\newblock In \emph{In International Conference on Learning Representations},
+  2014.
+
+\bibitem[Schapire \& Singer(1999)Schapire and Singer]{Schapire1999}
+Schapire, R.~E. and Singer, Y.
+\newblock Improved boosting algorithms using confidence-rated predictions.
+\newblock \emph{Machine Learning}, 37\penalty0 (3):\penalty0 297--336, Dec
+  1999.
+
+\bibitem[Schoenholz et~al.(2017)Schoenholz, Gilmer, Ganguli, and
+  Sohl-Dickstein]{deep_info_prop}
+Schoenholz, S.~S., Gilmer, J., Ganguli, S., and Sohl-Dickstein, J.
+\newblock Deep information propagation.
+\newblock \emph{ICLR 2017}, 2017.
+
+\bibitem[Smith et~al.(2018)Smith, Kindermans, and Le]{smith2018}
+Smith, S.~L., Kindermans, P.-J., and Le, Q.~V.
+\newblock Don't decay the learning rate, increase the batch size.
+\newblock In \emph{International Conference on Learning Representations}, 2018.
+
+\bibitem[Soltanolkotabi et~al.(2017)Soltanolkotabi, Javanmard, and
+  Lee]{DBLP:journals/corr/SoltanolkotabiJ17}
+Soltanolkotabi, M., Javanmard, A., and Lee, J.~D.
+\newblock Theoretical insights into the optimization landscape of
+  over-parameterized shallow neural networks.
+\newblock \emph{CoRR}, abs/1707.04926, 2017.
+
+\bibitem[Soudry et~al.(2018)Soudry, Hoffer, and
+  Srebro]{implicit_bias__gd_linear_sep}
+Soudry, D., Hoffer, E., and Srebro, N.
+\newblock The implicit bias of gradient descent on separable data.
+\newblock In \emph{International Conference on Learning Representations}, 2018.
+
+\bibitem[Spigler et~al.(2018)Spigler, Geiger, d'Ascoli, Sagun, Biroli, and
+  Wyart]{jamming}
+Spigler, S., Geiger, M., d'Ascoli, S., Sagun, L., Biroli, G., and Wyart, M.
+\newblock A jamming transition from under- to over-parametrization affects loss
+  landscape and generalization.
+\newblock \emph{CoRR}, abs/1810.09665, 2018.
+
+\bibitem[Vapnik(1998)]{vapnik1998statistical}
+Vapnik, V.~N.
+\newblock \emph{Statistical learning theory}.
+\newblock Adaptive and learning systems for signal processing, communications
+  and control series. John Wiley \& Sons, New York. A Wiley-Interscience
+  Publication, 1998.
+
+\bibitem[Vapnik(1999)]{Vapnik:1999}
+Vapnik, V.~N.
+\newblock An overview of statistical learning theory.
+\newblock \emph{Trans. Neur. Netw.}, 10\penalty0 (5):\penalty0 988--999,
+  September 1999.
+
+\bibitem[Xiao et~al.(2018)Xiao, Bahri, Sohl-Dickstein, Schoenholz, and
+  Pennington]{xiao18}
+Xiao, L., Bahri, Y., Sohl-Dickstein, J., Schoenholz, S., and Pennington, J.
+\newblock Dynamical isometry and a mean field theory of {CNN}s: How to train
+  10,000-layer vanilla convolutional neural networks.
+\newblock In Dy, J. and Krause, A. (eds.), \emph{Proceedings of the 35th
+  International Conference on Machine Learning}, volume~80 of \emph{Proceedings
+  of Machine Learning Research}, pp.\  5393--5402, Stockholmsmässan, Stockholm
+  Sweden, 10--15 Jul 2018. PMLR.
+
+\bibitem[Zagoruyko \& Komodakis(2016)Zagoruyko and Komodakis]{wide_resnet}
+Zagoruyko, S. and Komodakis, N.
+\newblock Wide residual networks.
+\newblock In Richard C.~Wilson, E. R.~H. and Smith, W. A.~P. (eds.),
+  \emph{Proceedings of the British Machine Vision Conference (BMVC)}, pp.\
+  87.1--87.12. BMVA Press, September 2016.
+
+\bibitem[Zhang et~al.(2017)Zhang, Bengio, Hardt, Recht, and Vinyals]{zhang}
+Zhang, C., Bengio, S., Hardt, M., Recht, B., and Vinyals, O.
+\newblock Understanding deep learning requires rethinking generalization.
+\newblock \emph{ICLR 2017}, 2017.
+
+\bibitem[Zhang et~al.(2018)Zhang, Liao, Rakhlin, Miranda, Golowich, and
+  Poggio]{DBLP:journals/corr/abs-1801-02254}
+Zhang, C., Liao, Q., Rakhlin, A., Miranda, B., Golowich, N., and Poggio, T.~A.
+\newblock Theory of deep learning iib: Optimization properties of {SGD}.
+\newblock \emph{CoRR}, abs/1801.02254, 2018.
+
+\end{thebibliography}

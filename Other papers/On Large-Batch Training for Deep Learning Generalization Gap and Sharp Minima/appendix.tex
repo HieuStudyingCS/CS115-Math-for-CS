@@ -1,0 +1,87 @@
+%Verified
+\section{Details about Data Sets}
+\label{app:data}
+We summarize the data sets used in our experiments in Table \ref{table:data}. TIMIT is a speech recognition data set which is pre-processed using Kaldi \citep{povey2011kaldi} and trained using a fully-connected network. The rest of the data sets are used without any pre-processing.  
+\begin{table}[H]
+\caption{Data Sets\label{table:data}}
+\centering
+    \begin{tabular}{c|c|c|c|c|l}
+        ~  & \multicolumn{2}{|c|}{\# Data Points} & ~ & ~  & ~ \\ 
+    Data Set  & Train & Test & \# Features & \# Classes  & Reference \\ \hline
+    MNIST     & $60000$     & $10000$               & $28 \times 28$                  & $10$                      & \citep{lecun1998gradient,lecun1998mnist}         \\
+    TIMIT     & $721329$           &   $310621$       & $360$                  & $1973$                         & \citep{garofolo1993timit}         \\
+    CIFAR-10  & $50000$      &  $10000$             & $32 \times 32$                  & $10$                        & \citep{krizhevsky2009learning}         \\
+    CIFAR-100 & $50000$          &   $10000$        & $32 \times 32$                  & $100$                        & \citep{krizhevsky2009learning}         \\
+    \end{tabular}
+\end{table}
+
+\section{Architecture of Networks}
+\label{app:arch}
+
+\label{sec:apprendix-architecture}
+\subsection{Network $F_1$}
+\label{sec:f1}
+For this network, we use a $784$-dimensional input layer followed by $5$ batch-normalized \citep{ioffe2015batch} layers of $512$ neurons each with \texttt{ReLU} activations. The output layer consists of $10$ neurons with the softmax activation. 
+\subsection{Network $F_2$}
+\label{sec:f2}
+The network architecture for $F_2$ is similar to $F_1$. We use a $360$-dimensional input layer followed by $7$ batch-normalized layers of $512$ neurons with \texttt{ReLU} activation. The output layer consists of $1973$ neurons with the softmax activation. 
+
+\subsection{Networks $C_1$ and $C_3$}
+\label{sec:c1c3}
+The $C_1$ network is a modified version of the popular AlexNet configuration \citep{krizhevsky2012imagenet}. For simplicity, denote a stack of $n$ convolution layers of $a$ filters and a Kernel size of $b\times c$ with stride length of $d$ as $n\times [a,b,c,d]$. The $C_1$ configuration uses 2 sets of $[64,5,5,2]$--MaxPool$(3)$ followed by 2 dense layers of sizes $(384,192)$ and finally, an output layer of size $10$. We use batch-normalization for all layers and \texttt{ReLU} activations. We also use Dropout \citep{srivastava2014dropout} of $0.5$ retention probability for the two dense layers. The configuration $C_3$ is identical to $C_1$ except it uses $100$ softmax outputs instead of $10$. 
+
+\subsection{Networks $C_2$ and $C_4$}
+\label{sec:c2c4}
+The $C_2$ network is a modified version of the popular VGG configuration \citep{simonyan2014very}. The $C_3$ network uses the configuration: $2 \times [64,3,3,1], 2\times [128,3,3,1], 3 \times [256,3,3,1], 3 \times [512,3,3,1], 3 \times [512,3,3,1]$ which a MaxPool$(2)$ after each stack. This stack is followed by a $512$-dimensional dense layer and finally, a $10$-dimensional output layer. The activation and properties of each layer is as in \ref{sec:c1c3}. As is the case with $C_3$ and $C_1$, the configuration $C_4$ is identical to $C_2$ except that it uses $100$ softmax outputs instead of $10$. 
+
+\section{Performance Model}
+\label{app:perf-model}
+As mentioned in Section \ref{sec:introduction}, a training algorithm that operates in the large-batch regime without suffering from a generalization gap would have the ability to scale to much larger number of nodes than is currently possible. Such and algorithm might also improve training time through faster convergence. We present an idealized performance model that demonstrates our goal. 
+
+
+For LB method to be competitive with SB method, the LB method must (i) converge to minimizers that generalize well, and (ii) do it in a reasonably  number of iterations, which we analyze here. Let $I_s$ and $I_\ell$ be number of iterations required by SB and LB methods to reach the point of comparable test accuracy, respectively. Let $B_s$ and $B_\ell$ be corresponding batch sizes and $P$ be number of processors being used for training. Assume that $P<B_\ell$, and let $f_s(P)$ be the parallel efficiency of the  SB method. For simplicity, we  assume that $f_\ell (P)$, the parallel efficiency of the LB method,  is $1.0$. In other words, we assume that the LB method is perfectly scalable due to use of a large batch size.
+
+For LB to be faster than SB, we must have
+$$I_\ell \frac{B_\ell}{P} < I_s \frac{B_s}{P f_s (P)}.$$
+In other words, the ratio of iterations of LB to the iterations of SB should be
+$$\frac{I_\ell}{I_s} < \frac{B_s}{f_s (P) B_\ell }.$$
+
+For example, if $f_s(P)=0.2$ and $B_s/B_\ell =0.1$, the LB method must converge in at most half as many iterations as the SB method to see performance benefits. We refer the reader to \citep{das2016distributed} for a more detailed model and a commentary on the effect of batch-size on the performance. 
+
+
+
+\section{Curvilinear Parametric Plots}
+\label{sec:curvilinear}
+The parametric plots for the curvilinear path from $x_s^\star$ to $x_\ell^\star$, i.e., $f( \sin(\frac{\alpha \pi}{2})x_{\ell}^\star + \cos(\frac{\alpha \pi}{2}) x_{s}^\star )$ can be found in Figure \ref{fig:goodfellow-curvilinear}. 
+\begin{figure}[t!] % "[t!]" placement specifier just for this example
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/C-F1.pdf}
+\caption{$F_1$} \label{fig:2a}
+\end{subfigure}\hspace*{\fill}
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/C-F2.pdf}
+\caption{$F_2$} \label{fig:2b}
+\end{subfigure}
+
+\medskip
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/C-C1.pdf}
+\caption{$C_1$} \label{fig:2c}
+\end{subfigure}\hspace*{\fill}
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/C-C2.pdf}
+\caption{$C_2$} \label{fig:2d}
+\end{subfigure}
+
+\medskip
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/C-C3.pdf}
+\caption{$C_3$} \label{fig:2e}
+\end{subfigure}\hspace*{\fill}
+\begin{subfigure}{0.48\textwidth}
+\includegraphics[width=\linewidth]{Figures/C-C4.pdf}
+\caption{$C_4$} \label{fig:2f}
+\end{subfigure}
+
+\caption{Parametric Plots -- Curvilinear (Left vertical axis corresponds to cross-entropy loss, $f$, and right vertical axis corresponds to classification accuracy; solid line indicates training data set and dashed line indicated testing data set); $\alpha=0$ corresponds to the SB minimizer while $\alpha=1$ corresponds to the LB minimizer} \label{fig:goodfellow-curvilinear}
+\end{figure}

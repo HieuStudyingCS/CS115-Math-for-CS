@@ -1,0 +1,1107 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.30)  1 DEC 2026 23:50
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**c:/Users/Le Trong Hieu/Desktop/CS115 - SAM/On Large-Batch Training for Deep Learning Generalization Gap and Sharp Minima/main
+(c:/Users/Le
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+
+c:/Users/Le:1: LaTeX Error: Missing \begin{document}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.1 [
+     8074:752C][2026-09-13T13:47:37]i001: Burn v3.14.1.8722, Windows v10.0 (...
+You're in trouble here.  Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+Missing character: There is no [ in font nullfont!
+Missing character: There is no 8 in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no 7 in font nullfont!
+Missing character: There is no 4 in font nullfont!
+Missing character: There is no : in font nullfont!
+Missing character: There is no 7 in font nullfont!
+Missing character: There is no 5 in font nullfont!
+Missing character: There is no 2 in font nullfont!
+Missing character: There is no C in font nullfont!
+Missing character: There is no ] in font nullfont!
+Missing character: There is no [ in font nullfont!
+Missing character: There is no 2 in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no 2 in font nullfont!
+Missing character: There is no 6 in font nullfont!
+Missing character: There is no - in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no 9 in font nullfont!
+Missing character: There is no - in font nullfont!
+Missing character: There is no 1 in font nullfont!
+Missing character: There is no 3 in font nullfont!
+Missing character: There is no T in font nullfont!
+Missing character: There is no 1 in font nullfont!
+Missing character: There is no 3 in font nullfont!
+Missing character: There is no : in font nullfont!
+Missing character: There is no 4 in font nullfont!
+Missing character: There is no 7 in font nullfont!
+Missing character: There is no : in font nullfont!
+Missing character: There is no 3 in font nullfont!
+Missing character: There is no 7 in font nullfont!
+Missing character: There is no ] in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no 1 in font nullfont!
+Missing character: There is no : in font nullfont!
+Missing character: There is no B in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no 3 in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no 1 in font nullfont!
+Missing character: There is no 4 in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no 1 in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no 8 in font nullfont!
+Missing character: There is no 7 in font nullfont!
+Missing character: There is no 2 in font nullfont!
+Missing character: There is no 2 in font nullfont!
+Missing character: There is no , in font nullfont!
+Missing character: There is no W in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no w in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no 1 in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no ( in font nullfont!
+Missing character: There is no B in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no 2 in font nullfont!
+Missing character: There is no 6 in font nullfont!
+Missing character: There is no 2 in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no : in font nullfont!
+Missing character: There is no S in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no P in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no k in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no ) in font nullfont!
+Missing character: There is no , in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no : in font nullfont!
+Missing character: There is no C in font nullfont!
+Missing character: There is no : in font nullfont!
+c:/Users/Le:1: Undefined control sequence.
+l.1 ...ld 26200: Service Pack 0), path: C:\WINDOWS
+                                                  \Temp\{7300BDAB-C0F0-4D56-...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:1: Undefined control sequence.
+l.1 ...200: Service Pack 0), path: C:\WINDOWS\Temp
+                                                  \{7300BDAB-C0F0-4D56-8B02-...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+LaTeX Font Info:    Trying to load font information for OMS+cmr on input line 1.
+(C:\Users\Le Trong Hieu\AppData\Local\Programs\MiKTeX\tex/latex/base\omscmr.fd
+File: omscmr.fd 2024/11/19 v2.5n Standard LaTeX font definitions
+)
+LaTeX Font Info:    Font shape `OMS/cmr/m/n' in size <10> not available
+(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 1.
+
+Missing character: There is no 7 in font nullfont!
+Missing character: There is no 3 in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no B in font nullfont!
+Missing character: There is no D in font nullfont!
+Missing character: There is no A in font nullfont!
+Missing character: There is no B in font nullfont!
+Missing character: There is no - in font nullfont!
+Missing character: There is no C in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no F in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no - in font nullfont!
+Missing character: There is no 4 in font nullfont!
+Missing character: There is no D in font nullfont!
+Missing character: There is no 5 in font nullfont!
+Missing character: There is no 6 in font nullfont!
+Missing character: There is no - in font nullfont!
+Missing character: There is no 8 in font nullfont!
+Missing character: There is no B in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no 2 in font nullfont!
+Missing character: There is no - in font nullfont!
+Missing character: There is no A in font nullfont!
+Missing character: There is no 4 in font nullfont!
+Missing character: There is no 9 in font nullfont!
+Missing character: There is no 1 in font nullfont!
+Missing character: There is no 1 in font nullfont!
+Missing character: There is no 6 in font nullfont!
+Missing character: There is no 6 in font nullfont!
+Missing character: There is no C in font nullfont!
+Missing character: There is no 7 in font nullfont!
+Missing character: There is no 7 in font nullfont!
+Missing character: There is no 6 in font nullfont!
+Missing character: There is no 7 in font nullfont!
+c:/Users/Le:1: Too many }'s.
+l.1 ...Temp\{7300BDAB-C0F0-4D56-8B02-A491166C7767}
+                                                  \.cr\VC_redist.x64.exe
+You've closed more groups than you opened.
+Such booboos are generally harmless, so keep going.
+
+LaTeX Font Info:    Trying to load font information for +cmr on input line 1.
+LaTeX Font Info:    No file cmr.fd. on input line 1.
+
+LaTeX Font Warning: Font shape `/cmr/m/n' undefined
+(Font)              using `/cmr/m/n' instead on input line 1.
+
+c:/Users/Le:1: Corrupted NFSS tables.
+wrong@fontshape ...message {Corrupted NFSS tables}
+                                                  error@fontshape else let f...
+l.1 ...p\{7300BDAB-C0F0-4D56-8B02-A491166C7767}\.c
+                                                  r\VC_redist.x64.exe
+This error message was generated by an \errmessage
+command, so I can't give any explicit help.
+Pretend that you're Hercule Poirot: Examine all clues,
+and deduce the truth by order and method.
+
+
+LaTeX Font Warning: Font shape `/cmr/m/n' undefined
+(Font)              using `OT1/cmr/m/n' instead on input line 1.
+
+Missing character: There is no r in font nullfont!
+c:/Users/Le:1: Undefined control sequence.
+l.1 ...300BDAB-C0F0-4D56-8B02-A491166C7767}\.cr\VC
+                                                  _redist.x64.exe
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:1: Missing $ inserted.
+<inserted text> 
+                $
+l.1 ...00BDAB-C0F0-4D56-8B02-A491166C7767}\.cr\VC_
+                                                  redist.x64.exe
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 1.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 1.
+c:/Users/Le:2: Undefined control sequence.
+l.2 ...mand Line: '-burn.clean.room=C:\ProgramData
+                                                  \Microsoft\VisualStudio\Pa...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:2: Undefined control sequence.
+l.2 ... '-burn.clean.room=C:\ProgramData\Microsoft
+                                                  \VisualStudio\Packages\Mic...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:2: Undefined control sequence.
+l.2 ....room=C:\ProgramData\Microsoft\VisualStudio
+                                                  \Packages\Microsoft.Visual...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:2: Undefined control sequence.
+l.2 ...ProgramData\Microsoft\VisualStudio\Packages
+                                                  \Microsoft.VisualCpp.Redis...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:2: Undefined control sequence.
+l.2 ...a\Microsoft\VisualStudio\Packages\Microsoft
+                                                  .VisualCpp.Redist.14.Lates...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:2: Undefined control sequence.
+l.2 ...t.14.Latest,version=14.51.36247,chip=x64\VC
+                                                  _redist.x64.exe -burn.file...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:2: Undefined control sequence.
+l.2 ...handle.self=760 /q /norestart /log C:\Users
+                                                  \Le Trong Hieu\AppData\Loc...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:2: Undefined control sequence.
+l.2 ...dle.self=760 /q /norestart /log C:\Users\Le
+                                                   Trong Hieu\AppData\Local\...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:2: Undefined control sequence.
+l.2 ...restart /log C:\Users\Le Trong Hieu\AppData
+                                                  \Local\Temp\dd_setup_20260...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:2: Undefined control sequence.
+l.2 ...t /log C:\Users\Le Trong Hieu\AppData\Local
+                                                  \Temp\dd_setup_20260913134...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:2: Undefined control sequence.
+l.2 ...g C:\Users\Le Trong Hieu\AppData\Local\Temp
+                                                  \dd_setup_20260913134529_1...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:2: Undefined control sequence.
+l.2 ...:\Users\Le Trong Hieu\AppData\Local\Temp\dd
+                                                  _setup_20260913134529_117_...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:3: Undefined control sequence.
+l.3 ...dleOriginalSource' to value 'C:\ProgramData
+                                                  \Microsoft\VisualStudio\Pa...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:3: Undefined control sequence.
+l.3 ...lSource' to value 'C:\ProgramData\Microsoft
+                                                  \VisualStudio\Packages\Mic...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:3: Undefined control sequence.
+l.3 ...alue 'C:\ProgramData\Microsoft\VisualStudio
+                                                  \Packages\Microsoft.Visual...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:3: Undefined control sequence.
+l.3 ...ProgramData\Microsoft\VisualStudio\Packages
+                                                  \Microsoft.VisualCpp.Redis...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:3: Undefined control sequence.
+l.3 ...a\Microsoft\VisualStudio\Packages\Microsoft
+                                                  .VisualCpp.Redist.14.Lates...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:3: Undefined control sequence.
+l.3 ...t.14.Latest,version=14.51.36247,chip=x64\VC
+                                                  _redist.x64.exe'
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:4: Undefined control sequence.
+l.4 ...ginalSourceFolder' to value 'C:\ProgramData
+                                                  \Microsoft\VisualStudio\Pa...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:4: Undefined control sequence.
+l.4 ...eFolder' to value 'C:\ProgramData\Microsoft
+                                                  \VisualStudio\Packages\Mic...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:4: Undefined control sequence.
+l.4 ...alue 'C:\ProgramData\Microsoft\VisualStudio
+                                                  \Packages\Microsoft.Visual...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:4: Undefined control sequence.
+l.4 ...ProgramData\Microsoft\VisualStudio\Packages
+                                                  \Microsoft.VisualCpp.Redis...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:4: Undefined control sequence.
+l.4 ...a\Microsoft\VisualStudio\Packages\Microsoft
+                                                  .VisualCpp.Redist.14.Lates...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 4.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 5.
+
+c:/Users/Le:5: Please use \mathaccent for accents in math mode.
+\add@accent ... \let \ignorespaces \relax \accent 
+                                                  #1 #2\egroup \ifmmode \els...
+l.5 [
+     8074:752C][2026-09-13T13:47:37]i000: Setting string variable 'WixBundle...
+I'm changing \accent to \mathaccent here; wish me luck.
+(Accents are not the same in formulas as they are in text.)
+
+c:/Users/Le:5: Missing { inserted.
+<to be read again> 
+                   \edef 
+l.5 [
+     8074:752C][2026-09-13T13:47:37]i000: Setting string variable 'WixBundle...
+A left brace was mandatory here, so I've put one in.
+You might want to delete and/or insert some corrections
+so that I will find a matching right brace soon.
+(If you're confused by all this, try typing `I}' now.)
+
+c:/Users/Le:5: Undefined control sequence.
+l.5 ... variable 'WixBundleLog' to value 'C:\Users
+                                                  \Le'
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:5: Undefined control sequence.
+l.5 ...riable 'WixBundleLog' to value 'C:\Users\Le
+                                                  '
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:23: Undefined control sequence.
+l.23 ...g_vcRuntimeMinimum_x64' to value 'C:\Users
+                                                  \Le_000_vcRuntimeMinimum_x...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:23: Undefined control sequence.
+l.23 ...cRuntimeMinimum_x64' to value 'C:\Users\Le
+                                                  _000_vcRuntimeMinimum_x64_...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:24: Undefined control sequence.
+l.24 ...g_vcRuntimeMinimum_x64' to value 'C:\Users
+                                                  \Le_000_vcRuntimeMinimum_x...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:24: Undefined control sequence.
+l.24 ...cRuntimeMinimum_x64' to value 'C:\Users\Le
+                                                  _000_vcRuntimeMinimum_x64....
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:26: Undefined control sequence.
+l.26 ...cRuntimeAdditional_x64' to value 'C:\Users
+                                                  \Le_001_vcRuntimeAdditiona...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:26: Undefined control sequence.
+l.26 ...ntimeAdditional_x64' to value 'C:\Users\Le
+                                                  _001_vcRuntimeAdditional_x...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:27: Undefined control sequence.
+l.27 ...cRuntimeAdditional_x64' to value 'C:\Users
+                                                  \Le_001_vcRuntimeAdditiona...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:27: Undefined control sequence.
+l.27 ...ntimeAdditional_x64' to value 'C:\Users\Le
+                                                  _001_vcRuntimeAdditional_x...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:42: Undefined control sequence.
+l.42 ...egin, registration key: SOFTWARE\Microsoft
+                                                  \Windows\CurrentVersion\Un...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:42: Undefined control sequence.
+l.42 ...gistration key: SOFTWARE\Microsoft\Windows
+                                                  \CurrentVersion\Uninstall\...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:42: Undefined control sequence.
+l.42 ... SOFTWARE\Microsoft\Windows\CurrentVersion
+                                                  \Uninstall\{0e3bb569-69d6-...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:42: Undefined control sequence.
+l.42 ...Microsoft\Windows\CurrentVersion\Uninstall
+                                                  \{0e3bb569-69d6-4c34-bff9-...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:43: Undefined control sequence.
+l.43 ...:37]i000: Caching bundle from: 'C:\WINDOWS
+                                                  \Temp\{85AADCB1-42E3-49DC-...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:43: Undefined control sequence.
+l.43 ...000: Caching bundle from: 'C:\WINDOWS\Temp
+                                                  \{85AADCB1-42E3-49DC-9F71-...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:43: Extra }, or forgotten $.
+l.43 ...emp\{85AADCB1-42E3-49DC-9F71-214C45560955}
+                                                  \.be\VC_redist.x64.exe' to...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+
+LaTeX Warning: Command \. invalid in math mode on input line 43.
+
+
+LaTeX Warning: Command \. invalid in math mode on input line 43.
+
+c:/Users/Le:43: Please use \mathaccent for accents in math mode.
+\add@accent ... \let \ignorespaces \relax \accent 
+                                                  #1 #2\egroup \ifmmode \els...
+l.43 ...\{85AADCB1-42E3-49DC-9F71-214C45560955}\.b
+                                                  e\VC_redist.x64.exe' to: '...
+I'm changing \accent to \mathaccent here; wish me luck.
+(Accents are not the same in formulas as they are in text.)
+
+c:/Users/Le:43: Missing { inserted.
+<to be read again> 
+                   \edef 
+l.43 ...\{85AADCB1-42E3-49DC-9F71-214C45560955}\.b
+                                                  e\VC_redist.x64.exe' to: '...
+A left brace was mandatory here, so I've put one in.
+You might want to delete and/or insert some corrections
+so that I will find a matching right brace soon.
+(If you're confused by all this, try typing `I}' now.)
+
+c:/Users/Le:43: Undefined control sequence.
+l.43 ...AADCB1-42E3-49DC-9F71-214C45560955}\.be\VC
+                                                  _redist.x64.exe' to: 'C:\P...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:43: Undefined control sequence.
+l.43 ....be\VC_redist.x64.exe' to: 'C:\ProgramData
+                                                  \Package Cache\{0e3bb569-6...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:43: Undefined control sequence.
+l.43 ...edist.x64.exe' to: 'C:\ProgramData\Package
+                                                   Cache\{0e3bb569-69d6-4c34...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:43: Undefined control sequence.
+l.43 ...\{0e3bb569-69d6-4c34-bff9-c2f81db5e5f0}\VC
+                                                  _redist.x64.exe'
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:45: Undefined control sequence.
+l.45 ...sion, registration key: SOFTWARE\Microsoft
+                                                  \Windows\CurrentVersion\Un...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:45: Undefined control sequence.
+l.45 ...gistration key: SOFTWARE\Microsoft\Windows
+                                                  \CurrentVersion\Uninstall\...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:45: Undefined control sequence.
+l.45 ... SOFTWARE\Microsoft\Windows\CurrentVersion
+                                                  \Uninstall\{0e3bb569-69d6-...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:45: Undefined control sequence.
+l.45 ...Microsoft\Windows\CurrentVersion\Uninstall
+                                                  \{0e3bb569-69d6-4c34-bff9-...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:45: Extra }, or forgotten $.
+l.45 ...all\{0e3bb569-69d6-4c34-bff9-c2f81db5e5f0}
+                                                  , resume: Active, restart ...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+c:/Users/Le:46: Undefined control sequence.
+l.46 ...RuntimeMinimum_x64 at path: C:\ProgramData
+                                                  \Package Cache\.unverified...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:46: Undefined control sequence.
+l.46 ...inimum_x64 at path: C:\ProgramData\Package
+                                                   Cache\.unverified\vcRunti...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+LaTeX Warning: Command \. invalid in math mode on input line 46.
+
+
+LaTeX Warning: Command \. invalid in math mode on input line 46.
+
+c:/Users/Le:46: Please use \mathaccent for accents in math mode.
+\add@accent ... \let \ignorespaces \relax \accent 
+                                                  #1 #2\egroup \ifmmode \els...
+l.46 ...4 at path: C:\ProgramData\Package Cache\.u
+                                                  nverified\vcRuntimeMinimum...
+I'm changing \accent to \mathaccent here; wish me luck.
+(Accents are not the same in formulas as they are in text.)
+
+c:/Users/Le:46: Missing { inserted.
+<to be read again> 
+                   \edef 
+l.46 ...4 at path: C:\ProgramData\Package Cache\.u
+                                                  nverified\vcRuntimeMinimum...
+A left brace was mandatory here, so I've put one in.
+You might want to delete and/or insert some corrections
+so that I will find a matching right brace soon.
+(If you're confused by all this, try typing `I}' now.)
+
+c:/Users/Le:46: Undefined control sequence.
+l.46 ...Package Cache\.unverified\vcRuntimeMinimum
+                                                  _x64, moving to: C:\Progra...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:46: Undefined control sequence.
+l.46 ...timeMinimum_x64, moving to: C:\ProgramData
+                                                  \Package Cache\{931A2CF0-2...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:46: Undefined control sequence.
+l.46 ...mum_x64, moving to: C:\ProgramData\Package
+                                                   Cache\{931A2CF0-2404-45EA...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:46: Undefined control sequence.
+l.46 ...EA-82F5-345735AE6A90}v14.51.36247\packages
+                                                  \vcRuntimeMinimum_amd64\vc...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:46: Undefined control sequence.
+l.46 ...A90}v14.51.36247\packages\vcRuntimeMinimum
+                                                  _amd64\vc_runtimeMinimum_x...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:46: Undefined control sequence.
+l.46 ...1.36247\packages\vcRuntimeMinimum_amd64\vc
+                                                  _runtimeMinimum_x64.msi.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:47: Undefined control sequence.
+l.47 ...7297BB7928664C9503 at path: C:\ProgramData
+                                                  \Package Cache\.unverified...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:47: Undefined control sequence.
+l.47 ...28664C9503 at path: C:\ProgramData\Package
+                                                   Cache\.unverified\cab5046...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+LaTeX Warning: Command \. invalid in math mode on input line 47.
+
+
+LaTeX Warning: Command \. invalid in math mode on input line 47.
+
+c:/Users/Le:47: Please use \mathaccent for accents in math mode.
+\add@accent ... \let \ignorespaces \relax \accent 
+                                                  #1 #2\egroup \ifmmode \els...
+l.47 ...3 at path: C:\ProgramData\Package Cache\.u
+                                                  nverified\cab5046A8AB272BF...
+I'm changing \accent to \mathaccent here; wish me luck.
+(Accents are not the same in formulas as they are in text.)
+
+c:/Users/Le:47: Missing { inserted.
+<to be read again> 
+                   \edef 
+l.47 ...3 at path: C:\ProgramData\Package Cache\.u
+                                                  nverified\cab5046A8AB272BF...
+A left brace was mandatory here, so I've put one in.
+You might want to delete and/or insert some corrections
+so that I will find a matching right brace soon.
+(If you're confused by all this, try typing `I}' now.)
+
+c:/Users/Le:47: Undefined control sequence.
+l.47 ...\ProgramData\Package Cache\.unverified\cab
+                                                  5046A8AB272BF37297BB792866...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:47: Undefined control sequence.
+l.47 ...7BB7928664C9503, moving to: C:\ProgramData
+                                                  \Package Cache\{931A2CF0-2...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:47: Undefined control sequence.
+l.47 ...64C9503, moving to: C:\ProgramData\Package
+                                                   Cache\{931A2CF0-2404-45EA...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:47: Undefined control sequence.
+l.47 ...EA-82F5-345735AE6A90}v14.51.36247\packages
+                                                  \vcRuntimeMinimum_amd64\ca...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:47: Undefined control sequence.
+l.47 ...A90}v14.51.36247\packages\vcRuntimeMinimum
+                                                  _amd64\cab1.cab.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:47: Undefined control sequence.
+l.47 ....36247\packages\vcRuntimeMinimum_amd64\cab
+                                                  1.cab.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:48: Undefined control sequence.
+l.48 ...timeAdditional_x64 at path: C:\ProgramData
+                                                  \Package Cache\.unverified...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:48: Undefined control sequence.
+l.48 ...tional_x64 at path: C:\ProgramData\Package
+                                                   Cache\.unverified\vcRunti...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+LaTeX Warning: Command \. invalid in math mode on input line 48.
+
+
+LaTeX Warning: Command \. invalid in math mode on input line 48.
+
+c:/Users/Le:48: Please use \mathaccent for accents in math mode.
+\add@accent ... \let \ignorespaces \relax \accent 
+                                                  #1 #2\egroup \ifmmode \els...
+l.48 ...4 at path: C:\ProgramData\Package Cache\.u
+                                                  nverified\vcRuntimeAdditio...
+I'm changing \accent to \mathaccent here; wish me luck.
+(Accents are not the same in formulas as they are in text.)
+
+c:/Users/Le:48: Missing { inserted.
+<to be read again> 
+                   \edef 
+l.48 ...4 at path: C:\ProgramData\Package Cache\.u
+                                                  nverified\vcRuntimeAdditio...
+A left brace was mandatory here, so I've put one in.
+You might want to delete and/or insert some corrections
+so that I will find a matching right brace soon.
+(If you're confused by all this, try typing `I}' now.)
+
+c:/Users/Le:48: Undefined control sequence.
+l.48 ...kage Cache\.unverified\vcRuntimeAdditional
+                                                  _x64, moving to: C:\Progra...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:48: Undefined control sequence.
+l.48 ...eAdditional_x64, moving to: C:\ProgramData
+                                                  \Package Cache\{6FA797CF-6...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:48: Undefined control sequence.
+l.48 ...nal_x64, moving to: C:\ProgramData\Package
+                                                   Cache\{6FA797CF-6B76-4B6D...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:48: Undefined control sequence.
+l.48 ...6D-87EE-768F92008720}v14.51.36247\packages
+                                                  \vcRuntimeAdditional_amd64...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:48: Undefined control sequence.
+l.48 ...}v14.51.36247\packages\vcRuntimeAdditional
+                                                  _amd64\vc_runtimeAdditiona...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:48: Undefined control sequence.
+l.48 ...6247\packages\vcRuntimeAdditional_amd64\vc
+                                                  _runtimeAdditional_x64.msi.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:49: Undefined control sequence.
+l.49 ...EB5C8EB8208F2C7C92 at path: C:\ProgramData
+                                                  \Package Cache\.unverified...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:49: Undefined control sequence.
+l.49 ...208F2C7C92 at path: C:\ProgramData\Package
+                                                   Cache\.unverified\cab2C04...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+LaTeX Warning: Command \. invalid in math mode on input line 49.
+
+
+LaTeX Warning: Command \. invalid in math mode on input line 49.
+
+c:/Users/Le:49: Please use \mathaccent for accents in math mode.
+\add@accent ... \let \ignorespaces \relax \accent 
+                                                  #1 #2\egroup \ifmmode \els...
+l.49 ...2 at path: C:\ProgramData\Package Cache\.u
+                                                  nverified\cab2C04DDC374BD9...
+I'm changing \accent to \mathaccent here; wish me luck.
+(Accents are not the same in formulas as they are in text.)
+
+c:/Users/Le:49: Missing { inserted.
+<to be read again> 
+                   \edef 
+l.49 ...2 at path: C:\ProgramData\Package Cache\.u
+                                                  nverified\cab2C04DDC374BD9...
+A left brace was mandatory here, so I've put one in.
+You might want to delete and/or insert some corrections
+so that I will find a matching right brace soon.
+(If you're confused by all this, try typing `I}' now.)
+
+c:/Users/Le:49: Undefined control sequence.
+l.49 ...\ProgramData\Package Cache\.unverified\cab
+                                                  2C04DDC374BD96EB5C8EB8208F...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:49: Undefined control sequence.
+l.49 ...C8EB8208F2C7C92, moving to: C:\ProgramData
+                                                  \Package Cache\{6FA797CF-6...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:49: Undefined control sequence.
+l.49 ...F2C7C92, moving to: C:\ProgramData\Package
+                                                   Cache\{6FA797CF-6B76-4B6D...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:49: Undefined control sequence.
+l.49 ...6D-87EE-768F92008720}v14.51.36247\packages
+                                                  \vcRuntimeAdditional_amd64...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:49: Undefined control sequence.
+l.49 ...}v14.51.36247\packages\vcRuntimeAdditional
+                                                  _amd64\cab1.cab.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+c:/Users/Le:49: Undefined control sequence.
+l.49 ...247\packages\vcRuntimeAdditional_amd64\cab
+                                                  1.cab.
+(That makes 100 errors; please try again.) 
+Here is how much of TeX's memory you used:
+ 51 strings out of 467871
+ 833 string characters out of 5414467
+ 457733 words of memory out of 5000000
+ 29026 multiletter control sequences out of 15000+600000
+ 627721 words of font info for 40 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 23i,4n,32p,515b,96s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+c:/Users/Le:49:  ==> Fatal error occurred, no output PDF file produced!

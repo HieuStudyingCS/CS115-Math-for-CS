@@ -1,0 +1,277 @@
+\begin{thebibliography}{42}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bengio et~al.(2016)Bengio, Goodfellow, and
+  Courville]{Goodfellow-et-al-2016-Book}
+Yoshua Bengio, Ian Goodfellow, and Aaron Courville.
+\newblock Deep learning.
+\newblock {B}ook in preparation for MIT Press, 2016.
+\newblock URL \url{http://www.deeplearningbook.org}.
+
+\bibitem[Bertsimas et~al.(2010)Bertsimas, Nohadani, and
+  Teo]{bertsimas2010robust}
+Dimitris Bertsimas, Omid Nohadani, and Kwong~Meng Teo.
+\newblock Robust optimization for unconstrained simulation-based problems.
+\newblock \emph{Operations Research}, 58\penalty0 (1):\penalty0 161--178, 2010.
+
+\bibitem[Bottou(1998)]{bottou1998online}
+L{\'e}on Bottou.
+\newblock Online learning and stochastic approximations.
+\newblock \emph{On-line learning in neural networks}, 17\penalty0 (9):\penalty0
+  142, 1998.
+
+\bibitem[Bottou et~al.(2016)Bottou, Curtis, and Nocedal]{siamreview}
+L{\'e}on Bottou, Frank~E Curtis, and Jorge Nocedal.
+\newblock Optimization methods for large-scale machine learning.
+\newblock \emph{arXiv preprint arXiv:1606.04838}, 2016.
+
+\bibitem[Byrd et~al.(1995)Byrd, Lu, Nocedal, and Zhu]{byrd1995limited}
+Richard~H Byrd, Peihuang Lu, Jorge Nocedal, and Ciyou Zhu.
+\newblock A limited memory algorithm for bound constrained optimization.
+\newblock \emph{SIAM Journal on Scientific Computing}, 16\penalty0
+  (5):\penalty0 1190--1208, 1995.
+
+\bibitem[Byrd et~al.(2012)Byrd, Chin, Nocedal, and Wu]{dss}
+Richard~H Byrd, Gillian~M Chin, Jorge Nocedal, and Yuchen Wu.
+\newblock Sample size selection in optimization methods for machine learning.
+\newblock \emph{Mathematical programming}, 134\penalty0 (1):\penalty0 127--155,
+  2012.
+
+\bibitem[Chaudhari et~al.(2016)Chaudhari, Choromanska, Soatto, and
+  LeCun]{entropy-sgd}
+Pratik Chaudhari, Anna Choromanska, Stefano Soatto, and Yann LeCun.
+\newblock Entropy-sgd: Biasing gradient descent into wide valleys.
+\newblock \emph{arXiv preprint arXiv:1611.01838}, 2016.
+
+\bibitem[Choromanska et~al.(2015)Choromanska, Henaff, Mathieu, Arous, and
+  LeCun]{choromanska2015loss}
+Anna Choromanska, Mikael Henaff, Michael Mathieu, G{\'e}rard~Ben Arous, and
+  Yann LeCun.
+\newblock The loss surfaces of multilayer networks.
+\newblock In \emph{AISTATS}, 2015.
+
+\bibitem[Das et~al.(2016)Das, Avancha, Mudigere, Vaidynathan, Sridharan,
+  Kalamkar, Kaul, and Dubey]{das2016distributed}
+Dipankar Das, Sasikanth Avancha, Dheevatsa Mudigere, Karthikeyan Vaidynathan,
+  Srinivas Sridharan, Dhiraj Kalamkar, Bharat Kaul, and Pradeep Dubey.
+\newblock Distributed deep learning using synchronous stochastic gradient
+  descent.
+\newblock \emph{arXiv preprint arXiv:1602.06709}, 2016.
+
+\bibitem[Dean et~al.(2012)Dean, Corrado, Monga, Chen, Devin, Mao, Senior,
+  Tucker, Yang, Le, et~al.]{dean2012large}
+Jeffrey Dean, Greg Corrado, Rajat Monga, Kai Chen, Matthieu Devin, Mark Mao,
+  Andrew Senior, Paul Tucker, Ke~Yang, Quoc~V Le, et~al.
+\newblock Large scale distributed deep networks.
+\newblock In \emph{Advances in neural information processing systems}, pp.\
+  1223--1231, 2012.
+
+\bibitem[Duchi et~al.(2011)Duchi, Hazan, and Singer]{duchi2011adaptive}
+J.~Duchi, E.~Hazan, and Y.~Singer.
+\newblock Adaptive subgradient methods for online learning and stochastic
+  optimization.
+\newblock \emph{The Journal of Machine Learning Research}, 12:\penalty0
+  2121--2159, 2011.
+
+\bibitem[Ferris(1988)]{ferris1988weak}
+Michael~Charles Ferris.
+\newblock \emph{Weak sharp minima and penalty functions in mathematical
+  programming.}
+\newblock PhD thesis, University of Cambridge, 1988.
+
+\bibitem[Friedlander \& Schmidt(2012)Friedlander and
+  Schmidt]{friedlander2012hybrid}
+Michael~P Friedlander and Mark Schmidt.
+\newblock Hybrid deterministic-stochastic methods for data fitting.
+\newblock \emph{SIAM Journal on Scientific Computing}, 34\penalty0
+  (3):\penalty0 A1380--A1405, 2012.
+
+\bibitem[Garofolo et~al.(1993)Garofolo, Lamel, Fisher, Fiscus, Pallett,
+  Dahlgren, and Zue]{garofolo1993timit}
+John~S Garofolo, Lori~F Lamel, William~M Fisher, Jonathan~G Fiscus, David~S
+  Pallett, Nancy~L Dahlgren, and Victor Zue.
+\newblock Timit acoustic-phonetic continuous speech corpus.
+\newblock \emph{Linguistic data consortium, Philadelphia}, 33, 1993.
+
+\bibitem[Ge et~al.(2015)Ge, Huang, Jin, and Yuan]{ge2015escaping}
+Rong Ge, Furong Huang, Chi Jin, and Yang Yuan.
+\newblock Escaping from saddle points—online stochastic gradient for tensor
+  decomposition.
+\newblock In \emph{Proceedings of The 28th Conference on Learning Theory}, pp.\
+   797--842, 2015.
+
+\bibitem[Goodfellow et~al.(2014{\natexlab{a}})Goodfellow, Shlens, and
+  Szegedy]{goodfellow2014explaining}
+Ian~J Goodfellow, Jonathon Shlens, and Christian Szegedy.
+\newblock Explaining and harnessing adversarial examples.
+\newblock \emph{arXiv preprint arXiv:1412.6572}, 2014{\natexlab{a}}.
+
+\bibitem[Goodfellow et~al.(2014{\natexlab{b}})Goodfellow, Vinyals, and
+  Saxe]{goodfellow2014qualitatively}
+Ian~J Goodfellow, Oriol Vinyals, and Andrew~M Saxe.
+\newblock Qualitatively characterizing neural network optimization problems.
+\newblock \emph{arXiv preprint arXiv:1412.6544}, 2014{\natexlab{b}}.
+
+\bibitem[Graves et~al.(2013)Graves, Mohamed, and Hinton]{graves2013speech}
+Alex Graves, Abdel-rahman Mohamed, and Geoffrey Hinton.
+\newblock Speech recognition with deep recurrent neural networks.
+\newblock In \emph{2013 IEEE international conference on acoustics, speech and
+  signal processing}, pp.\  6645--6649. IEEE, 2013.
+
+\bibitem[Hardt et~al.(2015)Hardt, Recht, and Singer]{hardt2015train}
+M.~Hardt, B.~Recht, and Y.~Singer.
+\newblock Train faster, generalize better: Stability of stochastic gradient
+  descent.
+\newblock \emph{arXiv preprint arXiv:1509.01240}, 2015.
+
+\bibitem[Hochreiter \& Schmidhuber(1997)Hochreiter and
+  Schmidhuber]{hochreiter1997flat}
+Sepp Hochreiter and J{\"u}rgen Schmidhuber.
+\newblock Flat minima.
+\newblock \emph{Neural Computation}, 9\penalty0 (1):\penalty0 1--42, 1997.
+
+\bibitem[Ioffe \& Szegedy(2015)Ioffe and Szegedy]{ioffe2015batch}
+Sergey Ioffe and Christian Szegedy.
+\newblock Batch normalization: Accelerating deep network training by reducing
+  internal covariate shift.
+\newblock \emph{arXiv preprint arXiv:1502.03167}, 2015.
+
+\bibitem[Keskar \& Berahas(2016)Keskar and Berahas]{keskar2015adaqn}
+Nitish~Shirish Keskar and Albert~S. Berahas.
+\newblock \emph{adaQN: An Adaptive Quasi-Newton Algorithm for Training RNNs},
+  pp.\  1--16.
+\newblock Springer International Publishing, Cham, 2016.
+
+\bibitem[Kingma \& Ba(2015)Kingma and Ba]{kingma2014adam}
+D.~Kingma and J.~Ba.
+\newblock Adam: A method for stochastic optimization.
+\newblock In \emph{International Conference on Learning Representations (ICLR
+  2015)}, 2015.
+
+\bibitem[Krizhevsky \& Hinton(2009)Krizhevsky and
+  Hinton]{krizhevsky2009learning}
+Alex Krizhevsky and Geoffrey Hinton.
+\newblock Learning multiple layers of features from tiny images.
+\newblock 2009.
+
+\bibitem[Krizhevsky et~al.(2012)Krizhevsky, Sutskever, and
+  Hinton]{krizhevsky2012imagenet}
+Alex Krizhevsky, Ilya Sutskever, and Geoffrey~E Hinton.
+\newblock Imagenet classification with deep convolutional neural networks.
+\newblock In \emph{Advances in neural information processing systems}, pp.\
+  1097--1105, 2012.
+
+\bibitem[LeCun et~al.(1998{\natexlab{a}})LeCun, Bottou, Bengio, and
+  Haffner]{lecun1998gradient}
+Yann LeCun, L{\'e}on Bottou, Yoshua Bengio, and Patrick Haffner.
+\newblock Gradient-based learning applied to document recognition.
+\newblock \emph{Proceedings of the IEEE}, 86\penalty0 (11):\penalty0
+  2278--2324, 1998{\natexlab{a}}.
+
+\bibitem[LeCun et~al.(1998{\natexlab{b}})LeCun, Cortes, and
+  Burges]{lecun1998mnist}
+Yann LeCun, Corinna Cortes, and Christopher~JC Burges.
+\newblock The mnist database of handwritten digits, 1998{\natexlab{b}}.
+
+\bibitem[LeCun et~al.(2012)LeCun, Bottou, Orr, and
+  M{\"u}ller]{lecun2012efficient}
+Yann~A LeCun, L{\'e}on Bottou, Genevieve~B Orr, and Klaus-Robert M{\"u}ller.
+\newblock Efficient backprop.
+\newblock In \emph{Neural networks: Tricks of the trade}, pp.\  9--48.
+  Springer, 2012.
+
+\bibitem[Lee et~al.(2016)Lee, Simchowitz, Jordan, and Recht]{lee2016gradient}
+Jason~D Lee, Max Simchowitz, Michael~I Jordan, and Benjamin Recht.
+\newblock Gradient descent converges to minimizers.
+\newblock \emph{University of California, Berkeley}, 1050:\penalty0 16, 2016.
+
+\bibitem[Li et~al.(2014)Li, Zhang, Chen, and Smola]{li2014efficient}
+Mu~Li, Tong Zhang, Yuqiang Chen, and Alexander~J Smola.
+\newblock Efficient mini-batch training for stochastic optimization.
+\newblock In \emph{Proceedings of the 20th ACM SIGKDD international conference
+  on Knowledge discovery and data mining}, pp.\  661--670. ACM, 2014.
+
+\bibitem[MacKay(1992)]{mackay1992practical}
+David~JC MacKay.
+\newblock A practical bayesian framework for backpropagation networks.
+\newblock \emph{Neural computation}, 4\penalty0 (3):\penalty0 448--472, 1992.
+
+\bibitem[Mnih et~al.(2013)Mnih, Kavukcuoglu, Silver, Graves, Antonoglou,
+  Wierstra, and Riedmiller]{mnih2013playing}
+Volodymyr Mnih, Koray Kavukcuoglu, David Silver, Alex Graves, Ioannis
+  Antonoglou, Daan Wierstra, and Martin Riedmiller.
+\newblock Playing atari with deep reinforcement learning.
+\newblock \emph{arXiv preprint arXiv:1312.5602}, 2013.
+
+\bibitem[Mobahi(2016)]{mobahi2016training}
+Hossein Mobahi.
+\newblock Training recurrent neural networks by diffusion.
+\newblock \emph{arXiv preprint arXiv:1601.04114}, 2016.
+
+\bibitem[Povey et~al.(2011)Povey, Ghoshal, Boulianne, Burget, Glembek, Goel,
+  Hannemann, Motlicek, Qian, Schwarz, et~al.]{povey2011kaldi}
+Daniel Povey, Arnab Ghoshal, Gilles Boulianne, Lukas Burget, Ondrej Glembek,
+  Nagendra Goel, Mirko Hannemann, Petr Motlicek, Yanmin Qian, Petr Schwarz,
+  et~al.
+\newblock The kaldi speech recognition toolkit.
+\newblock In \emph{IEEE 2011 workshop on automatic speech recognition and
+  understanding}, number EPFL-CONF-192584. IEEE Signal Processing Society,
+  2011.
+
+\bibitem[Rissanen(1983)]{rissanen1983universal}
+Jorma Rissanen.
+\newblock A universal prior for integers and estimation by minimum description
+  length.
+\newblock \emph{The Annals of statistics}, pp.\  416--431, 1983.
+
+\bibitem[Shaham et~al.(2015)Shaham, Yamada, and
+  Negahban]{shaham2015understanding}
+Uri Shaham, Yutaro Yamada, and Sahand Negahban.
+\newblock Understanding adversarial training: Increasing local stability of
+  neural nets through robust optimization.
+\newblock \emph{arXiv preprint arXiv:1511.05432}, 2015.
+
+\bibitem[Simonyan \& Zisserman(2014)Simonyan and Zisserman]{simonyan2014very}
+Karen Simonyan and Andrew Zisserman.
+\newblock Very deep convolutional networks for large-scale image recognition.
+\newblock \emph{arXiv preprint arXiv:1409.1556}, 2014.
+
+\bibitem[Soudry \& Carmon(2016)Soudry and Carmon]{soudry2016no}
+Daniel Soudry and Yair Carmon.
+\newblock No bad local minima: Data independent training error guarantees for
+  multilayer neural networks.
+\newblock \emph{arXiv preprint arXiv:1605.08361}, 2016.
+
+\bibitem[Srivastava et~al.(2014)Srivastava, Hinton, Krizhevsky, Sutskever, and
+  Salakhutdinov]{srivastava2014dropout}
+Nitish Srivastava, Geoffrey~E Hinton, Alex Krizhevsky, Ilya Sutskever, and
+  Ruslan Salakhutdinov.
+\newblock Dropout: a simple way to prevent neural networks from overfitting.
+\newblock \emph{Journal of Machine Learning Research}, 15\penalty0
+  (1):\penalty0 1929--1958, 2014.
+
+\bibitem[Sutskever et~al.(2013)Sutskever, Martens, Dahl, and
+  Hinton]{sutskever2013importance}
+I.~Sutskever, J.~Martens, G.~Dahl, and G.~Hinton.
+\newblock On the importance of initialization and momentum in deep learning.
+\newblock In \emph{Proceedings of the 30th International Conference on Machine
+  Learning (ICML 2013)}, pp.\  1139--1147, 2013.
+
+\bibitem[Zhang et~al.(2015)Zhang, Choromanska, and LeCun]{zhang2015deep}
+Sixin Zhang, Anna~E Choromanska, and Yann LeCun.
+\newblock Deep learning with elastic averaging sgd.
+\newblock In \emph{Advances in Neural Information Processing Systems}, pp.\
+  685--693, 2015.
+
+\bibitem[Zheng et~al.(2016)Zheng, Song, Leung, and
+  Goodfellow]{zheng2016improving}
+Stephan Zheng, Yang Song, Thomas Leung, and Ian Goodfellow.
+\newblock Improving the robustness of deep neural networks via stability
+  training.
+\newblock \emph{arXiv preprint arXiv:1604.04326}, 2016.
+
+\end{thebibliography}
