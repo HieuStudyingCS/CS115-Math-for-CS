@@ -1,0 +1,95 @@
+\appendix
+\newpage
+\input{experiments}
+\input{bounds}
+
+
+\section{Algorithms}
+\label{app:algorithms}
+We first lay out some common notations used in the pseudocode:
+\begin{enumerate}
+    \item $f$: the architecture that takes parameter $\theta$ and input $x$ and map to $f(x;\theta)$ which is the predicted label of $x$
+    \item $\theta$: parameters
+    \item $M$: Some kind of iteration; $M_1$: binary search depth; $M_2$: Monte Carlo Estimation steps; $M_3$: Iteration for estimating the loss
+    \item $\mathscr{D}=\{(x_i, y_i)\}_{i=0}^n$ the dataset the model is trained on; $\mathcal{B}$ as a uniformly sampled minibatch from the dataset.
+\end{enumerate}
+
+Both search algorithm relies on the assumption that the loss increases monotonically with the perturbation magnitude $\sigma$ around the final weight. This assumption is quite mild and in reality holds across almost all the models in this study. 
+\begin{algorithm}[htb]
+  \caption{EstimateAccuracy}
+  \label{alg:highlevelalg}
+\begin{algorithmic}[1]
+  \STATE {\bfseries Inputs:} model $f$, parameter $\theta$, dataset $\mathscr{D}$, estimate iteration $M$
+  \STATE {\bfseries Initialize} Accuracy = 0 
+  \FOR{episode $i=1$ {\bfseries to} $M$}
+        \STATE $\mathcal{B}\sim$ sample$(\mathscr{D})$
+        \STATE Accuracy += $\frac{1}{|\mathcal{B}|}\sum_i \delta(y_i=f(\mathcal{B}_i; \theta))$
+  \ENDFOR
+  \STATE {\bfseries return} Accuracy/M
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[htb]
+  \caption{Find $\sigma$ for PAC-Bayesian Bound}
+  \label{app:pacbayes-alg}
+\begin{algorithmic}[1]
+  \STATE {\bfseries Inputs:} $f$, $\theta_0$, model accuracy $\ell$, target accuracy deviation $d$, Upper bound $\sigma_{\max}$, Lower bound $\sigma_{\min}$, $M_1$, $M_2$, $M_3$ 
+  \STATE {\bfseries Initialize} 
+  \FOR{episode $i=1$ {\bfseries to} $M_1$}
+        \STATE $\sigma_{new} = (\sigma_{\max} + \sigma_{\min})/2$
+        \STATE $\hat{\ell} = 0$
+        \FOR{step $j=0$ {\bfseries to} $M_2$}
+            \STATE $\theta \leftarrow \theta_0 + \mathcal{N}(0, \sigma_{new}^2I)$
+            \STATE $\hat{\ell} = \hat{\ell} + \mathrm{EstimateAccuracy}(f, \theta_{new}, \mathscr{D}, M_3)$
+        \ENDFOR
+        \STATE $\hat{\ell} = \hat{\ell}/M_2$
+        \STATE $\hat{d} = |\ell - \hat{\ell}|$
+        \IF{$\hat{d} < \epsilon_d$ {\bfseries or} $\sigma_{\max} - \sigma_{\min} < \epsilon_\sigma$}
+            \STATE {\bfseries return} $\sigma_{new}$
+        \ENDIF
+        \IF{$\hat{d} > d$}
+            \STATE $\sigma_{\max} = \sigma_{new}$
+        \ELSE
+            \STATE $\sigma_{\min} = \sigma_{new}$
+        \ENDIF
+  \ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[htb]
+  \caption{Find $\sigma$ for Sharpness Bound}
+  \label{alg:sharpness-alg}
+\begin{algorithmic}[1]
+  \STATE {\bfseries Inputs:} $f$, $\theta_0$, loss function $\mathcal{L}$, model accuracy $\ell$, target accuracy deviation $d$, Upper bound $\sigma_{\max}$, Lower bound $\sigma_{\min}$, $M_1$, $M_2$, $M_3$, gradient steps $M_4$
+  \STATE {\bfseries Initialize} 
+  \FOR{episode $i=1$ {\bfseries to} $M_1$}
+        \STATE $\sigma_{new} = (\sigma_{\max} + \sigma_{\min})/2$
+        \STATE $\hat{\ell} = \infty$
+        \FOR{step $j=0$ {\bfseries to} $M_2$}
+            \STATE $\theta = \theta_0 + \mathcal{U}(\sigma_{new}/2)$
+            \FOR{step $k=0$ {\bfseries to} $M_4$}
+                \STATE $\mathcal{B}\sim$ sample$(\mathscr{D})$
+                \STATE $\theta = \theta + \eta\nabla_\theta \ell(f, \mathcal{B}, \theta)$
+                \IF {$||\theta|| > \sigma_{new}$}
+                    \STATE $\theta = \sigma_{new}\cdot \frac{\theta}{||\theta||}$
+                \ENDIF
+            \ENDFOR
+            \STATE $\hat{\ell} = \min(\hat{\ell}, \mathrm{EstimateAccuracy}(f, \theta_{new}, \mathscr{D}, M_3))$
+        \ENDFOR
+        \STATE $\hat{d} = |\ell - \hat{\ell}|$
+        \IF{$\hat{d} < \epsilon_d$ {\bfseries or} $\sigma_{\max} - \sigma_{\min} < \epsilon_\sigma$}
+            \STATE {\bfseries return} $\sigma_{new}$
+        \ENDIF
+        \IF{$\hat{d} > d$}
+            \STATE $\sigma_{\max} = \sigma_{new}$
+        \ELSE
+            \STATE $\sigma_{\min} = \sigma_{new}$
+        \ENDIF
+  \ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+Note that for finding the sharpness $\sigma$, we use the cross-entropy as the differentiable surrogate object instead of the 1-0 loss which is in general not differentiable. Using gradient ascent brings another additional challenge that is for a converged model, the local gradient signal is usually weak, making gradient ascent extremely inefficient. To speed up thie process, we add a uniform noise with range being $[-\sigma_{new}/N_{\rvw}, \sigma_{new}/N_{\rvw}]$ to lift the weight off the flat minima where $N_{\rvw}$ is the number of parameters. This empirical greatly accelerates the search.
+
+Further, for magnitude aware version of the bounds, the overall algorithm stays the same with the exception that now covariance matrices at line 7 of Algorithm \ref{app:pacbayes-alg} become as diagonal matrix containing $w_i^2$ on the diagonal; similarly, for line 12 of Algorithm \ref{alg:sharpness-alg}, the weight clipping of each $w_i$ is conditioned on $\sigma_{new}|w_i|$, i.e. clipped to $[-\sigma_{new}|w_i|, \sigma_{new}|w_i|]$. Here $w_i$ denotes the $i^{th}$ parameter of flattened $\rvw$.
+

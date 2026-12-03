@@ -1,0 +1,59 @@
+\subsection{Surprising Failure of Some (Norm \& Margin)-Based Measures}
+In machine learning, a long standing measure for quantifying the complexity of a function, and therefore generalization, is using some norm of the given function. Indeed, directly optimizing some of the norms can lead to improved generalization. For example, $\ell_2$ regularization on the parameters of a model can be seen as imposing an isotropic Gaussian prior over the parameters in maximum a posteriori estimation. We choose several representative norms (or measures based on norms) and compute our correlation coefficient between the measures and the generalization gap of the model.
+
+We study the following measures and their variants  (Table \ref{table:norm-margin}): \emc{spectral bound}, \emc{Frobenius distance from initialization}, \emc{$\ell_2$ Frobenius norm of the parameters}, \emc{Fisher-Rao metric} and \emc{path norm}.
+
+
+
+\begin{table}[htbp]
+\begin{center}
+{\tiny
+\setlength\tabcolsep{4.2pt}
+\begin{tabular}{@c|^c^c^c^c^c^c^c^c^c^c^c^c^c}
+\rowcolor{LightYellow}
+\rowstyle{\bfseries}
+ & & \multicolumn{1}{c}{\shortstack{batch\\ size}} & \multicolumn{1}{c}{\shortstack{dropout\\ \phantom{a}}} & \multicolumn{1}{c}{\shortstack{learning\\rate}} & \multicolumn{1}{c}{\shortstack{depth\\ \phantom{a}}} & \multicolumn{1}{c}{\shortstack{optimizer\\ \phantom{a}}} & \multicolumn{1}{c}{\shortstack{weight \\ decay}} & \multicolumn{1}{c}{\shortstack{width\\ \phantom{a}}} & \multicolumn{1}{c}{\shortstack{overall\\ $\tau$}} &
+\multicolumn{1}{c}{\shortstack{$\Psi$\\ \phantom{a}}} \\
+\hline
+\multirow{5}{*}{\begin{sideways}\textbf{Corr}\end{sideways}} & Frob distance \ref{eq:frob-dist} & -0.317 & -0.833 & -0.718 & 0.526 & -0.214 & -0.669 & -0.166 & -0.263 & -0.341 \\ 
+&Spectral orig \ref{eq:spec-origin} & -0.262 & -0.762 & -0.665 & -0.908 & -0.131 & -0.073 & -0.240 & -0.537 & -0.434 \\ 
+&Parameter norm \ref{eq:param-norm} & 0.236 & -0.516 & 0.174 & 0.330 & \textbf{0.187} & 0.124 & -0.170 & 0.073 & 0.052 \\ 
+&Path norm \ref{eq:path-norm} & 0.252 & \textbf{0.270} & 0.049 & \textbf{0.934} & 0.153 & 0.338 & \textbf{0.178} & \textbf{0.373} & \textbf{0.311} \\ 
+&Fisher-Rao \ref{eq:fisher-rao}& \textbf{0.396}&  0.147&	\textbf{0.240}&	-0.553&	0.120&	\textbf{0.551}&	0.177&	0.078&	0.154	\\		
+\cline{2-11}
+&oracle 0.02 & 0.380 & 0.657 & 0.536 & 0.717 & 0.374 & 0.388 & 0.360 & 0.714 & 0.487 \\ 
+\hline
+\rowcolor{LightCyan}
+ & & & & & & & & & $|\gS|=2$ & $\min \forall |\gS|$\\
+\hline
+\multirow{5}{*}{\begin{sideways}\textbf{MI}\end{sideways}} & Frob distance & 0.0462 & 0.0530 & 0.0196 &  \textbf{0.1559} & 0.0502 & 0.0379 & 0.0506 & 0.0128 & 0.0128 \\
+& Spectral orig  & \textbf{0.2197} &  \textbf{0.2815} &  \textbf{0.2045} & 0.0808 &  \textbf{0.2180} &  \textbf{0.2285} &  \textbf{0.2181} &  \textbf{0.0359} &  \textbf{0.0359}\\
+& Parameter norm & 0.0039 & 0.0197 & 0.0066 & 0.0115 & 0.0064 & 0.0049 & 0.0167 & 0.0047 & 0.0038\\
+& Path norm & 0.1027 & 0.1230 & 0.1308 & 0.0315 & 0.1056 & 0.1028 & 0.1160 & 0.0240 & 0.0240 \\
+& Fisher Rao & 0.0060 & 0.0072 & 0.0020 & 0.0713 & 0.0057 & 0.0014 & 0.0071 & 0.0018 & 0.0013 \\
+\cline{2-11}
+& oracle 0.05  & 0.1475 & 0.1167 & 0.1369 & 0.1241 & 0.1515 & 0.1469 & 0.1535 & 0.0503 & 0.0503\\
+\hline
+\end{tabular}
+}
+\caption{Numerical Results for Selected (Norm \&  Margin)-Based Complexity Measures}
+\label{table:norm-margin}
+\end{center}
+\end{table}
+
+
+\textbf{Spectral bound}:
+The most surprising observation here is that the {\em spectral complexity is strongly negatively correlated with generalization}, and negatively correlated with changes within every hyperparameter type. Most notably, it has strong negative correlation with the {\em depth} of the network, which may suggest that the largest singular values are not sufficient to capture the capacity of the model. To better understand the reason behind this observation, we investigate using different components of the spectral complexity as the measure. An interesting observation is that the Frobenius distance to initialization is negatively correlated, but the Frobenius norm of the parameters is slightly positively correlated with generalization, which contradicts some theories suggesting solutions closer to initialization should generalize better. A tempting hypothesis is that weight decay favors solution closer to the origin, but we did an ablation study on only models with 0 weight decay and found that the distance from initialization still correlates negatively with generalization.
+
+These observations correspond to choosing different reference matrices $\rmW_i^0$ for the bound: the distance corresponds to using the initialization as the reference matrices while the Frobenius norm of the parameters corresponds to using the origin as the reference. Since the Frobenius norm of the parameters shows better correlation, we use zero reference matrices in the spectral bound. This improved both $\tau$ and $\Psi$, albeit still negative. In addition, we extensively investigate the effect of different terms of the Spectral bound to isolate the effect; however, the results do not improve. These experiments can be found in the Appendix \ref{app:norm-margin}.
+
+\textbf{Path norm}: While path-norm is a proper norm in the function space but not in parameter space, we observe that it is positively correlated with generalization in all hyper-parameter types and achieves comparable $\tau$ (0.373) and $\Psi$ (0.311).
+
+\textbf{Fisher-Rao metric}:
+The Fisher-Rao metric is a lower bound \citep{liang2017fisher} on the path norm that has been recently shown to capture generalization. We observed that it overall shows worse correlation than the path norm; in particular, it is negatively correlated ($\tau=-0.553$) with the depth of the network, which contrasts with path norm that properly captures the effect of depth on generalization. A more interesting observation is that the Fisher-Rao metric achieves a positive $\Psi=0.154$ but its $\tau=0.078$ is essentially at chance. This may suggest that the metric {\em can capture a single hyper-parameter change but is not able to capture the interactions between different hyperparameter types}.
+
+\textbf{Effect of Randomness}:
+\texttt{dropout} and \texttt{batch size} (first 2 columns of Table \ref{table:norm-margin}) directly introduce randomness into the training dynamic. For batch size, we observed that the Frobenius displacement and spectral complexity both correlate negatively with the changes in batch size while the Frobenius norm of the parameters correlates positively with generalization. On the other hand, when changes happen to the magnitude dropout probability, we observed that all of the proper norms are negatively correlated with the generalization changes. Since increasing dropout usually reduces the generalization gap, this implies that increasing the dropout probability may be at least partially responsible for the growth in these norms. This is unexpected since increasing norm in principle implies higher model capacity which is usually more prone to overfitting.
+
+The overall picture does not change much going from the ranking correlation to mutual information, with a notable exception where spectral complexity has the highest conditional mutual information compared to all the other measures. This is due to the fact that the conditional mutual information is agnostic to the direction of correlation, and in the ranking correlation, spectral complexity has the highest absolute correlation. While this view might seem contradictory to classical view as the spectral complexity is a complexity measure which should be small to guarantee good generalization, it is nonetheless informative about the generalization of the model. Further, by inspecting the conditional mutual information for each hyperparameter, we find that the majority of spectral complexity's predictive power is due to its ability to capture the depth of the network, as the mutual information is significantly lower if depth is already observed.
+

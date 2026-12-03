@@ -1,0 +1,49 @@
+\subsection{Potential of Optimization-based Measures}
+Optimization is an indispensable component of deep learning. Numerous optimizers have been proposed for more stable training and faster convergence. How the optimization scheme and speed of optimization influence generalization of a model has been a topic of contention among the deep learning community \citep{merity2017regularizing, hardt2015train}. We study 3 representative optimizers \texttt{Momentum SGD}, \texttt{Adam}, and \texttt{RMSProp} with different initial learning rates in our experiments to thoroughly evaluate this phenomenon.
+We also consider other optimization related measures that are believed to correlate with generalization. These include (Table \ref{table:opt}):
+\begin{enumerate}
+    \item Number of iterations required to reach cross-entropy equals 0.1
+    \item Number of iterations required going from cross-entropy equals 0.1 to cross-entropy equals 0.01
+    \item Variance of the gradients after only seeing the entire dataset once (1 epoch)
+    \item Variance of the gradients when the cross-entropy is approximately 0.01
+\end{enumerate}
+
+\begin{table}[htbp]
+\begin{center}
+{\tiny
+\setlength\tabcolsep{4.2pt}
+\begin{tabular}{@c|^c^c^c^c^c^c^c^c^c^c^c^c^c}
+\rowcolor{LightYellow}
+\rowstyle{\bfseries}
+ & & \multicolumn{1}{c}{\shortstack{batch\\ size}} & \multicolumn{1}{c}{\shortstack{dropout\\ \phantom{a}}} & \multicolumn{1}{c}{\shortstack{learning\\rate}} & \multicolumn{1}{c}{\shortstack{depth\\ \phantom{a}}} & \multicolumn{1}{c}{\shortstack{optimizer\\ \phantom{a}}} & \multicolumn{1}{c}{\shortstack{weight\\decay}} & \multicolumn{1}{c}{\shortstack{width\\ \phantom{a}}} & \multicolumn{1}{c}{\shortstack{overall\\ $\tau$}} &
+\multicolumn{1}{c}{\shortstack{$\Psi$\\ \phantom{a}}} \\
+\hline
+\multirow{5}{*}{\begin{sideways}\textbf{Corr}\end{sideways}} & step to 0.1 \ref{eq:0.1step} & -0.664 & -0.861 & -0.255 &  \textbf{0.440} & -0.030 & -0.628 & 0.043 & -0.264 & -0.279 \\ 
+& step 0.1 to 0.01 \ref{eq:0.10.01step} & -0.151 & -0.069 & -0.014 & 0.114 & 0.072 & -0.046 & -0.021 & -0.088 & -0.016 \\ 
+& grad noise 1 epoch \ref{eq:grad-epoch1}& 0.071 &  \textbf{0.378} & 0.376 & -0.517 & 0.121 & 0.221 & 0.037 & 0.070 & 0.098 \\
+& grad noise final \ref{eq:grad-fianl} & \textbf{0.452} & 0.119 &  \textbf{0.427} & 0.141 &  \textbf{0.245} &  \textbf{0.432} &  \textbf{0.230} &  \textbf{0.311} &  \textbf{0.292} \\ 
+\cline{2-11}
+& oracle 0.02 & 0.380 & 0.657 & 0.536 & 0.717 & 0.374 & 0.388 & 0.360 & 0.714 & 0.487 \\ 
+\hline
+\rowcolor{LightCyan}
+ & & & & & & & & & $|\gS|=2$ & $\min \forall |\gS|$\\
+\hline
+\multirow{5}{*}{\begin{sideways}\textbf{MI}\end{sideways}} & step to 0.1 & 0.0349 & 0.0361 & 0.0397 & \textbf{0.1046} & 0.0485 & 0.0380 & 0.0568 & 0.0134 & 0.0134\\
+& step 0.1 to 0.01 & 0.0125 & 0.0031 & 0.0055 & 0.0093 & 0.0074 & 0.0043 & 0.0070 & 0.0032 & 0.0032\\
+& grad noise 1 epoch & 0.0051 & 0.0016 & 0.0028 & 0.0633 & 0.0113 & 0.0027 & 0.0052 & 0.0013 & 0.0013\\
+& grad noise final & \textbf{0.0623} & \textbf{0.0969} & \textbf{0.0473} & 0.0934 & \textbf{0.0745} & \textbf{0.0577} & \textbf{0.0763} & \textbf{0.0329} & \textbf{0.0329}\\
+\cline{2-11}
+& oracle 0.05  & 0.1475 & 0.1167 & 0.1369 & 0.1241 & 0.1515 & 0.1469 & 0.1535 & 0.0503 & 0.0503\\
+\hline
+\end{tabular}
+}
+\caption{Optimization-Based Measures}
+\label{table:opt}
+\end{center}
+\end{table}
+
+{\bf Number of Iterations:} The number of iterations roughly characterizes the speed of optimization, which has been argued to correlate with generalization. For the models considered here, we observed that {\em the initial phase (to reach cross-entropy value of 0.1) of the optimization is negatively correlated with the speed of optimization for both $\tau$ and $\Psi$}. This would suggest that the difficulty of optimization during the initial phase of the optimization benefits the final generalization. On the other hand, the speed of optimization going from cross-entropy 0.1 to cross-entropy 0.01 does not seem to be correlated with the generalization of the final solution. Importantly, the speed of optimization is not an explicit capacity measure so {\em either positive or negative correlation could potentially be informative}.
+
+{\bf Variance of Gradients:} {\em Towards the end of the training, the variance of the gradients also captures a particular type of ``flatness'' of the local minima. This measure is surprisingly predictive of the generalization both in terms of $\tau$ and $\Psi$, and more importantly, is positively correlated across every type of hyperparameter}. To the best of our knowledge, this is the first time this phenomenon has been observed. The connection between variance of the gradient and generalization is perhaps natural since much of the recent advancement in deep learning such as residual networks \citep{he2016deep} or batch normalization have enabled using larger learning rates to train neural networks. Stability with higher learning rates implies smaller noises in the minibatch gradient.
+With the mutual information metric, the overall observation is consistent with that of ranking correlation, but the final gradient noise also outperforms gradient noise at 1 epoch of training conditioned on the dropout probability.
+We hope that our work encourages future works in other possible measures based on optimization and during training.

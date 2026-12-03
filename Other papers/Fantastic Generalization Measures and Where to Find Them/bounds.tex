@@ -1,0 +1,334 @@
+\newpage
+\section{Extended Notation}
+\label{sec:extended_notation}
+
+Given any margin value $\gamma\geq 0$, we define the margin loss $L_{\gamma}$ as follows:
+\begin{equation}
+    L_{\gamma}(f_\rvw) \triangleq \E_{(\rmX,y)\sim \gD}\left[ I\big(f_\rvw(\rmX)[y] \leq \gamma + \max_{j\neq y} f_\rvw(\rmX)[j]\big)\right]
+\end{equation}
+and $\hat{L}_{\gamma}$ is defined in an analogous manner on the training set. Further, for any vector $\rvv$, we denote by $\norm{\rvv}_2$ the $\ell_2$ norm of $\rvv$. For any tensor $\rmW$, let $\norm{\rmW}_F \triangleq \norm{\vecc(\rmW)}$. We also denote $\norm{\rmW}_2$ as the spectral norm of the tensor $\rmW$ when used with a convolution operator. For convolutional operators, we compute the true singular value with the method proposed by \citet{sedghiconv} through FFT.
+
+We denote a tensor as $\rmA$, vector as $\boldsymbol{a}$, and scalar as $A$ or $a$. For any $1\leq j \leq k$, consider a $k$-th order tensor $\rmA$ and a $j$-th order tensor $\rmB$ where dimensions of $\rmB$ match the last $j$ dimensions of $\rmA$. We then define the product operator $\otimes_j$:
+
+ \begin{equation}
+     (\rmA \otimes_j \rmB)_{i_1,\dots,i_{k-j}} \triangleq \inner{\rmA_{i_1,\dots,i_{k-j}}}{\rmB} \,,
+ \end{equation}
+ where $i_1,\dots,i_{k-j}$ are indices. We also assume that the input images have dimension $n\times n$ and there are $\nc$ classes. Given the number of input channels $c_{\IN}$, number of output channels $c_{\OUT}$, 2D square kernel with side length $k$, stride $s$, and padding $p$, we define the convolutional layer $\conv_{\rmW,s,p}$ as follows:
+
+ \begin{equation}
+ \conv_{\rmW,s,p}(\rmX)_{i_1,i_2} \triangleq \rmW \otimes_3 \patch_{s(i_1-1)+1,s(i_2-1)+1,k}\left(\pad_p(\rmX)\right) \qquad \forall 1 \leq i_1,i_2 \leq \lfloor \frac{n+2p-k}{s}\rfloor
+ \end{equation}
+ where $\rmW \in \R^{c_{\OUT} \times c_{\IN} \times k \times k}$ is the convolutional parameter tensor, $\patch_{i,j,k}(\rmZ)$ is a $k\times k$ patch of $\rmZ$ starting from the point $(i,j)$, and $\pad_p$ is the padding operator which adds $p$ zeros to top, bottom, left and right of $\rmX$:
+\begin{equation}
+ \pad_p(\rmX)_{i_1,i_2,j} = 
+ \begin{cases}
+     \rmX_{i_1,i_2}& p<i_1,i_2\leq n+p\\
+     0 & \text{otherwise}
+ \end{cases} \,.
+\end{equation}
+
+We also define the max-pooling operator $\pool_{k,s,p}$ as follows:
+
+\begin{equation}
+ \pool_{k,s,p}(\rmX)_{i_1,i_2,j} = \max(\patch_{s(i_1-1)+1,s(i_2-1)+1}\left(\pad_p(\rmX_{:,:,j})\right)) \qquad \forall 1 \leq i_1,i_2 \leq \lfloor \frac{n+2p-k}{s}\rfloor
+\end{equation}
+
+We denote by $f_{\rmW,s}$ a convolutional network such that $\rmW_i\in \R^{c_i \times c_{i-1} \times k_i \times k_i}$ is the convolution tensor and $s_i$ is the convolutional stride at layer $i$. At Layer $i$, we assume the sequence of convolution, ReLU and max-pooling where the max pooling has kernel $k_i'$ and stride $s_i'$. Lack of max-pooling in some layers can be achieved by setting $k'_i=s'_i=1$. We consider classification tasks and denote the number of classes by $\nc$.
+
+
+
+\section{Complexity Measures}\label{sec:gen_bounds}
+In this section, we look at different complexity measures. When a measure $\mu$ is based on a generalization bound, we chose it so that the following is true with probability $0.99$ (we choose the failure probability $\delta$ to be 0.01):
+\begin{equation}
+L \leq \hat{L} + \sqrt{\frac{\mu}{m}}
+\end{equation}
+We also consider  measures which do not provably bound the generalization error and evaluate those.
+
+
+Note that in almost all cases, the canonical ordering given based on some ``common" assumptions are positively correlated with the generalization in terms of both $\tau$ and $\Psi$; however, for optimizer, the correlation $\tau$ is close to 0. This implies that the choice of optimizer is only essentially uncorrelated with the generalization gap in the range of models we consider. This ordering helps validate many techniques used by the practioners.
+
+\subsection{VC-Dimension Based Measures} \label{vc-derivation}
+We start by restating the theorem in \citep{bartlett19} which provides an upper bound on the VC-dimension of any piece-wise linear network.
+\begin{theorem}[\cite{bartlett19}]\label{thm:vc}
+Let $\mathcal{F}$ be the class of feed-forward networks with a fixed computation graph of depth $d$ and ReLU activations. Let $a_i$ and $q_i$ be the number of activations and parameters in layer $i$. Then VC-dimension of $\gF$ can be bounded as follows:
+\begin{equation*}
+\text{VC}(\gF) \leq d + \left(\sum_{i=1}^d (d-i+1)q_i \right)\log_2\left(8e\sum_{i=1}^dia_i\log_2\left(4e\sum_{j=1}^d ja_j\right)\right)
+\end{equation*}
+\end{theorem}
+
+\begin{theorem}\label{thm:conv-vc}
+Given a convolutional network $f$, for any $\delta>0$, with probability $1-\delta$ over the the training set:
+\begin{equation}
+    L \leq \hat{L} + 4000\sqrt{\frac{d\log_2\left(6dn\right)^3\sum_{i=1}^{d} k_i^2c_ic_{i-1}}{m}} + \sqrt{\frac{\log(1/\delta)}{m}}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We simplify the bound in Theorem~\ref{thm:vc} using a $d'$ to refer to the depth instead of $d$:
+\begin{align*}
+\text{VC}(\gF) &\leq d' + \left(\sum_{i=1}^{d'} (d-i+1)q_i \right)\log_2\left(8e\sum_{i=1}^{d'}ia_i\log_2\left(4e\sum_{j=1}^{d'} ja_j\right)\right)\\
+&\leq d' + \left(\sum_{i=1}^{d'} (d'-i+1)q_i \right)\log_2\left(8e\sum_{i=1}^{d'}ia_i\right)^2\\
+&\leq d' + 2\log_2\left(8e\sum_{i=1}^{d'}ia_i\right)\sum_{i=1}^{d'} (d'-i+1)q_i\\
+&\leq 3d'\log_2\left(8e\sum_{i=1}^{d'}ia_i\right)\sum_{i=1}^{d'} q_i\\
+\end{align*}
+In order to extend the above bound to a convolutional network, we need to present a pooling layer with ReLU activations. First note that maximum of two inputs can be calculated using two layers with ReLU and linear activations as $\max(x_1,x_2)=x_1+ReLU(x_2-x_1)$. Now, since max-pooling at layer $i$ has kernel sizes $k'_i$, we need $\ceil{4\log_2(k'_i)}$ layers to present that but given that the kernel size of the max-pooling layer is at most size of the image, we have
+$$
+\ceil{4\log_2(k'_i)} \leq \ceil{4\log_2(n^2)} \leq \ceil{8\log_2(n)} \leq 9\log_2(n)
+$$
+Therefore, we have $d'\leq 9d\log_2(n)$. The number of activations in any of these layers is at most $n^2c_i$ since there are at most $n^2$ pairs of neighbor pixels in an $n\times n$ image with $c_i$ channels. We ignore strides when calculating the upper bound since it only reduces number of activations at a few layers and does not change the bound significantly. Using these bounds on$d'$, $a_i$ and $q_i$ the equivalent network, we can bound the VC dimension as follows:
+\begin{align*}
+\text{VC}(\gF) &\leq 27d\log_2(n)\log_2\left(8e(9d\log_2(n))^2n^2\right)(9\log_2(n))\sum_{i=1}^{d} k_i^2c_{i-1}(c_i+1)\\
+&\leq 729d\log_2(n)^2\log_2\left(6dn\right)\sum_{i=1}^{d} k_i^2c_{i-1}(c_i+1)\\
+&\leq 729d\log_2\left(6dn\right)^3\sum_{i=1}^{d} k_i^2c_{i-1}(c_i+1)\\
+\end{align*}
+For binary classifiers, generalization error can be in terms of Rademacher complexity \citep{mohri2012foundations} which in turn can be bounded by $72\sqrt{\text{VC}/m}$~\citep{Cunha13}. Therefore, we can get the following\footnote{The generalization gap is bounded by two times Rademacher Complexity, hence the constant 144.} generalization bound:
+\begin{equation}
+    L \leq \hat{L} + 144\sqrt{\frac{VC(\gF)}{m}} + \sqrt{\frac{\log(1/\delta)}{m}}
+\end{equation}
+For multi-class classification, the generalization error can be similarly bounded by Graph dimension which is an extension of VC-dimension. A simple approach get a bound on Graph dimension is to consider all pairs of classes as binary classification problem which bounds the graph dimension by $\nc^2 \,\, VC(\gF)$. There, putting everything together, we get the following generalization bound:
+\begin{equation}
+    L \leq \hat{L} + 4000 \nc \sqrt{\frac{d\log_2\left(6dn\right)^3\sum_{i=1}^{d} k_i^2c_{i-1}(c_i+1)}{m}} + \sqrt{\frac{\log(1/\delta)}{m}}
+\end{equation}
+\end{proof}
+Inspired by Theorem~\ref{thm:conv-vc}, we define the following $VC$-based measure for generalization:
+\begin{equation}
+    \label{eq:vc}
+    \mu_{VC}(f_\rvw) = \left(4000 \nc \sqrt{d\log_2\left(6dn\right)^3\sum_{i=1}^{d} k_i^2c_{i-1}(c_i+1)} + \sqrt{\log(1/\delta)}\right)^2
+\end{equation}
+Since some of the dependencies in the above measure are probably proof artifacts, we also define another measure that is nothing but the number of parameters of the model:
+\begin{equation}
+    \label{eq:num_p}
+    \mu_{\text{param}} = \sum_{i=1}^{d} k_i^2c_{i-1}(c_i+1)
+\end{equation}
+
+
+
+\subsubsection{Measures on the output of the network}\label{sec:output-measures}
+While measures that can be calculated only based on the output of the network cannot reveal complexity of the network, they can still be very informative for predicting generalization. Therefore, we define a few measures that can be calculated solely based on the output of the network. 
+
+We start by looking at the cross-entropy over the output. Even though we used a cross-entropy based stopping criterion, the cross-entropy of the final models is not exactly the same as the stopping criterion and it could be informative. Hence we define the following measure:
+\begin{equation}
+\label{eq:xent}
+    \mu_{\text{cross-entropy}} = \frac{1}{m}\sum_{i=1}^m \ell(f_\rvw(\rmX_i),y_i)
+\end{equation}
+where $\ell$ is the cross-entropy loss.
+
+Another useful and intuitive notion that appears in generalization bounds is margin. In all measures that involve margin $\gamma$, we set the margin $\gamma$ to be the $10$-th percentile of the margin values on the training set and therefore ensuring $\hat{L}_\gamma\leq 0.1$. Even though margin alone is not a sensible generalization measure and can be artificially increased by scaling up the magnitude of the weights, it could still reveal information about training dynamics and therefore be informative.  We report the following measure based on the margin:
+\begin{equation}\label{eq:1-over-margin}
+    \mu_{\text{1/margin}}(f_\rvw) = \frac{1}{\gamma^2}
+\end{equation}
+
+Finally, entropy of the output is another interesting measure and it has been shown that regularizing it can improve generalization in deep learning \citep{pereyra2017regularizing}. With a fixed cross-entropy, increasing the entropy corresponds to distribute the uncertainty of the predictions equally among the wrong labels which is connected to label smoothing and increasing the margin. We define the following measure which is the negative entropy of the output of the network:
+\begin{equation}
+\label{eq:entropy}
+    \mu_{\text{neg-entropy}}(f_\rvw) = \frac{1}{m}\sum_{i=1}^m\sum_{j=1}^\nc p_i[j]\log(p_i[j])
+\end{equation}
+where $p_i[j]$ is the predicted probability of the class $j$ for the input data $\rmX_i$.
+
+
+
+\subsection{(Norm \& Margin)-Based Measures}
+\label{app:norm-margin}
+Several generalization bounds have been proved for neural networks using margin and norm notions. In this section, we go over several such measures. For fully connected networks, \cite{bartlett2002rademacher} have shown a bound based on product of $\ell_{1,\infty}$ norm of the layer weights times a $2^d$ factor where $\ell_{1,\infty}$ is the maximum over hidden units of the $\ell_2$ norm of the incoming weights to the hidden unit. \cite{neyshabur2015norm} proved a bound based on product of Frobenius norms of the layer weights times a $2^d$ factor and \cite{golowich2017size} was able to improve the factor to $\sqrt{d}$. \cite{bartlett2017spectrally} proved a bound based on product of spectral norm of the layer weights times sum over layers of ratio of Frobenius norm to spectral norm of the layer weights and \cite{neyshabur2017pac} showed a similar bound can be achieved in a simpler way using PAC-bayesian framework.
+
+
+\paragraph{Spectral Norm}Unfortunately, none of the above founds are directly applicable to convolutional networks. \cite{pitas2017pac} built on \cite{neyshabur2017pac} and extended the bound on the spectral norm to convolutional networks. The bound is very similar to the one for fully connected networks by \cite{bartlett2017spectrally}. We next restate their generalization bound for convolutional networks including the constants.
+
+\begin{theorem}[\cite{pitas2017pac}]\label{thm:spectral}
+Let $B$ an upper bound on the $\ell_2$ norm of any point in the input domain. For any $B,\gamma, \delta>0$, the following bound holds with probability $1-\delta$ over the training set:
+\begin{equation}
+    L \leq \hat{L}_\gamma + \sqrt{\frac{\left(84B\sum_{i=1}^d k_i\sqrt{c_i}+\sqrt{\ln(4n^2d)}\right)^2 \prod_{i=1}^d \norm{\rmW_i}_2^2 \sum_{j=1}^d \frac{\norm{\rmW_j-\rmW_j^0}_F^2}{\norm{\rmW_j}_2^2}+ \ln(\frac{m}{\delta})}{\gamma^2 m} }
+\end{equation}
+\end{theorem}
+Inspired by the above theorem, we define the following spectral measure:
+\begin{equation}
+\label{eq:spec-init}
+\mu_{\text{spec,init}}(f_\rvw) = \frac{\left(84B\sum_{i=1}^d k_i\sqrt{c_i}+\sqrt{\ln(4n^2d)}\right)^2 \prod_{i=1}^d \norm{\rmW_i}_2^2 \sum_{j=1}^d \frac{\norm{\rmW_j-\rmW_j^0}_F^2}{\norm{\rmW_j}_2^2}+ \ln(\frac{m}{\delta})}{\gamma^2}
+\end{equation}
+The generalization bound in Theorem~\ref{thm:spectral} depends on reference tensors $\rmW^0_i$. We chose the initial tensor as the reference in the above measure but another reasonable choice is the origin which gives the following measures:
+\begin{equation}\label{eq:spec-origin}
+\mu_{\text{spec-orig}}(f_\rvw) = \frac{\left(84B\sum_{i=1}^d k_i\sqrt{c_i}+\sqrt{\ln(4n^2d)}\right)^2 \prod_{i=1}^d \norm{\rmW_i}_2^2 \sum_{j=1}^d \frac{\norm{\rmW_j}_F^2}{\norm{\rmW_j}_2^2}+ \ln(\frac{m}{\delta})}{\gamma^2}
+\end{equation}
+Since some of the terms in the generalization bounds might be proof artifacts, we also measure the main terms in the generalization bound:
+\begin{align}
+\label{eq:spec-init-main}
+\mu_{\text{spec-init-main}}(f_\rvw) &= \frac{\prod_{i=1}^d \norm{\rmW_i}_2^2 \sum_{j=1}^d \frac{\norm{\rmW_j-\rmW_j^0}_F^2}{\norm{\rmW_j}_2^2}}{\gamma^2}\\
+\label{eq:spec-orig-main}
+\mu_{\text{spec-orig-main}}(f_\rvw) &= \frac{\prod_{i=1}^d \norm{\rmW_i}_2^2 \sum_{j=1}^d \frac{\norm{\rmW_j}_F^2}{\norm{\rmW_j}_2^2}}{\gamma^2}
+\end{align}
+We further look at the main two terms in the bound separately to be able to differentiate their contributions.
+\begin{align}
+\mu_{\text{spec-init-main}}(f_\rvw) &=\frac{\prod_{i=1}^d \norm{\rmW_i}_2^2 \sum_{j=1}^d \frac{\norm{\rmW_j-\rmW_j^0}_F^2}{\norm{\rmW_j}_2^2}}{\gamma^2}\\
+\mu_{\text{spec-orig-main}}(f_\rvw) &= \frac{\prod_{i=1}^d \norm{\rmW_i}_2^2 \sum_{j=1}^d \frac{\norm{\rmW_j}_F^2}{\norm{\rmW_j}_2^2}}{\gamma^2}\\
+\label{eq:prod-spec-over-margin}
+\mu_{\text{prod-of-spec/margin}}(f_\rvw) &= \frac{\prod_{i=1}^d \norm{\rmW_i}_2^2}{\gamma^2}\\
+\label{eq:prod-spec-over}
+\mu_{\text{prod-of-spec}}(f_\rvw) &= \prod_{i=1}^d \norm{\rmW_i}_2^2\\
+\label{eq:fro-over-spec}
+\mu_{\text{fro/spec}}(f_\rvw) &= \sum_{i=1}^d \frac{\norm{\rmW_i}_F^2}{\norm{\rmW_i}_2^2}
+\end{align}
+Finally, since product of spectral norms almost certainly increases with depth, we look at the following measure which is equal to the sum over squared spectral norms after rebalancing the layers to have the same spectral norms:
+\begin{align}
+\label{eq:sum-of-spec-over-margin}
+\mu_{\text{sum-of-spec/margin}}(f_\rvw) &= d \left(\frac{\prod_{i=1}^d\norm{\rmW_i}_2^2}{\gamma^2}\right)^{1/d}\\
+\label{eq:sum-of-spec}
+\mu_{\text{sum-of-spec}}(f_\rvw) &= d \left(\norm{\rmW_i}_2^2\right)^{1/d}
+\end{align}
+
+
+\paragraph{Frobenius Norm} The generalization bound given in \cite{neyshabur2015norm} is not directly applicable to convolutional networks. However, Since for each layer $i$, we have $\norm{\rmW_i}_2 \leq k_i^2\norm{\rmW_i}_F$ and therefore by Theorem~\ref{thm:spectral}, we can get an upper bound on the test error based on product of Frobenius norms. Therefore, we define the following measure based on the product of Frobenius norms:
+\begin{align}
+\label{eq:prod-of-fro-over-margin}
+ \mu_{\text{prod-of-fro/margin}}(f_\rvw) &= \frac{\prod_{i=1}^d \norm{\rmW_i}_F^2}{\gamma^2}\\
+  \label{eq:prod-of-fro}
+    \mu_{\text{prod-of-fro}}(f_\rvw) &= \prod_{i=1}^d \norm{\rmW_i}_F^2
+\end{align}
+We also look at the following measure with correspond to sum of squared Frobenius norms of the layers after rebalancing them to have the same norm:
+\begin{align}
+    \label{eq:sum-of-fro-over-margin}
+    \mu_{\text{sum-of-fro/margin}}(f_\rvw) &= d \left(\frac{\prod_{i=1}^d \norm{\rmW_i}_F^2}{\gamma^2}\right)^{1/d}\\
+   \label{eq:sum-of-fro}
+    \mu_{\text{sum-of-fro}}(f_\rvw) &= d \left(\prod_{i=1}^d \norm{\rmW_i}_F^2\right)^{1/d}
+\end{align}
+Finally, given recent evidence on the importance of distance to initialization~\citep{dziugaite2017computing,nagarajan2019generalization,neyshabur2018towards}, we calculate the following measures:
+\begin{align}
+\label{eq:frob-dist}
+    \mu_{\text{frobenius-distance }}(f_\rvw) &= \sum_{i=1}^d \norm{\rmW_i-\rmW_i^0}_F^2\\
+\label{eq:spec-dist}
+    \mu_{\text{dist-spec-init}}(f_\rvw) &= \sum_{i=1}^d \norm{\rmW_i-\rmW_i^0}_2^2
+\end{align}
+In case when the reference matrix $\rmW_i^0=0$ for all weights, Eq (\ref{eq:frob-dist}) the Frobenius norm of the parameters which also correspond to distance from the origin:
+\begin{equation}
+    \label{eq:param-norm}
+    \mu_{\text{param-norm}}(f_\rvw) = \sum_{i=1}^d\norm{\rmW_i}_F^2
+\end{equation}
+
+
+\paragraph{Path-norm} Path-norm was introduced in \cite{neyshabur2015norm} as an scale invariant complexity measure for generalization and is shown to be a useful geometry for optimization \cite{neyshabur2015path}. To calculate path-norm, we square the parameters of the network, do a forward pass on an all-ones input and then take square root of sum of the network outputs. We define the following measures based on the path-norm:
+\begin{align}
+\label{eq:path-norm-over-margin}
+    \mu_{\text{path-norm/margin}}(f_\rvw) &= \frac{\sum_i f_{\rvw^2}(\bf{1})[i]}{\gamma^2}\\
+\label{eq:path-norm}
+    \mu_{\text{path-norm}}(f_\rvw) &= \sum_i f_{\rvw^2}(\bf{1})
+\end{align}
+where $\rvw^2=\rvw \circ \rvw$ is the element-wise square operation on the parameters.
+
+
+\paragraph{Fisher-Rao Norm} Fisher-Rao metric was introduced in \cite{liang2017fisher} as a complexity measure for neural networks. \cite{liang2017fisher} showed that Fisher-Rao norm is a lower bound on the path-norm and it correlates in some cases. We define a measure based on the Fisher-Rao matric of the network:
+\begin{equation}
+\label{eq:fisher-rao}
+    \mu_{\text{Fisher-Rao}}(f_\rvw) = \frac{(d+1)^2}{m}\sum_{i=1}^m \inner{\rvw}{\nabla_\rvw \ell(f_\rvw(\rmX_i)),y_i}^2
+\end{equation}
+where $\ell$ is the cross-entropy loss.
+
+
+
+\subsection{Flatness-based Measures}
+PAC-Bayesian framework~\citep{mcallester1999pac} allows us to study flatness of a solution and connect it to generalization. Given a prior $P$ is is chosen before observing the training set and a posterior $Q$ which is a distribution on the solutions of the learning algorithm (and hence depends on the training set), we can bound the expected generalization error of solutions generated from $Q$ with high probability based on the $\KL$ divergence of $P$ and $Q$. The next theorem states a simplified version of PAC-Bayesian bounds.
+
+\begin{theorem}
+For any $\delta>0$, distribution $D$, prior $P$, with probability $1-\delta$ over the training set, for any posterior $Q$ the following bound holds:
+\begin{equation}
+\label{pac-bayes-bound}
+\E_{\rvv\sim Q}\left[L(f_\rvv)\right] \leq \E_{\rvw\sim Q}\left[\hat{L}(f_\rvv)\right] + \sqrt{\frac{\KL(Q||P) + \log\left(\frac{m}{\delta}\right)}{2(m-1)}}
+\end{equation}
+\end{theorem}
+If $P$ and $Q$ are Gaussian distributions with $P=\gN(\mu_P,\Sigma_P)$ amd $Q=\gN(\mu_Q,\Sigma_Q)$, then the $\KL$-term can be written as follows:
+\begin{equation*}\label{eq:KL-gaussian}
+\KL(\gN(\mu_Q,\Sigma_Q)||\gN(\mu_P,\Sigma_P)) = \frac{1}{2}\left[\text{tr}\left(\Sigma_P^{-1}\Sigma_Q\right)+ \left(\mu_Q-\mu_P\right)^\top \Sigma_P^{-1}\left(\mu_Q-\mu_P\right)- k + \ln(\frac{\det \Sigma_P}{\det \Sigma_Q})\right].
+\end{equation*}
+Setting $Q=\gN(\rvw,\sigma^2I)$ and $P=\gN(\rvw^0,\sigma^2I)$ similar to \cite{neyshabur2017exploring}, the $\KL$ term will be simply $\frac{\norm{\rvw-\rvw^0}_2^2}{2\sigma^2}$. However, since $\sigma$ belongs to prior, if we search to find a value for $\sigma$, we need to adjust the bound to reflect that. Since we search over less than 20000 predefined values of $\sigma$ in our experiments, we can use the union bound which changes the logarithmic term to $\log(20000m/\delta)$ and we get the following bound:
+\begin{equation}
+\label{eq:pb-bound}
+\E_{\rvu\sim \gN(u,\sigma^2I)}\left[L(f_{\rvw+\rvu})\right] \leq \E_{\rvu\sim \gN(u,\sigma^2I)}\left[\hat{L}(f_{\rvw+\rvu})\right] + \sqrt{\frac{\frac{\norm{\rvw-\rvw^0}_2^2}{4\sigma^2} + \log(\frac{m}{\sigma})+10}{m-1}}
+\end{equation}
+Based on the above bound, we define the following measures using the origin and initialization as reference tensors:
+\begin{align}
+    \label{eq:pb-init}
+    \mu_{\text{pac-bayes-init}}(f_\rvw) &= \frac{\norm{\rvw-\rvw^0}_2^2}{4\sigma^2} + \log(\frac{m}{\sigma})+10\\
+    \label{eq:pb-origin}
+    \mu_{\text{pac-bayes-orig}}(f_\rvw) &= \frac{\norm{\rvw}_2^2}{4\sigma^2} + \log(\frac{m}{\delta})+10
+\end{align}
+where $\sigma$ is chosen to be the largest number such that $\E_{\rvu\sim \gN(u,\sigma^2I)}\left[\hat{L}(f_{\rvw+\rvu})\right] \leq 0.1$. 
+ 
+The above framework captures flatness in the expected sense since we add Gaussian perturbations to the parameters. Another notion of flatness is the worst-case flatness where we search for the direction that changes the loss the most. This is motivated by \citep{keskar2016large} where they observe that this notion would correlate to generalization in the case of different batch sizes. We can use PAC-Bayesian framework to give generalization bounds for worst-case perturbations as well. The magnitude of a Gaussian variable with with variance $\sigma^2$ is at most $\sigma\sqrt{2\log(2/\delta)}$ with probability $1-\delta/2$. Applying a union bound on all parameters, we get that with probability $1-\delta/2$ the magnitude of the Gaussian noise is at most $\alpha = \sigma\sqrt{2\log(2\omega/\delta)}$ where $\omega$ is the number of parameters of the model. Therefore, we can get the following generalization bound:
+\begin{equation}
+\label{eq:sharpness-bound}
+\E_{\rvu\sim \gN(u,\sigma^2I)}\left[L(f_{\rvw+\rvu})\right] \leq \max_{|u_i|\leq \alpha}\hat{L}(f_{\rvw+\rvu}) + \sqrt{\frac{\frac{\norm{\rvw-\rvw^0}_2^2\log(2\omega/\delta)}{2\alpha^2} + \log(\frac{2m}{\delta})+10}{m-1}}
+\end{equation}
+Inspired by the above bound, we define the following measures:
+\begin{align}
+    \label{eq:sp-init}
+    \mu_{\text{sharpness-init}}(f_\rvw) &= \frac{\norm{\rvw-\rvw^0}_2^2\log(2\omega)}{4\alpha^2} + \log(\frac{m}{\sigma})+10\\
+    \label{eq:sp-origin}
+    \mu_{\text{sharpness-orig}}(f_\rvw) &= \frac{\norm{\rvw}_2^2\log(2\omega)}{4\alpha^2} + \log(\frac{m}{\delta})+10
+\end{align}
+where $\alpha$ is chosen to be the largest number such that $\max_{|u_i|\leq \alpha}\hat{L}(f_{\rvw+\rvu}) \leq 0.1$.
+
+To understand the importance of the flatness parameters $\sigma$ and $\alpha$, we also define the following measures:
+\begin{align}
+\label{eq:pb-flatness}
+    \mu_{\text{pac-bayes-flatness}}(f_\rvw) &= \frac{1}{\sigma^2}\\
+\label{eq:sp-flatness}
+    \mu_{\text{sharpness-flatness}}(f_\rvw) &= \frac{1}{\alpha^2}
+\end{align}
+where $\alpha$ and $\sigma$ are computed as explained above.
+
+\paragraph{Magnitude-aware Perturbation Bounds}
+The magnitude of perturbation in \citep{keskar2016large} was chosen so that for each parameter the ratio of magnitude of perturbation to the magnitude of the parameter is bounded by a constant $\alpha'$\footnote{They actually used a slightly different version which is a combination of the two perturbation bounds we calculated here. Here, for more clarity, we decomposed it into two separate perturbation bounds.}. Following a similar approach, we can choose the posterior for parameter $i$ in PAC-Bayesian framework to be $\gN(w_i,\sigma'^2|w_i|^2 + \eps^2)$. Now, substituting this in the Equation~\eqref{eq:KL-gaussian} and solving for the prior $\gN(\rvw^0, \sigma_P^2)$ that minimizes the $\KL$ term by setting the gradient with respect to $\sigma^P_2$ to zero, $\KL$ can be written as follows:
+\begin{align*}
+2\KL(Q||P)&=\omega\log\left(\frac{\sigma'^2+1}{\omega}\norm{\rvw-\rvw^0}_2^2 + \eps^2\right) - \sum_{i=1}^{\omega} \log\left(\sigma'^2|w_i-w_i^0|^2+\eps^2\right)\\
+&=\sum_{i=1}^{\omega}\log\left(\frac{\eps^2+ (\sigma'^2+1)\norm{\rvw-\rvw^0}_2^2/\omega}{\eps^2+\sigma'^2|w_i-w_i^0|^2}\right)
+\end{align*}
+Therefore, the generalization bound can be written as follows
+\begin{equation}
+\label{eq:mag-pacbayes}
+\E_{\rvu}\left[L(f_{\rvw+\rvu})\right] \leq \E_{\rvu}\left[\hat{L}(f_{\rvw+\rvu})\right] + \sqrt{\frac{\frac{1}{4}\sum_{i=1}^{\omega}\log\left(\frac{\eps^2+ (\sigma'^2+1)\norm{\rvw-\rvw^0}_2^2/\omega}{\eps^2+\sigma'^2|w_i-w_i^0|^2}\right) + \log(\frac{m}{\delta})+10}{m-1}}
+\end{equation}
+where $u_i\sim \gN(0,\sigma'^2|w_i|+\eps^2)$, $\eps=1e-3$ and $\sigma'$ is chosen to be the largest number such that $\E_{\rvu}\left[\hat{L}(f_{\rvw+\rvu})\right]\leq 0.1$. We define the following measures based on the generalization bound:
+\begin{align}
+\label{eq:pacbayes-mag-init}
+    \mu_{\text{pac-bayes-mag-init}}(f_\rvw) &= \frac{1}{4}\sum_{i=1}^{\omega}\log\left(\frac{\eps^2+ (\sigma'^2+1)\norm{\rvw-\rvw^0}_2^2/\omega}{\eps^2+\sigma'^2|w_i-w_i^0|^2}\right) + \log(\frac{m}{\delta})+10\\
+    \label{eq:pacbayes-mag-orig}
+    \mu_{\text{pac-bayes-mag-orig}}(f_\rvw) &= \frac{1}{4}\sum_{i=1}^{\omega}\log\left(\frac{\eps^2+ (\sigma'^2+1)\norm{\rvw}_2^2/\omega}{\eps^2+\sigma'^2|w_i-w_i^0|^2}\right) + \log(\frac{m}{\delta})+10
+\end{align}
+We also follow similar arguments are before to get a similar bound on the worst-case sharpness:
+\begin{equation}
+\label{eq:mag-sharpness}
+\E_{\rvu}\left[L(f_{\rvw+\rvu})\right] \leq \max_{|u_i|\leq \alpha'|w_i|+\eps}\hat{L}(f_{\rvw+\rvu}) + \sqrt{\frac{\frac{1}{4}\sum_{i=1}^{\omega}\log\left(\frac{\eps^2+ (\alpha'^2+4\log(2\omega/\delta))\norm{\rvw-\rvw^0}_2^2/\omega}{\eps^2+\alpha'^2|w_i-w_i^0|^2}\right) + \log(\frac{m}{\delta})+10}{m-1}}
+\end{equation}
+We look at the following measures based on the above bound:
+\begin{align}
+\label{eq:pac-sp-mag-init}
+    \mu_{\text{pac-sharpness-mag-init}}(f_\rvw) &=\frac{1}{4}\sum_{i=1}^{\omega}\log\left(\frac{\eps^2+ (\alpha'^2+4\log(2\omega/\delta))\norm{\rvw-\rvw^0}_2^2/\omega}{\eps^2+\alpha'^2|w_i-w_i^0|^2}\right) + \log(\frac{m}{\delta})+10\\
+    \label{eq:pac-sp-mag-orig}
+    \mu_{\text{pac-sharpness-mag-orig}}(f_\rvw) &= \frac{1}{4}\sum_{i=1}^{\omega}\log\left(\frac{\eps^2+ (\alpha'^2+4\log(2\omega/\delta))\norm{\rvw}_2^2/\omega}{\eps^2+\alpha'^2|w_i-w_i^0|^2}\right) + \log(\frac{m}{\delta})+10
+\end{align}
+Finally, we look at measures that are only based the sharpness values computed above:
+\begin{align}
+\label{eq:pac-bayes-mag-flat}
+    \mu_{\text{pac-bayes-mag-flat}}(f_\rvw) &= \frac{1}{\sigma'^2}\\
+\label{eq:sharpness-mag-flat}
+    \mu_{\text{sharpness-mag-flat}}(f_\rvw) &= \frac{1}{\alpha'^2}
+\end{align}
+where $\alpha$ and $\sigma$ are computed as explained above.
+
+
+\subsection{Optimization-based Measures}
+There are mixed results about how the optimization speed is relevant to generalization. On one hand we know that adding Batch Normalization or using shortcuts in residual architectures help both optimization and generalization and \cite{hardt2015train} suggests that faster optimization results in better generalization. On the other hand, there are empirical results showing that adaptive optimization methods that are faster, usually generalize worse~\citep{wilson2017marginal}. Here, we put these hypothesis into test by looking at the number of steps to achieve cross-entropy 0.1 and the number of steps needed to go from cross-entropy 0.1 to 0.01:
+
+\begin{align}
+\label{eq:0.1step}
+    \mu_{\text{\#steps-0.1-loss}}(f_\rvw) &= \text{\#steps from initialization to 0.1 cross-entropy} \\
+\label{eq:0.10.01step}
+    \mu_{\text{\#steps-0.1-0.01-loss}}(f_\rvw) &= \text{\#steps from 0.1 to 0.01 cross-entropy}
+\end{align}
+The above measures tell us if the speed of optimization at early or late stages can be informative about generalization. We also define measures that look at the SGD gradient noise after the first epoch and at the end of training at cross-entropy 0.01 to test the gradient noise can be predictive of generalization:
+\begin{align}
+\label{eq:grad-epoch1}
+    \mu_{\text{grad-noise-epoch1}}(f_\rvw) &= \text{Var}_{(\rmX,y)~S}\left(\nabla_\rvw \ell(f_{\rvw^1}(\rmX),y)\right)\\
+\label{eq:grad-fianl}
+    \mu_{\text{grad-noise-final}}(f_\rvw) &= \text{Var}_{(\rmX,y)~S}\left(\nabla_\rvw \ell(f_\rvw(\rmX),y)\right)
+\end{align}
+where $\rvw^1$ is the weight vector after the first epoch.
+

@@ -1,29 +1,27 @@
 \section{Ý tưởng}
-\begin{frame}{Mở đầu}
-    \begin{figure}[htp]
-    \flushright
+\begin{frame}{Tổng quát hóa \& Hình học bề mặt hàm mất mát}
+    \begin{table}[h!]
     \centering
-    \resizebox{0.5\textwidth}{!}
-    {\begin{tikzpicture}
-    \draw[step=1cm,gray,very thin,dotted] (-3,0) grid (6,4);
-    \draw (0,0) parabola (4.5,4);
-    \draw (0,0) parabola (-3,4);
-    \draw (5,0) parabola (4.5,4);
-    \draw (5,0) parabola (5.5,4);
-    \draw[red,dashed] (0.5,0) parabola (5.0,4);
-    \draw[red,dashed] (0.5,0) parabola (-2.5,4);
-    \draw[red,dashed] (5.5,0) parabola (5.,4);
-    \draw[red,dashed] (5.5,0) parabola (6.0,4);
-    \filldraw[black] (0,0) circle (1pt) node[anchor=north west] {Flat Minimum};
-    \filldraw[black] (5,0) circle (1pt) node[anchor=north west] {Sharp Minimum};
-    \filldraw[black] (5.5,4) circle(1pt) node[anchor=south east] {Training Function};
-    \filldraw[red] (6,4) circle(1pt) node[anchor=north west] {Testing Function};
-    \filldraw[black] (-3,2) circle(0pt) node[anchor=east] {$f(x)$};
-    \filldraw[black] (-2,0) circle(0pt) node[anchor=north  west] {$x$};
-    \end{tikzpicture}}
-    \end{figure}
+    \caption{So sánh độ chính xác huấn luyện và kiểm thử cho 2 phương pháp dùng lô nhỏ và lô lớn để huấn luyện \cite{keskarLargeBatchTrainingDeep2017}}
+    \renewcommand{\arraystretch}{1}
+    \begin{tabular}{lcc}
+    \toprule
+    Mạng (Tập dữ liệu) & Train Acc (SB / LB) & Test Acc (SB / LB) \\
+    \midrule
+    $F_2$ (MLP - TIMIT) & 99.99\% / 98.35\% & \textbf{64.02\%} / 59.45\%  \\
+    $C_1$ (CNN nông - CIFAR-10) & 99.89\% / 99.66\% & \textbf{80.04\%} / 77.26\%  \\
+    $C_2$ (CNN sâu - CIFAR-10) & 99.99\% / 99.99\% & \textbf{89.24\%} / 87.26\%  \\
+    $C_4$ (CNN sâu - CIFAR-100) & 99.10\% / 99.57\% & \textbf{63.08\%} / 57.81\%  \\
+    \bottomrule
+    \end{tabular}
+    \end{table}
     
+
 \end{frame}
+
+
+
+
 
 \begin{frame}{Cơ sở hình thành ý tưởng}
     \begin{columns}[T, onlytextwidth]

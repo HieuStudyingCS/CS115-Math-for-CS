@@ -1,0 +1,55 @@
+\section{Performance of Complexity Measures}
+
+
+
+\subsection{Baseline Complexity Measures}
+
+The first baseline we consider is performance of a measure against an oracle who observes the noisy generalization gap. Concretely, we rank the models based on the true generalization gap with some additive noise. The resulting ranking correlation indicates how close the performances of all models are. As the scale of the noise approaches 0, the oracle's prediction tends towards perfect (i.e. 1). This baseline accounts for the potential noise in the training procedure and gives an anchor for gauging the difficulty of each hyperparameter type. Formally, given an arbitrary set of hyper-parameters $\Theta'$, we define $\epsilon$-oracle to be the expectation of $\tau$ or $\Psi$  where the measure is $\{ g(\boldsymbol{\theta}) + \gN(0, \epsilon^2) \, | \, \boldsymbol{\theta} \in \Theta' \}$. We report the performance of the noisy oracle in Table~\ref{table:misc} for $\eps\in\{0.02,0.05\}$. For additional choices of $\epsilon$ please refer to Appendix \ref{app:all_results}. 
+
+Second, to understand how our hyperparameter choices affect the optimization, we give each hyperparameter type a {\it canonical order} which is believed to have correlation with generalization (e.g. larger learning rate generalizes better) and measure their $\tau$. The exact canonical ordering can be found in Appendix \ref{app:misc_measures}. Note that unlike other measures, each canonical ordering can only predict generalization for its own hyperparameter type, since its corresponding hyperparameter remains fixed in any other hyperparameter type; consequently, each column actually represents different measure for the {\it canonical measure} row. Assuming that each canonical measure is uninformative of any other canonical measures, the $\Psi$ criterion for each canonical measure is $\frac{1}{7}$ of its performance on the corresponding hyperparameter type.
+
+We next look at one of the most well-known complexity measures in machine learning; the VC-Dimension. \cite{bartlett19} proves bounds on the VC dimension of piece-wise linear networks with potential weight sharing. In Appendix \ref{vc-derivation}, we extend their result to include pooling layers and multi-class classification. We report two complexity measures based on VC-dimension bounds and parameter counting. These measures could be predictive merely when the architecture changes, which happens only in \texttt{depth} and \texttt{width} hyperparameter types. We observe that, with both types, VC-dimension as well as the number of parameters are \emc{negatively correlated} with generalization gap which {\em confirms the widely known empirical observation that overparametrization improves generalization in deep learning}.
+
+Finally, we report the measures that only look at the output of the network. In particular, we look at the cross-entropy loss, margin $\gamma$, and the entropy of the output. These three measures are closely related to each other. In fact, the outcomes in Table~\ref{table:misc} reflects this similarity. These results {\em confirm the general understanding that larger margin, lower cross-entropy and higher entropy would lead to better generalization}. Please see Appendix~\ref{sec:output-measures} for definitions and more discussions on these measures.
+
+
+\begin{table}[htbp]
+\begin{center}
+{\tiny
+\setlength\tabcolsep{4.2pt}
+\begin{tabular}{@c|c^c^c^c^c^c^c^c^c^c^c^c}
+\rowcolor{LightYellow}
+\rowstyle{\bfseries}
+ && \multicolumn{1}{c}{\shortstack{batch\\ size}} & \multicolumn{1}{c}{\shortstack{dropout\\ \phantom{a}}} & \multicolumn{1}{c}{\shortstack{learning \\ rate}} & \multicolumn{1}{c}{\shortstack{depth\\ \phantom{a}}} & \multicolumn{1}{c}{\shortstack{optimizer\\ \phantom{a}}} & \multicolumn{1}{c}{\shortstack{weight \\ decay}} & \multicolumn{1}{c}{\shortstack{width\\ \phantom{a}}} & \multicolumn{1}{c}{overall $\tau$} &
+\multicolumn{1}{c}{$\Psi$} \\
+\hline
+\multirow{5}{*}{\begin{sideways}\textbf{Corr}\end{sideways}} & vc dim \ref{eq:vc} & 0.000 & 0.000 & 0.000 & -0.909 & 0.000 & 0.000 & -0.171 & -0.251 & -0.154 \\ 
+&\# params \ref{eq:num_p} & 0.000 & 0.000 & 0.000 & -0.909 & 0.000 & 0.000 & -0.171 & -0.175 & -0.154 \\ 
+&$1/\gamma$ (\ref{eq:1-over-margin}) & 0.312 & -0.593 & 0.234 & 0.758 & 0.223 & -0.211 & 0.125 & 0.124 & 0.121 \\
+&entropy \ref{eq:entropy}  & 0.346 & -0.529 & 0.251 & 0.632 & 0.220 & -0.157 & 0.104 & 0.148 & 0.124 \\
+&cross-entropy \ref{eq:xent} & 0.440 & -0.402 & 0.140 & 0.390 & 0.149 & 0.232 & 0.080 & 0.149 & 0.147 \\ 
+\cline{2-11}
+&oracle 0.02 & 0.380 & 0.657 & 0.536 & 0.717 & 0.374 & 0.388 & 0.360 & 0.714 & 0.487 \\ 
+&oracle 0.05 & 0.172 & 0.375 & 0.305 & 0.384 & 0.165 & 0.184 & 0.204 & 0.438 & 0.256 \\ 
+&canonical ordering & 0.652 & 0.969 & 0.733 & 0.909 & -0.055 & 0.735 & 0.171 & \multicolumn{1}{c}{N/A} & \multicolumn{1}{c}{N/A}\\
+\hline
+\rowcolor{LightCyan}
+ & & & & & & & & & $|\gS|=2$ & $\min \forall |\gS|$\\
+\hline
+\multirow{5}{*}{\begin{sideways}\textbf{MI}\end{sideways}} & vc dim & 0.0422 & 0.0564 & 0.0518 & 0.0039 & 0.0422 & 0.0443 & 0.0627 & 0.00 & 0.00\\
+& \# param  & 0.0202 & 0.0278 & 0.0259 & 0.0044 & 0.0208 & 0.0216 & 0.0379 & 0.00 & 0.00 \\
+& $1/\gamma$  & 0.0108 & 0.0078 & 0.0133 & 0.0750 & 0.0105 & 0.0119 & 0.0183 & 0.0051 & 0.0051\\
+& entropy & 0.0120 & 0.0656 & 0.0113 & 0.0086 & 0.0120 & 0.0155 & 0.0125 & 0.0065 & 0.0065\\
+&cross-entropy & 0.0233 & 0.0850 & 0.0118 & 0.0075 & 0.0159 & 0.0119 & 0.0183 & 0.0040 & 0.0040 \\
+\cline{2-11}
+&oracle 0.02& 0.4077 & 0.3557 & 0.3929 & 0.3612 & 0.4124 & 0.4057 & 0.4154 & 0.1637 & 0.1637\\
+&oracle 0.05  & 0.1475 & 0.1167 & 0.1369 & 0.1241 & 0.1515 & 0.1469 & 0.1535 & 0.0503 & 0.0503\\
+&random & 0.0005 & 0.0002 & 0.0005 & 0.0002 & 0.0003 & 0.0006 & 0.0009 & 0.0004 & 0.0001 \\
+\hline
+\end{tabular}
+}
+\caption{Numerical Results for Baselines and Oracular Complexity Measures}
+\label{table:misc}
+\end{center}
+\end{table}
+

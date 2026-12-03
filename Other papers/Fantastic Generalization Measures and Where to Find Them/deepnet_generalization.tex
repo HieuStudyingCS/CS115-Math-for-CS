@@ -1,0 +1,96 @@
+\documentclass{article}
+\usepackage[a4paper, total={6in, 9.5in}]{geometry}
+\usepackage[round]{natbib}
+\usepackage[breaklinks=true,colorlinks,citecolor={cyan},bookmarks=false]{hyperref}
+\usepackage{url}
+\usepackage{verbatim}
+\usepackage{amsmath,amssymb}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{color}
+\usepackage{verbatim}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{bbm}
+\usepackage{lmodern} % for super tiny fonts used in tables
+\usepackage{dcolumn} % for aligning tables numbers at decimal point (instead of sign)
+\usepackage{tikz}
+\usetikzlibrary{bayesnet}
+\usetikzlibrary{arrows}
+\usepackage{color}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usetikzlibrary{backgrounds}
+\usepackage{dcolumn}
+\usepackage{tabu}
+\usepackage{color, colortbl}
+\definecolor{Gray}{gray}{0.9}
+\usepackage[first=0,last=9]{lcg}
+\newcommand{\ra}{\rand0.\arabic{rand}}
+\usepackage{multirow}
+\usepackage{rotating}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{mathrsfs} 
+\usepackage{array}
+\usepackage{aurical} % For title font
+\usepackage[T1]{fontenc} % For title font
+
+\input{math_commands.tex}
+\input{latex_defs.tex}
+\newcolumntype{L}{D{.}{.}{1,2}}
+
+\newcolumntype{@}{>{\global\let\currentrowstyle\relax}}
+\newcolumntype{^}{>{\currentrowstyle}}
+\newcommand{\rowstyle}[1]{\gdef\currentrowstyle{#1}%
+  #1\ignorespaces
+}
+
+\definecolor{LightYellow}{rgb}{1,1,0.7}
+\definecolor{LightCyan}{rgb}{0.8,1,1}
+\definecolor{LightRed}{rgb}{1,0.8,0.8}
+\definecolor{LightGreen}{rgb}{0.8,1,0.8}
+
+\definecolor{GoogleGreen}{RGB}{60, 186, 84}
+\definecolor{GoogleYellow}{RGB}{244, 194, 13}
+\definecolor{GoogleBlue}{RGB}{72, 133, 237}
+\definecolor{GoogleRed}{RGB}{219, 50, 54}
+\newcommand{\GoogleLogo}{{\Large\bf\sffamily\textcolor{GoogleBlue}{G}\textcolor{GoogleRed}{o}\textcolor{GoogleYellow}{o}\textcolor{GoogleBlue}{g}\textcolor{GoogleGreen}{l}\textcolor{GoogleRed}{e}}}
+
+\title{\Fontlukas Fantastic Generalization Measures\\ and Where to Find Them}
+
+\author{Yiding Jiang\thanks{Contributed equally.} , Behnam Neyshabur\footnotemark[1] , Hossein Mobahi\\
+ Dilip Krishnan, Samy Bengio\\
+\smallskip
+\GoogleLogo\\
+\smallskip
+\texttt{\{ydjiang,neyshabur,hmobahi,dilipkay,bengio\}@google.com}
+\date{}
+}
+
+\begin{document}
+\maketitle
+\input{abstract}
+\input{introduction}
+\input{related}
+\input{notation}
+\input{generalization}
+\input{family}
+\input{misc_measures}
+\input{norm_based_measures}
+\input{flatness}
+\input{optimization}
+\input{conclusion}
+
+\section*{Acknowledgement}
+We thank our colleagues at Google: Guy Gur-Ari for many insightful discussions that helped with the experiment design, Ethan Dyer, Pierre Foret, Sergey Ioffe for their feedback, and Scott Yak for help with implementation. We are grateful for insightful discussions with Brady Neal of University of Montreal about limitation of correlation analysis. We also thank Daniel Roy of University of Toronto for insightful comments.
+
+\nocite{harry-potter}
+\bibliography{deepnet_generalization}
+\bibliographystyle{apalike}
+
+\input{appendix}
+
+\end{document}

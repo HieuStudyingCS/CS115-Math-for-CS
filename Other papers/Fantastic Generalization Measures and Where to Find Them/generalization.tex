@@ -1,0 +1,128 @@
+\section{Generalization: What is the goal and how to evaluate?}
+Generalization is arguably the most fundamental and yet mysterious aspect of machine learning. The core question in generalization is what causes the triplet of a \emc{model}, \emc{optimization} algorithm, and \emc{data properties}\footnote{For example, it is expected that images share certain structures that allows some models (which leverage these biases) to generalize.}, to generalize well beyond the training set. There are many hypotheses concerning this question, but what is the right way to compare these hypotheses? The core component of each hypothesis is \emc{complexity measure} that monotonically relates to some aspect of generalization. Here we briefly discuss some potential approaches to compare different complexity measures:
+\begin{itemize}
+    \item {\bf Tightness of Generalization Bounds.}  Proving generalization bounds is very useful to establish the causal relationship between a complexity measure and the generalization error. However, almost all existing bounds are vacuous on current deep learning tasks (combination of models and datasets), and therefore, one cannot rely on their proof as an evidence on the causal relationship between a complexity measure and generalization currently\footnote{See~\cite{dziugaite2017computing} for an example of non-vacuous generalization bound and related discussions.}.
+    \item {\bf Regularizing the Complexity Measure.}  One may evaluate a complexity measure by adding it as a regularizer and directly optimizing it, but this could fail due to two reasons. The complexity measure could change the loss landscape in non-trivial ways and make the optimization more difficult. In such cases, if the optimization fails to optimize the measure, no conclusion can be made about the causality.  Another, and perhaps more critical, problem is the existence of implicit regularization of the optimization algorithm. This makes it hard to run a controlled experiment since one cannot simply turn off the implicit regularization; therefore, if optimizing a measure does not improve generalization it could be simply due to the fact that it is regularizing the model in the same way as the optimization is regularizing it implicitly.
+    \item {\bf Correlation with Generalization} Evaluating measures based on correlation with generalization is very useful but it can also provide a misleading picture. To check the correlation, we should vary architectures and optimization algorithms to produce a set of models. If the set is generated in an artificial way and is not representative of the typical setting, the conclusions might be deceiving and might not generalize to typical cases. One such example is training with different portions of random labels which artificially changes the dataset. Another pitfall is drawing conclusion from changing one or two hyper-parameters (e.g changing the width or batch-size and checking if a measure would correlate with generalization). In these cases, the hyper-parameter could be the true cause of both change in the measure and change in the generalization, but the measure itself has no causal relationship with generalization. Therefore, one needs to be very careful with experimental design to avoid unwanted correlations.
+\end{itemize}
+
+In this work we focus on the third approach. While acknowledging all limitations of a correlation analysis, we try to improve the procedure and capture some of the causal effects as much as possible through careful design of controlled experiments.
+Further, to evaluate the effectiveness of complexity measures as accurately as possible, we analyze them over sufficiently trained models (if not to completion) with a wide range of variations in hyperparameters. For practical reasons, these models must reach convergence within a reasonable time budget.
+
+
+\subsection{Training Models across Hyperparameter Space}
+In order to create models with different generalization behavior, we consider various hyperparameter types, which are known or believed to influence generalization (e.g. batch size, dropout rate, etc.). Formally, denote each hyperparameter by $\theta_i$ taking values from the set $\Theta_i$, for $i=1,\dots,n$ and $n$ denoting the total number of hyperparameter types\footnote{In our analysis we use $n=7$ hyperparameters: batch size, dropout probability, learning rate, network depth, weight decay coefficient, network width, optimizer.}. For each value of hyperparameters $\boldsymbol{\theta} \triangleq (\theta_1,\theta_2,\dots,\theta_n) \in \Theta$, where $\Theta \triangleq \Theta_1 \times \Theta_2 \times \dots \times \Theta_n$, we train the architecture until the training loss (cross-entropy value) reaches a given threshold $\epsilon$. See the Appendix~\ref{sec:stopping} for a discussion on the choice of the stopping criterion. Doing this for each hyper-parameter configuration $\boldsymbol{\theta} \in \Theta$, we obtain a \emc{total} of $|\Theta|$ models. The space $\Theta$ reflects our prior knowledge about a reasonable hyperparameter space, both in terms of their types and values. Regarding the latter, one could, for example, create $\Theta_i$ by grid sampling of a reasonable number of points within a reasonable range of values for $\theta_i$.
+
+
+\subsection{Evaluation Criteria}
+
+\subsubsection{Kendall's Rank-Correlation Coefficient}
+One way to evaluate the quality of a complexity measure $\mu$ is through \emc{ranking}. Given a set of models resulted by training with hyperparameters in the set $\Theta$, their associated generalization gap $\{g(\boldsymbol{\theta}) \, | \, \boldsymbol{\theta} \in \Theta \}$, and their respective values of the measure $\{\mu(\boldsymbol{\theta}) \, | \, \boldsymbol{\theta} \in \Theta \}$, our goal is to analyze how consistent a measure (e.g. \texttt{$\ell_2$ norm} of network weights) is with the empirically observed generalization. To this end, we construct a set $\mathcal{T}$, where each element of the set is associated with one of the trained models. Each element has the form of a pair:  complexity measure $\mu$ versus generalization gap $g$.
+\begin{equation}
+\mathcal{T} \triangleq \cup_{\boldsymbol{\theta} \in \Theta} \big\{ \, \big( \, \mu(\boldsymbol{\theta}), g(\boldsymbol{\theta})\, \big) \big\} \,.
+\end{equation}
+An ideal complexity measure must be such that, for any pair of trained models, if $ \mu(\boldsymbol{\theta}_1) > \mu(\boldsymbol{\theta}_2)$, then so is $g(\boldsymbol{\theta}_1) > g(\boldsymbol{\theta}_2)$. We use Kendall's rank coefficient $\tau$ \citep{kendall1938measure} to capture to what degree such consistency holds among the elements of $\mathcal{T}$.
+\begin{equation}
+\tau(\mathcal{T}) \triangleq \frac{1}{|\mathcal{T}|(|\mathcal{T}|-1)} \sum_{(\mu_1,g_1) \in \mathcal{T}} \sum_{(\mu_2,g_2) \in \mathcal{T} \setminus (\mu_1,g_1)} \sign ( \mu_1 - \mu_2 \big) \, \sign ( g_1 - g_2)
+\end{equation}
+Note that $\tau$ can vary between $1$ and $-1$ and attains these extreme values at perfect agreement (two rankings are the same) and perfect disagreement (one ranking is the reverse of the other) respectively. If complexity and generalization are independent, the coefficient becomes zero.
+
+\subsubsection{Granulated Kendall's Coefficient}
+While Kendall's correlation coefficient is an effective tool widely used to capture relationship between 2 rankings of a set of objects, we found that certain measures can achieve high $\tau$ values in a trivial manner -- i.e. the measure may strongly correlate with the generalization performance without necessarily capturing the cause of generalization.
+We will analyze this phenomenon
+in greater details in subsequent sections.
+To mitigate the effect of spurious correlations, we propose a new quantity for reflecting the correlation between measures and generalization based on a more controlled setting.
+
+None of the existing complexity measures is perfect. However, they might have different sensitivity and accuracy w.r.t. different hyperparameters. For example, \texttt{sharpness} may do better than other measures when only a certain hyperparameter (say \texttt{batch size}) changes. To understand such details, in addition to $\tau(\mathcal{T})$, we compute $\tau$ for consistency within each hyperparameter axis $\Theta_i$, and then average the coefficient across the remaining hyperparameter space. Formally, we define:
+\begin{equation}
+m_i \triangleq |\Theta_1 \times \dots \times \Theta_{i-1} \times \Theta_{i+1} \times \dots \times \Theta_n|
+\end{equation}
+\begin{equation}
+\psi_i \triangleq \frac{1}{m_i} \sum_{\theta_1 \in \Theta_1} \dots \sum_{\theta_{i-1} \in \Theta_{i-1}} \sum_{\theta_{i+1} \in \Theta_{i+1}} \dots \sum_{\theta_n \in \Theta_n} \tau\,(\,\,\cup_{\theta_i \in \Theta_i} \{ \big( \mu(\boldsymbol{\theta}) , g(\boldsymbol{\theta}) \big) \}\,\,)
+\end{equation}
+The inner $\tau$ reflects the ranking correlation between the generalization and the complexity measure for a small group of models where the only difference among them is the variation along a single hyperparameter $\theta_i$. We then average the value across all combinations of the other hyperparameter axis. Intuitively, if a measure is good at predicting the effect of hyperparameter $\theta_i$ over the model distribution, then its corresponding $\psi_i$ should be high. Finally, we compute the average $\psi_i$ of average across all hyperparamter axes, and name it $\Psi$:
+\begin{equation}
+\Psi  \triangleq \frac{1}{n} \sum_{i=1}^n \psi_i
+\end{equation}
+If a measure achieves a high $\Psi$ on a given hyperparameter   distribution $\Theta$, then it should achieve high individual $\psi$ across all hyperparameters. A complexity measure that excels at predicting changes in a single hyperparameter (high $\psi_i$) but fails at the other hyperparameters (low $\psi_j$ for all $j \neq i$) will not do well on $\Psi$. On the other hand, if the measure performs well on $\Psi$, it means that the measure can reliably rank the generalization for each of the hyper-parameter changes.
+
+
+A \emc{thought experiment} to illustrate why $\Psi$ captures a {\it better} causal nature of the generalization than Kendall's $\tau$ is as follows. Suppose there exists a measure that perfectly captures the depth of the network while producing random prediction if 2 networks have the same depth, this measure would do reasonably well in terms of $\tau$ but much worse in terms of $\Psi$. In the experiments we consider in the following sections, we found that such a measure would achieve overall $\tau=0.362$ but $\Psi=0.11$.
+
+We acknowledge that this measure is only a {\em small step} towards the difficult problem of capturing the {\em causal relationship} between complexity measures and generalization in empirical settings, and we hope this encourages future work in this direction.
+
+\subsubsection{Conditional Independence Test: Towards Capturing the Causal Relationships}
+Relying on correlation is intuitive but perhaps unsatisfactory. In our experiments, we change several hyper-parameters and assess the correlation between a complexity measure and generalization. When we observe correlation between a complexity measure and generalization, we want to differentiate the following two scenarios:
+\begin{itemize}
+    \item Changing a hyper-parameter causes the complexity measure to be low and lower value of the measure causes the generalization gap to be low.
+    \item Changing a hyper-parameter causes the complexity measure to be low and changing the same hyper-parameter also causes the generalization to be low but the lower value of the complexity measure by itself has no effect on generalization.
+\end{itemize}
+The above two scenarios are demonstrated in Figure~\ref{fig:graphical-model}-Middle and Figure~\ref{fig:graphical-model}-Right respectively. In attempt to truly understand these relationships, we will rely on the tools from probabilistic causality. Our approach is inspired by the seminal work on Inductive Causation (IC) Algorithm by \citet{verma1991equivalence}, which provides a framework for learning a graphical model through conditional independence test. While the IC algorithm traditionally initiates the graph to be fully connected, we will take advantage of our knowledge about generalization and prune edges of the initialized graph to expedite the computations. Namely, we assume that the choice of hyperparameter does not directly explain generalization, but rather it induces changes in some measure $\mu$ which can be used to explain generalization.
+
+
+\begin{figure*}[htp]
+\vspace{-2mm}
+\begin{subfigure}[htp]{0.32\textwidth}
+\centering
+\begin{tikzpicture}
+ \node[obs,fill=LightRed] (g) {$g$};
+ \node[latent, above=of g] (x) {$\mu$};%
+ \node[latent, above=of g,xshift=-1.2cm] (a) {$\dots$};%
+ \node[obs,above=of x,fill=LightGreen] (y) {$\theta_i$}; %
+ \edge {y} {x, a};
+ \edge[-] {x, a} {g};
+\end{tikzpicture}
+\end{subfigure}
+~
+\begin{subfigure}[htp]{0.31\textwidth}
+\centering
+\begin{tikzpicture}
+ \node[obs,fill=LightRed] (g) {$g$};
+ \node[latent, above=of g] (x) {$\mu$};%
+ \node[latent, above=of g,xshift=-1.2cm] (a) {$\dots$};%
+ \node[obs,above=of x,fill=LightGreen] (y) {$\theta_i$}; %
+ \edge {y} {x, a};
+ \edge {x} {g};
+\end{tikzpicture}
+\end{subfigure}
+~
+\begin{subfigure}[htp]{0.31\textwidth}
+\centering
+\begin{tikzpicture}
+ \node[obs,fill=LightRed] (g) {$g$};
+ \node[latent, above=of g] (x) {$\mu$};%
+ \node[latent, above=of g,xshift=-1.2cm] (a) {$\dots$};%
+ \node[obs,above=of x,fill=LightGreen] (y) {$\theta_i$}; %
+ \edge {y} {x, a};
+ \edge {a} {g};
+\end{tikzpicture}
+\end{subfigure}
+
+\vspace{-0.1cm}
+\caption{
+\footnotesize 
+\textbf{Left}: Graph at initialization of IC algorithm. \textbf{Middle}: The ideal graph where the measure $\mu$ can directly explain observed generalization. \textbf{Right}: Graph for correlation where $\mu$ cannot explain observed generalization.}
+\vspace{-3mm}
+\label{fig:graphical-model}
+\end{figure*}
+
+Our primary interest is to establish the existence of an edge between $\mu$ and $g$. Suppose there exists a large family of complexity measures and among them there is a true complexity measure  that can fully explain generalization. Then to verify the existence of the edge between $\mu$ and $g$, we can perform the \emc{conditional independent test} by reading the conditional mutual information between $\mu$ and $g$ given that a set of hyperparameter types $\gS$ is observed\footnote{For example, if $\gS$ contains a single hyperparameter type such as the learning rate, then the conditional mutual information is conditioned on learning rate being observed.}. For any function $\phi:\Theta\rightarrow \R$, let $V_{\phi} : \Theta_1 \times \Theta_2  \rightarrow \{+1,-1\}$ be as $V_{\phi}(\theta_1,\theta_2) \triangleq \sign(\phi(\theta_1)-\phi(\theta_2))$. Furthermore, let $U_\gS$ be a random variable that correspond to the values of hyperparameters in $\gS$. We calculate the conditional mutual information as follows:
+\begin{equation}
+    \gI(V_\mu, V_g \, | \, U_\gS) = \sum_{U_\gS} p(U_\gS)\sum_{V_\mu\in \{\pm 1\}} \sum_{V_g\in \{\pm 1\}} p(V_\mu, V_g\, | \, U_\gS) \log\Big(\frac{p(V_\mu, V_g\, | \, U_\gS)}{p(V_\mu\, | \, U_\gS)p(V_g\, | \, U_\gS)}\Big)
+\end{equation}
+
+
+
+The above removes the unwanted correlation between generalization and complexity measure that is caused by hyperparameter types in set $\mathcal{S}$. Since in our case the conditional mutual information between a complexity measure and generalization is at most equal to the conditional entropy of generalization, we normalize it with the conditional entropy to arrive at a criterion ranging between 0 and 1:
+\begin{equation}
+    \gH(V_g \, | \, U_\gS) = -\sum_{U_\gS} p(U_\gS)\sum_{V_g\in \{\pm 1\}} p(V_g\, | \, U_\gS) \log (p(V_g\, | \, U_\gS))
+\end{equation}
+\begin{equation}
+    \hat{\gI}(V_\mu, V_g \, | \, U_\gS) = \frac{ \gI(V_\mu, V_g \, | \, U_\gS)}{\gH(V_g \, | \, U_\gS)}
+\end{equation}
+
+According to the IC algorithm, an edge is kept between two nodes if there exists no subset $\gS$ of hyperparameter types such that the two nodes are independent, i.e. $\hat{\gI}(V_\mu, V_g \, | \, U_\gS) = 0$. In our setup, setting $\gS$ to the set of all hyperparameter types is not possible as both the conditional entropy and conditional mutual information would become zero. Moreover, due to computational reasons, we only look at $|\gS|\leq 2$:
+\begin{equation}
+    \gK(\mu) = \min_{U_\gS \, \mathrm{ s.t } \, |\gS|\leq 2}\hat{\gI}(V_\mu, V_g \, | \, U_\gS)
+\end{equation}
+At a high level, the larger $\gK$ is for a measure $\mu$, the more likely an edge exists between $\mu$ and $g$, and therefore the more likely $\mu$ can explain generalization. For details on the set-up, please refer to Appendix \ref{app:definition} on how these quantities are estimated.

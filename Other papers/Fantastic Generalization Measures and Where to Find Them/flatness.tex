@@ -1,0 +1,51 @@
+\subsection{Success of Sharpness-Based Measures}
+A natural category of generalization measures is centered around the concept of ``\emc{sharpness}'' of the local minima, capturing the sensitivity of the empirical risk (i.e. the loss over the entire training set) to perturbations in model parameters. Such notion of stability under perturbation is captured elegantly by the PAC-Bayesian framework~\citep{mcallester1999pac} which has provided promising insights for studying generalization of deep neural networks ~\citep{dziugaite2017computing,neyshabur2017exploring,neyshabur2017pac}. In this sections, we investigate PAC-Bayesian generalization bounds and several of their variants which rely on different priors and different notions of sharpness (Table \ref{table:sharpness}).
+
+In order to evaluate a PAC-Bayesian bound, one needs to come up with a prior distribution over the parameters that is chosen in advance before observing the training set. Then, given any posterior distribution on the parameters which could depend on the training set, a PAC-Bayesian bound (Theorem \ref{pac-bayes-bound}) states that the expected generalization error of the parameters generated from the posterior can be bounded by the $\KL$-divergence of the prior and posterior. The posterior distribution can be seen as adding perturbation on final parameters. \citet{dziugaite2017computing} shows contrary to other generalization bounds, it is possible to  calculate non-vacuous PAC-Bayesian bounds by optimizing the bound over a large set of Gaussian posteriors. \citet{neyshabur2017exploring} demonstrates that when prior and posterior are isotropic Gaussian distributions, then PAC-Bayesian bounds  are good measure of generalization on small scale experiments; see Eq (\ref{eq:pb-bound}). 
+
+PAC-Bayesian framework captures sharpness in the \emc{expected} sense since we add randomly generated perturbations to the parameters. Another possible notion of sharpness is the \emc{worst-case} sharpness where we search for the direction that changes the loss the most. This is motivated by \citep{keskar2016large} where they observe that this notion would correlate with generalization in the case of different batch sizes. We can use PAC-Bayesian framework to construct generalization bounds for this worst-case perturbations as well. We refer to this worst case bound as the sharpness bound in Eq (\ref{eq:sharpness-bound}). The main component in both PAC-Bayes and worst-case sharpness bounds is the ratio of norm of parameters to the magnitude of the perturbation, where the magnitude is chosen to be the largest number such that the training error of the perturbed model is at most $0.1$. While mathematically, the sharpness bound should always yield higher complexity than the PAC-Bayes bound, we observed that the former has higher correlation both in terms of $\tau$ and $\Psi$. In addition, we studied inverse of perturbation magnitude as a measure by removing the norm in the numerator to compare it with the bound. However, we did not observe a significant difference.
+
+\begin{centering}
+\begin{table}[htbp]
+\begin{center}
+{\tiny
+\setlength\tabcolsep{4.2pt}
+\begin{tabular}{@c|^c^c^c^c^c^c^c^c^c^c^c^c^c}
+\rowcolor{LightYellow}
+\rowstyle{\bfseries}
+ & & \multicolumn{1}{c}{\shortstack{batch\\size}} & \multicolumn{1}{c}{\shortstack{dropout\\ \phantom{a}}} & \multicolumn{1}{c}{\shortstack{learning\\rate}} & \multicolumn{1}{c}{\shortstack{depth\\ \phantom{a}}} & \multicolumn{1}{c}{\shortstack{optimizer\\ \phantom{a}}} & \multicolumn{1}{c}{\shortstack{weight \\ decay}} & \multicolumn{1}{c}{\shortstack{width\\ \phantom{a}}} & \multicolumn{1}{c}{\shortstack{overall\\ $\tau$}} &
+\multicolumn{1}{c}{\shortstack{$\Psi$\\ \phantom{a}}} \\
+\hline
+\multirow{5}{*}{\begin{sideways}\textbf{Corr}\end{sideways}} & sharpness-orig \ref{eq:sp-origin} & 0.542 & -0.359 & 0.716 & 0.816 & 0.297 & 0.591 & 0.185 & 0.400 & 0.398 \\ 
+& pacbayes-orig \ref{eq:pb-origin} & 0.526 & -0.076 & 0.705 & 0.546 & \textbf{0.341} & 0.564 & -0.086 & 0.293 & 0.360 \\
+& $1/\alpha'$  sharpness mag  \ref{eq:sharpness-mag-flat}  & \textbf{0.570} & \textbf{0.148} & \textbf{0.762} & 0.824 & 0.297 & \textbf{0.741} & \textbf{0.269} & \textbf{0.484} & \textbf{0.516} \\ 
+& $1/\sigma'$ pacbayes mag  \ref{eq:pac-bayes-mag-flat} & 0.490 & -0.215 & 0.505 & \textbf{0.896} & 0.186 & 0.147 & 0.195 & 0.365 & 0.315 \\ 
+\cline{2-11}
+& oracle 0.02 & 0.380 & 0.657 & 0.536 & 0.717 & 0.374 & 0.388 & 0.360 & 0.714 & 0.487 \\ 
+\hline
+\rowcolor{LightCyan}
+ & & & & &  & & & &  $|\gS|=2$ & $\min \forall |\gS|$\\
+\hline
+\multirow{5}{*}{\begin{sideways}\textbf{MI}\end{sideways}} & sharpness-orig & 0.1117 & 0.2353 & 0.0809 & 0.0658 & 0.1223 & 0.1071 & 0.1254 & 0.0224 & 0.0224\\
+& pacbayes-orig & 0.0620 & 0.1071 & 0.0392 & 0.0597 & 0.0645 & 0.0550 & 0.0977 & 0.0225 & 0.0225\\
+& $1/\alpha'$  sharpness mag & \textbf{0.1640} & \textbf{0.2572} & \textbf{0.1228} & \textbf{0.1424} & \textbf{0.1779} & \textbf{0.1562} & \textbf{0.1786} & \textbf{0.0544} & \textbf{0.0544}\\
+&$1/\sigma'$ pacbayes mag  & 0.0884 & 0.1514 & 0.0813 & 0.0399 & 0.1004 & 0.1025 & 0.0986 & 0.0241 & 0.0241 \\
+\cline{2-11}
+& oracle 0.05  & 0.1475 & 0.1167 & 0.1369 & 0.1241 & 0.1515 & 0.1469 & 0.1535 & 0.0503 & 0.0503\\
+\hline
+\end{tabular}
+}
+\caption{Numerical results for selected Sharpness-Based Measures; all the measure use the origin as the reference and \texttt{mag} refers to magnitude-aware version of the measure.}
+\label{table:sharpness}
+\end{center}
+\end{table}
+\end{centering}
+
+\subsubsection{Magnitude-Aware Perturbation Bounds}
+Perturbing the parameters without taking their magnitude into account can cause many of them to switch signs. Therefore, one cannot apply large perturbations to the model without changing the loss significantly. One possible modification to improve the perturbations is to choose the perturbation magnitude based on the magnitude of the parameter. In that case, it is guaranteed that if the magnitude of perturbation is less than the magnitude of the parameter, then the sign of the parameter does not change. Following \cite{keskar2016large}, we pick the magnitude of the perturbation with respect to the magnitude of parameters. We formalize this notion of importance based  magnitude. Specifically, we derive two alternative generalization bounds for expected sharpness in Eq ( \ref{eq:mag-pacbayes}) and worst case sharpness in Eq  (\ref{eq:mag-sharpness}) that include the magnitude of the parameters into the prior. Formally, we design $\alpha'$ and $\sigma'$, respectively for sharpness and PAC-Bayes bounds, to be the ratio of parameter magnitude to the perturbation magnitude. While this change did not improve upon the original PAC-Bayesian measures, we observed that simply looking at $1/\alpha'$ has {\em surprising predictive power} in terms of the generalization which surpasses the performance of oracle 0.02. This measure is very close to what was originally suggested in \cite{keskar2016large}.
+
+The effectiveness of this measure is further corroborated by the conditional mutual information based metric, where we observed that $1/\alpha'$ has the highest mutual information with generalization among all hyperparameters and also overall.
+
+\subsubsection{Finding $\sigma$}
+In case of models with extremely small loss, the perturbed loss should roughly increase monotonically with respect to the perturbation scale. Leveraging this observation, we design algorithms for computing the perturbation scale $\sigma$ such that the first term on the RHS is as close to a fixed value as possible for all models. In our experiments, we choose the deviation to be 0.1 which translates to 10\% training error. These search algorithms are paramount to compare measures between different models. We provide the detailed algorithms in the Appendix \ref{app:algorithms}. To improve upon our algorithms, one could try a computational approach similar to \citet{dziugaite2017computing} to obtain a numerically better bound which may result in stronger correlation. However, due to practical computational constraints, we could not do so for the large number of models we consider.
+

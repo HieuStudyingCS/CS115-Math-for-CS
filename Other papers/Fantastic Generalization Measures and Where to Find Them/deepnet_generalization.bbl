@@ -1,0 +1,276 @@
+\begin{thebibliography}{}
+
+\bibitem[Arora et~al., 2018]{arora2018stronger}
+Arora, S., Ge, R., Neyshabur, B., and Zhang, Y. (2018).
+\newblock Stronger generalization bounds for deep nets via a compression
+  approach.
+\newblock {\em arXiv preprint arXiv:1802.05296}.
+
+\bibitem[Bartlett et~al., 2017]{bartlett2017spectrally}
+Bartlett, P.~L., Foster, D.~J., and Telgarsky, M.~J. (2017).
+\newblock Spectrally-normalized margin bounds for neural networks.
+\newblock In {\em Advances in Neural Information Processing Systems}, pages
+  6240--6249.
+
+\bibitem[Bartlett et~al., 2019]{bartlett19}
+Bartlett, P.~L., Harvey, N., Liaw, C., and Mehrabian, A. (2019).
+\newblock Nearly-tight vc-dimension and pseudodimension bounds for piecewise
+  linear neural networks.
+\newblock {\em Journal of Machine Learning Research}, 20(63):1--17.
+
+\bibitem[Bartlett and Mendelson, 2002]{bartlett2002rademacher}
+Bartlett, P.~L. and Mendelson, S. (2002).
+\newblock Rademacher and gaussian complexities: Risk bounds and structural
+  results.
+\newblock {\em Journal of Machine Learning Research}, 3(Nov):463--482.
+
+\bibitem[Chaudhari and Soatto, 2018]{chaudhari2018stochastic}
+Chaudhari, P. and Soatto, S. (2018).
+\newblock Stochastic gradient descent performs variational inference, converges
+  to limit cycles for deep networks.
+\newblock In {\em 2018 Information Theory and Applications Workshop (ITA)},
+  pages 1--10. IEEE.
+
+\bibitem[Dinh et~al., 2017]{dinh2017sharp}
+Dinh, L., Pascanu, R., Bengio, S., and Bengio, Y. (2017).
+\newblock Sharp minima can generalize for deep nets.
+\newblock In {\em Proceedings of the 34th International Conference on Machine
+  Learning-Volume 70}, pages 1019--1028. JMLR. org.
+
+\bibitem[Dziugaite and Roy, 2017]{dziugaite2017computing}
+Dziugaite, G.~K. and Roy, D.~M. (2017).
+\newblock Computing nonvacuous generalization bounds for deep (stochastic)
+  neural networks with many more parameters than training data.
+\newblock {\em arXiv preprint arXiv:1703.11008}.
+
+\bibitem[Elsayed et~al., 2018]{elsayed18}
+Elsayed, G., Krishnan, D., Mobahi, H., Regan, K., and Bengio, S. (2018).
+\newblock Large margin deep networks for classification.
+\newblock In Bengio, S., Wallach, H., Larochelle, H., Grauman, K.,
+  Cesa-Bianchi, N., and Garnett, R., editors, {\em Advances in Neural
+  Information Processing Systems 31}, pages 842--852. Curran Associates, Inc.
+
+\bibitem[Gao et~al., 2011]{gao2011robustness}
+Gao, J., Buldyrev, S.~V., Havlin, S., and Stanley, H.~E. (2011).
+\newblock Robustness of a network of networks.
+\newblock {\em Physical Review Letters}, 107(19):195701.
+
+\bibitem[Golowich et~al., 2017]{golowich2017size}
+Golowich, N., Rakhlin, A., and Shamir, O. (2017).
+\newblock Size-independent sample complexity of neural networks.
+\newblock {\em arXiv preprint arXiv:1712.06541}.
+
+\bibitem[Hardt et~al., 2015]{hardt2015train}
+Hardt, M., Recht, B., and Singer, Y. (2015).
+\newblock Train faster, generalize better: Stability of stochastic gradient
+  descent.
+\newblock {\em arXiv preprint arXiv:1509.01240}.
+
+\bibitem[He et~al., 2016]{he2016deep}
+He, K., Zhang, X., Ren, S., and Sun, J. (2016).
+\newblock Deep residual learning for image recognition.
+\newblock In {\em Proceedings of the IEEE conference on computer vision and
+  pattern recognition}, pages 770--778.
+
+\bibitem[Ioffe and Szegedy, 2015]{batchnorm}
+Ioffe, S. and Szegedy, C. (2015).
+\newblock Batch normalization: Accelerating deep network training by reducing
+  internal covariate shift.
+\newblock {\em CoRR}, abs/1502.03167.
+
+\bibitem[Jiang et~al., 2018]{jiang2018predicting}
+Jiang, Y., Krishnan, D., Mobahi, H., and Bengio, S. (2018).
+\newblock Predicting the generalization gap in deep networks with margin
+  distributions.
+\newblock {\em arXiv preprint arXiv:1810.00113}.
+
+\bibitem[Kendall, 1938]{kendall1938measure}
+Kendall, M.~G. (1938).
+\newblock A new measure of rank correlation.
+\newblock {\em Biometrika}, 30(1/2):81--93.
+
+\bibitem[Keskar et~al., 2016]{keskar2016large}
+Keskar, N.~S., Mudigere, D., Nocedal, J., Smelyanskiy, M., and Tang, P. T.~P.
+  (2016).
+\newblock On large-batch training for deep learning: Generalization gap and
+  sharp minima.
+\newblock {\em arXiv preprint arXiv:1609.04836}.
+
+\bibitem[Kontorovich, 2016]{Cunha13}
+Kontorovich, A. (2016).
+\newblock Dudley-pollard packing theorem.
+\newblock
+  \url{http://aiweb.techfak.uni-bielefeld.de/content/bworld-robot-control-software/}.
+
+\bibitem[Krizhevsky et~al., 2014]{krizhevsky2014cifar}
+Krizhevsky, A., Nair, V., and Hinton, G. (2014).
+\newblock The cifar-10 dataset.
+\newblock {\em online: http://www. cs. toronto. edu/kriz/cifar. html}, 55.
+
+\bibitem[Liang et~al., 2017]{liang2017fisher}
+Liang, T., Poggio, T., Rakhlin, A., and Stokes, J. (2017).
+\newblock Fisher-rao metric, geometry, and complexity of neural networks.
+\newblock {\em arXiv preprint arXiv:1711.01530}.
+
+\bibitem[Long and Sedghi, 2019]{long2019size}
+Long, P.~M. and Sedghi, H. (2019).
+\newblock Size-free generalization bounds for convolutional neural networks.
+\newblock {\em arXiv preprint arXiv:1905.12600}.
+
+\bibitem[McAllester, 1999]{mcallester1999pac}
+McAllester, D.~A. (1999).
+\newblock Pac-bayesian model averaging.
+\newblock In {\em COLT}, volume~99, pages 164--170. Citeseer.
+
+\bibitem[Merity et~al., 2017]{merity2017regularizing}
+Merity, S., Keskar, N.~S., and Socher, R. (2017).
+\newblock Regularizing and optimizing lstm language models.
+\newblock {\em arXiv preprint arXiv:1708.02182}.
+
+\bibitem[Mohri et~al., 2012]{mohri2012foundations}
+Mohri, M., Rostamizadeh, A., and Talwalkar, A. (2012).
+\newblock Foundations of machine learning. adaptive computation and machine
+  learning.
+\newblock {\em MIT Press}, 31:32.
+
+\bibitem[Nagarajan and Kolter, 2019a]{nagarajan2019deterministic}
+Nagarajan, V. and Kolter, J.~Z. (2019a).
+\newblock Deterministic pac-bayesian generalization bounds for deep networks
+  via generalizing noise-resilience.
+\newblock {\em arXiv preprint arXiv:1905.13344}.
+
+\bibitem[Nagarajan and Kolter, 2019b]{nagarajan2019generalization}
+Nagarajan, V. and Kolter, J.~Z. (2019b).
+\newblock Generalization in deep networks: The role of distance from
+  initialization.
+\newblock {\em arXiv preprint arXiv:1901.01672}.
+
+\bibitem[Neal, 2019]{bradyneal}
+Neal, B. (2019).
+\newblock Over-parametrization in deep rl and causal graphs for deep learning
+  theory.
+\newblock ResearchGate.
+
+\bibitem[Netzer et~al., 2011]{netzer2011reading}
+Netzer, Y., Wang, T., Coates, A., Bissacco, A., Wu, B., and Ng, A.~Y. (2011).
+\newblock Reading digits in natural images with unsupervised feature learning.
+\newblock {\em NIPS Workshop on Deep Learning and Unsupervised Feature
+  Learning}.
+
+\bibitem[Neyshabur et~al., 2017]{neyshabur2017exploring}
+Neyshabur, B., Bhojanapalli, S., McAllester, D., and Srebro, N. (2017).
+\newblock Exploring generalization in deep learning.
+\newblock In {\em Advances in Neural Information Processing Systems}, pages
+  5947--5956.
+
+\bibitem[Neyshabur et~al., 2018a]{neyshabur2017pac}
+Neyshabur, B., Bhojanapalli, S., and Srebro, N. (2018a).
+\newblock A pac-bayesian approach to spectrally-normalized margin bounds for
+  neural networks.
+\newblock {\em International Conference on Learning Representations}.
+
+\bibitem[Neyshabur et~al., 2018b]{neyshabur2018towards}
+Neyshabur, B., Li, Z., Bhojanapalli, S., LeCun, Y., and Srebro, N. (2018b).
+\newblock Towards understanding the role of over-parametrization in
+  generalization of neural networks.
+\newblock {\em arXiv preprint arXiv:1805.12076}.
+
+\bibitem[Neyshabur et~al., 2015a]{neyshabur2015path}
+Neyshabur, B., Salakhutdinov, R.~R., and Srebro, N. (2015a).
+\newblock Path-sgd: Path-normalized optimization in deep neural networks.
+\newblock In {\em Advances in Neural Information Processing Systems}, pages
+  2422--2430.
+
+\bibitem[Neyshabur et~al., 2014]{neyshabur2014search}
+Neyshabur, B., Tomioka, R., and Srebro, N. (2014).
+\newblock In search of the real inductive bias: On the role of implicit
+  regularization in deep learning.
+\newblock {\em arXiv preprint arXiv:1412.6614}.
+
+\bibitem[Neyshabur et~al., 2015b]{neyshabur2015norm}
+Neyshabur, B., Tomioka, R., and Srebro, N. (2015b).
+\newblock Norm-based capacity control in neural networks.
+\newblock In {\em Conference on Learning Theory}, pages 1376--1401.
+
+\bibitem[Novak et~al., 2018]{novak2018sensitivity}
+Novak, R., Bahri, Y., Abolafia, D.~A., Pennington, J., and Sohl-Dickstein, J.
+  (2018).
+\newblock Sensitivity and generalization in neural networks: an empirical
+  study.
+\newblock {\em arXiv preprint arXiv:1802.08760}.
+
+\bibitem[Pereyra et~al., 2017]{pereyra2017regularizing}
+Pereyra, G., Tucker, G., Chorowski, J., Kaiser, {\L}., and Hinton, G. (2017).
+\newblock Regularizing neural networks by penalizing confident output
+  distributions.
+\newblock {\em arXiv preprint arXiv:1701.06548}.
+
+\bibitem[Pitas et~al., 2017]{pitas2017pac}
+Pitas, K., Davies, M., and Vandergheynst, P. (2017).
+\newblock Pac-bayesian margin bounds for convolutional neural networks.
+\newblock {\em arXiv preprint arXiv:1801.00171}.
+
+\bibitem[Recht et~al., 2019]{recht2roy019imagenet}
+Recht, B., Roelofs, R., Schmidt, L., and Shankar, V. (2019).
+\newblock Do imagenet classifiers generalize to imagenet?
+\newblock {\em arXiv preprint arXiv:1902.10811}.
+
+\bibitem[Rowling, 2016]{harry-potter}
+Rowling, J.~K. (2016).
+\newblock Fantastic beasts and where to find them.
+\newblock In Yates, D., editor, {\em Harry Potter film series}. WarnerBros.
+
+\bibitem[Sedghi et~al., 2018]{sedghiconv}
+Sedghi, H., Gupta, V., and Long, P.~M. (2018).
+\newblock The singular values of convolutional layers.
+\newblock {\em CoRR}, abs/1805.10408.
+
+\bibitem[Smith and Le, 2017]{smith2017bayesian}
+Smith, S.~L. and Le, Q.~V. (2017).
+\newblock A bayesian perspective on generalization and stochastic gradient
+  descent.
+\newblock {\em arXiv preprint arXiv:1710.06451}.
+
+\bibitem[Vapnik and Chervonenkis, 1971]{vapnik2015uniform}
+Vapnik, V.~N. and Chervonenkis, A.~Y. (1971).
+\newblock On the uniform convergence of relative frequencies of events to their
+  probabilities.
+\newblock In {\em Theory of probability and its applications}, pages 11--30.
+  Springer.
+
+\bibitem[Verma and Pearl, 1991]{verma1991equivalence}
+Verma, T. and Pearl, J. (1991).
+\newblock Equivalence and synthesis of causal models.
+\newblock In {\em Proceedings of the Sixth Annual Conference on Uncertainty in
+  Artificial Intelligence}, UAI '90, pages 255--270, New York, NY, USA.
+  Elsevier Science Inc.
+
+\bibitem[Wei and Ma, 2019a]{wei2019data}
+Wei, C. and Ma, T. (2019a).
+\newblock Data-dependent sample complexity of deep neural networks via
+  lipschitz augmentation.
+\newblock {\em arXiv preprint arXiv:1905.03684}.
+
+\bibitem[Wei and Ma, 2019b]{wei2019improved}
+Wei, C. and Ma, T. (2019b).
+\newblock Improved sample complexities for deep networks and robust
+  classification via an all-layer margin.
+
+\bibitem[Wilson et~al., 2017a]{AshiaMarginal}
+Wilson, A.~C., Roelofs, R., Stern, M., Srebro, N., and Recht, B. (2017a).
+\newblock The marginal value of adaptive gradient methods in machine learning.
+\newblock In {\em Advances in Neural Information Processing Systems}, pages
+  4148--4158.
+
+\bibitem[Wilson et~al., 2017b]{wilson2017marginal}
+Wilson, A.~C., Roelofs, R., Stern, M., Srebro, N., and Recht, B. (2017b).
+\newblock The marginal value of adaptive gradient methods in machine learning.
+\newblock In {\em Advances in Neural Information Processing Systems}, pages
+  4148--4158.
+
+\bibitem[Zhang et~al., 2016]{zhang2016understanding}
+Zhang, C., Bengio, S., Hardt, M., Recht, B., and Vinyals, O. (2016).
+\newblock Understanding deep learning requires rethinking generalization.
+\newblock {\em arXiv preprint arXiv:1611.03530}.
+
+\end{thebibliography}

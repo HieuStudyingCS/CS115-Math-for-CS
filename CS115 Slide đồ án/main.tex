@@ -1,4 +1,4 @@
-\documentclass[aspectratio=169, 10pt]{beamer}
+\documentclass[aspectratio=169, 10pt, xcolor=table]{beamer}
 
 \usetheme{Madrid}
 \usecolortheme{default}
@@ -30,6 +30,20 @@
 \usetikzlibrary{arrows.meta, positioning, calc, shapes.geometric}
 \usepackage{pgfplots}         
 \pgfplotsset{compat=1.18}
+
+% --- Cho bảng chép từ Jiang et al. 2020 (Fantastic Generalization Measures) ---
+\usepackage{multirow}   % \multirow
+\usepackage{rotating}   % môi trường sideways
+\usepackage{array}      % \newcolumntype
+% Bài gốc dùng ký tự @ cho cột đầu; ở đây đổi thành + vì @{...} là cú pháp chuẩn
+% của tabular (bảng 3 hình ở slide 10 đang dùng @{}).
+\newcolumntype{+}{>{\global\let\currentrowstyle\relax}}
+\newcolumntype{^}{>{\currentrowstyle}}
+\newcommand{\rowstyle}[1]{\gdef\currentrowstyle{#1}#1\ignorespaces}
+\definecolor{LightYellow}{rgb}{1,1,0.7}
+\definecolor{LightCyan}{rgb}{0.8,1,1}
+\newcommand{\gS}{\mathcal{S}}  % ký hiệu tập S trong bài gốc (math_commands.tex)
+\providecommand{\citep}{\cite}  % các bài mẫu ICLR dùng \citep (natbib); ở đây cho nó chạy như \cite
 
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\R}{\mathbb{R}}

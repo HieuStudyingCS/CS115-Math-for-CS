@@ -1,0 +1,13 @@
+\subsection{Notation}
+\label{sec:notation}
+
+
+We denote a probability distribution as $\mathscr{A}$, set as $\gA$, tensor as $\rmA$, vector as $\rva$, and scalar as $a$ or $\alpha$. Let $\gD$ denote the data distributions over inputs and their labels, and let $\nc$ denote number of classes. We use $\triangleq$ for equality by definition. We denote by $\gS$ a given dataset, consisting of $m$ i.i.d tuples $\{(\rmX_1, y_1), \dots, (\rmX_m, y_m)\}$ drawn from $\gD$ where $\rmX_i\in \gX$ is the input data and $y_i\in\{1,\dots,\nc\}$ the corresponding class label. We denote a feedforward neural network by $f_\rvw:\gX\rightarrow \R^\nc$, its weight parameters by $\rvw$, and the number of weights by $\omega \triangleq \dim(\rvw)$. No activation function is applied at the output (i.e. logits). Denote the weight tensor of the $i^{th}$ layer of the network by $\rmW_i$, so that $\rvw = \vecc(\rmW_1,\dots, \rmW_d)$, where $d$ is the depth of the network, and $\vecc$ represents the vectorization operator. Furthermore, denote by $f_\rvw(\rmX)[j]$ the $j$-th output of the function $f_\rvw(\rmX)$.
+
+Let $\mathcal{R}$ be the set of binary relations, and $I:\mathcal{R} \rightarrow \{0,1\}$ be the indicator function that is $1$ if its input is true and zero otherwise. Let $L$ be the 1-0 classification loss over the data distribution $\gD$:
+$L(f_\rvw) \triangleq \E_{(\rmX,y)\sim \gD}\left[I\big(f_\rvw(\rmX)[y] \leq \max_{j\neq y} f_\rvw(\rmX)[j]\big)\right]$
+and let $\hat{L}$ be the empirical estimate of 1-0 loss over $\gS$:
+$\hat{L}(f_\rvw) \triangleq \frac{1}{m} \sum_{i=1}^m I\big(f_\rvw(\rmX)[y_i] \leq \max_{j\neq y_i} f_\rvw(\rmX)[j]\big)$.
+We refer to $L(f_\rvw)-\hat{L}(f_\rvw)$ as the \emc{generalization gap}.
+For any input $\rmX$, we define the sample dependent margin\footnote{This work only concerns with the output margins, but generally margin can be defined at any layer of a deep network as introduced in \citep{elsayed18} and used to establish a generalization bound in, \citep{wei2019improved}.} as $\gamma(\rmX) \triangleq \big(f_{\rvw}(\rmX)\big)[y] - \max_{i\neq y}f_{\rvw}(\rmX)_i$. Moreover, we define the overall margin $\gamma$ as the $10^{th}$ percentile (a robust surrogate for the minimum) of $\gamma(\rmX)$ over the entire training set $\gS$. More notation used for derivation is located in Appendix \ref{sec:extended_notation}.
+
