@@ -1,9 +1,9 @@
 \section{Đặt vấn đề}
-\begin{frame}{Mô hình tổng quát hóa}
+\begin{frame}{Tổng quát hóa}
     \begin{itemize}
-        \item Dữ liệu huấn luyện $\mathcal{S} = \{(x_i, y_i)\}_{i=1}^n$ được lấy mẫu \textbf{i.i.d} từ phân phối chưa biết $\mathcal{D}$.
-        \item Lỗi huấn luyện $L_\mathcal{S}(w) = \frac{1}{n}\sum_{i=1}^n \ell(w, x_i, y_i)$ - phản ánh khả năng dự đoán của mô hình trên tập dữ liệu huấn luyện $\mathcal{S}$ (memorizing aspect).
-        \item Lỗi tổng quát hóa $L_\mathcal{D}(w) = \underset{(x, y)\sim \mathcal{D}}{\mathbb{E}}\left[\ell(w, x, y)\right]$ - phản ánh khả năng dự đoán của mô hình trên dữ liệu chưa từng thấy (generalization aspect).
+        \item Xét các giả thuyết $h_\mathbf{w}\in\mathcal{H}$ được tham số hóa bởi bộ trọng số $\mathbf{w}$ và tập dữ liệu huấn luyện $\mathcal{S} = \{(x_i, y_i)\}_{i=1}^n$ được lấy mẫu \textbf{i.i.d} từ phân phối chưa biết $\mathcal{D}$.
+        \item Lỗi huấn luyện $L_\mathcal{S}(\mathbf{w}) = \frac{1}{n}\sum_{i=1}^n \ell(\mathbf{w}, x_i, y_i)$: phản ánh khả năng dự đoán của mô hình trên tập dữ liệu huấn luyện $\mathcal{S}$ (memorizing aspect).
+        \item Lỗi tổng quát hóa $L_\mathcal{D}(\mathbf{w}) = \mathbb{E}_{(x,y)\sim\mathcal{D}}[\ell(\mathbf{w}, x, y)]$: phản ánh khả năng dự đoán của mô hình trên dữ liệu chưa từng thấy (generalization aspect).
         \item Dự đoán tốt trên dữ liệu huấn luyện ($L_\mathcal{S} \approx 0$) chỉ là điều kiện cần, một mô hình tốt phải đáp ứng thêm  $L_\mathcal{D} \approx L_\mathcal{S}$.
         % \item Nếu xét trên lĩnh vực Deep learning nói chung hay Deep Neural Networks nói riêng bài toán này khó giải quyết hơn rất nhiều.
     \end{itemize}
@@ -11,16 +11,10 @@
 
 \begin{frame}{Tổng quát hóa \& Đánh đổi Độ chệch-Phương sai}
     \begin{itemize}
-        \item Phân rã Bias-Variance ta thu được, $L_\mathcal{D}(w) = \text{Bias}^2+\text{Variance} + \sigma^2$. 
-        % \item Ta muốn tìm $w$ để tối thiểu hóa $L_\mathcal{D}$ thông qua lỗi huấn luyện $L_\mathcal{S}$.
-        \item Ta cố gắng kiểm soát độ phức tạp (hay khả năng biểu diễn) của tập giả thuyết $\mathcal{H}$ dựa trên lý thuyết đánh đổi độ chệch-phương sai \cite{belkinReconcilingModernMachine2019}.
+        \item Phân rã Bias-Variance của hàm mất mát bình phương ta được, $\mathbb{E}_\mathcal{S}\left[L_\mathcal{D}(\hat{\mathbf{w}}_\mathcal{S})\right] = \text{Bias}^2+\text{Variance} + \sigma^2$. 
+
+        \item Thông thường, ta cố gắng kiểm soát độ phức tạp (hay khả năng biểu diễn) của tập giả thuyết $\mathcal{H}$ dựa trên lý thuyết đánh đổi độ chệch-phương sai \cite{belkinReconcilingModernMachine2019}.
     \end{itemize}
-    % \begin{figure}
-    %     \centering
-    %     \includegraphics[width=0.35\linewidth]{figures/bias variance tradeoff/u-shaped.pdf}
-    %     % \caption{Mối liên hệ giữa độ phức tạp mô hình, độ chệch, phương sai và lỗi mô hình}
-    %     \label{fig:model_complexity_bias_variance}
-    % \end{figure}
 
     \begin{figure}
     \centering
@@ -35,12 +29,12 @@
         \includegraphics[height=3cm, width=\linewidth, keepaspectratio]{figures/bias variance tradeoff/u-shaped.pdf}
         \label{fig:u-shape-and-bias-variance}
     \end{minipage}
+    \end{figure}
 
     \begin{itemize}
-        \item Lực lượng của tập giả thuyết $\mathcal{H}$ có thể ảnh hưởng tới khoảng cách tổng quát hóa (generalization gap) $\vert{}L_\mathcal{D} - L_\mathcal{S}\vert{}$.
-        \item Lý thuyết về đánh đổi độ chệch-phương sai đúng trên các mô hình máy học cổ điển, nhưng lại không thể giải thích được vì sao các mô hình hàng tỷ tham số trong deep learning vẫn có thể tổng quát hóa tốt.
-    \end{itemize}
-    \end{figure}
+        \item Độ phức tạp của tập giả thuyết $\mathcal{H}$ có thể ảnh hưởng tới khoảng cách tổng quát hóa (generalization gap) $\vert{}L_\mathcal{D} - L_\mathcal{S}\vert{}$.
+        \item Lý thuyết về đánh đổi độ chệch-phương sai có thể giải thích được các mô hình cổ điển, nhưng lại không thể giải thích được vì sao các mô hình \textbf{thừa} tham số (hàng tỷ tham số) trong deep learning vẫn có thể tổng quát hóa tốt.
+        \end{itemize}
 
 \end{frame}
 
@@ -59,31 +53,29 @@
             \includegraphics[height=3cm, width=\linewidth, keepaspectratio]{figures/bias variance tradeoff/doubledescent.pdf}\\[4pt]
             \textbf{(b)}
         \end{minipage}
-        
-        % \caption{\textbf{(a)} Đường cong chữ U cổ điển (đánh đổi độ chệch-phương sai); \textbf{(b)} Đường cong \textit{double descent} với lỗi huấn luyện bằng 0 và lỗi kiểm thử tiếp tục giảm sau ngưỡng nội suy\cite{belkinReconcilingModernMachine2019}.}
         \label{fig:u-shape}
     \end{figure}
 
     \begin{itemize}
-        \item Khi tiếp tục tăng khả năng biểu diễn của tập giả thuyết $\mathcal{H}$ ta thấy lỗi tổng quát $L_\mathcal{D}(w)$ bắt đầu giảm trở lại và chạm tới mốc thấp hơn so với mốc thấp nhất dạt được thông qua đánh đổi độ chệch-phương sai.
-        \item Từ hình \textbf{(b)} ta thấy kể từ điểm nội suy trở đi, giá trị của hàm mất mát không còn thể hiện mức độ tổng quát hóa của mô hình nữa vì nó luôn bằng $0$ ($L_\mathcal{S} = 0$).
+        \item Khi tiếp tục tăng độ phức tạp của tập giả thuyết $\mathcal{H}$ vượt qua \textbf{ngưỡng nội suy} ta thấy lỗi tổng quát $L_\mathcal{D}(\mathbf{w})$ bắt đầu giảm trở lại và chạm tới mốc thấp hơn so với mốc thấp nhất dạt được thông qua đánh đổi độ chệch-phương sai \cite{belkinReconcilingModernMachine2019}.
+        \item Từ hình \textbf{(b)}, ta thấy kể từ ngưỡng nội suy trở đi, giá trị của hàm mất mát huấn luyện không còn thể hiện mức độ tổng quát hóa của mô hình nữa vì nó luôn xấp xỉ $0$ ($L_\mathcal{S} \approx 0$). Hiện tượng quan sát được ở \textbf{(b)} còn được gọi là \textbf{Double descent}.
     \end{itemize}
 
 \end{frame}
 
 
-\begin{frame}{Mô hình có quá nhiều tham số}
+\begin{frame}{Mô hình thừa tham số}
     \begin{itemize}
-        \item Các mô hình mạng neural thừa tham số (số lượng tham số $\gg$ số điểm dữ liệu huấn luyện) dễ gặp hiện tượng \textit{double descent} vì các mô hình này có xu hướng ghi nhớ các điểm dữ liệu \cite{zhangUnderstandingDeepLearning2017}. 
-        \item Vì mỗi điểm cực tiểu (kể cả cục bộ lẫn toàn cục) cho ta một mức độ tổng quát hóa mô hình khác nhau \cite{keskarLargeBatchTrainingDeep2017}, nên nếu chỉ đặt mục tiêu tối thiểu hóa hàm mất mát là không đủ để mô hình đạt được mức độ tổng quát hóa mong muốn.
-        \item Để giải quyết toàn bộ vấn đề trên thì ta có một hướng tiếp cận là \textbf{hình học bề mặt hàm mất mát}.
+        \item Các mô hình mạng neural thừa tham số (số lượng tham số $\gg$ số điểm dữ liệu huấn luyện) có đủ khả năng để ghi nhớ dữ liệu huấn luyện, nên có thể tồn tại rất nhiều nghiệm cùng đạt $L_\mathcal{S}(\mathbf{w})\approx 0$ \cite{zhangUnderstandingDeepLearning2017}. 
+        \item Vì mỗi điểm cực tiểu (kể cả cục bộ lẫn toàn cục) cho ta một mức độ tổng quát hóa mô hình khác nhau \cite{keskarLargeBatchTrainingDeep2017}, nên nếu chỉ đặt mục tiêu tối thiểu hóa hàm mất mát huấn luyện $L_\mathcal{S}(\mathbf{w})$ là không đủ để mô hình đạt được mức độ tổng quát hóa mong muốn.
+        \item Một hướng tiếp cận hiệu quả để giải quyết vấn đề nói trên là \textbf{hình học bề mặt hàm mất mát}.
     \end{itemize}
 
         \begin{figure}
         \centering
         \setbeamerfont{caption}{size=\scriptsize}
         \begin{tabular}{@{}c@{\hspace{6mm}}c@{\hspace{6mm}}c@{}}
-            \resizebox{!}{2cm}{\begin{tikzpicture}
+            \resizebox{!}{2.7cm}{\begin{tikzpicture}
             \draw[step=1cm,gray,very thin,dotted] (-3,0) grid (6,4);
             \draw (0,0) parabola (4.5,4);
             \draw (0,0) parabola (-3,4);
@@ -100,11 +92,10 @@
             \filldraw[black] (-3,2) circle(0pt) node[anchor=east] {$f(x)$};
             \filldraw[black] (-2,0) circle(0pt) node[anchor=north  west] {$x$};
             \end{tikzpicture}} &
-            \includegraphics[height=2cm]{figures/loss landscape/no_sam.png} &
-            \includegraphics[height=2cm]{figures/loss landscape/sam.png} \\[2pt]
+            \includegraphics[height=3cm]{figures/loss landscape/no_sam.png} &
+            \includegraphics[height=3cm]{figures/loss landscape/sam_wide.png} \\[2pt]
             \textbf{(a)} & \textbf{(b)} & \textbf{(c)}
         \end{tabular}
-    % \caption{\textbf{(a)} Điểm cực tiểu phẳng và cực tiểu nhọn khi hàm số bị dịch chuyển; \textbf{(b)} SGD hội tụ tại cực tiểu nhọn khi huấn luyện mô hình ResNet; \textbf{(c)} SAM hội tụ tại cực tiểu phẳng khi huấn luyện cùng mô hình.}
         \label{fig:loss-landscape}
     \end{figure}
 \end{frame}
