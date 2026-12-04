@@ -1,0 +1,117 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+Reallocating 'name_of_file' (item size: 1) to 20 items.
+The style file: iclr2021_conference.bst
+Reallocating 'name_of_file' (item size: 1) to 20 items.
+I couldn't open database file iclr2021_conference.bib
+---line 105 of file main.aux
+ : \bibdata{iclr2021_conference
+ :                             }
+I'm skipping whatever remains of this command
+I found no database files---while reading file main.aux
+Warning--I didn't find a database entry for "rethinking_generalization"
+Warning--I didn't find a database entry for "efficientnet"
+Warning--I didn't find a database entry for "bitm"
+Warning--I didn't find a database entry for "gpipe"
+Warning--I didn't find a database entry for "keshar"
+Warning--I didn't find a database entry for "10029946121"
+Warning--I didn't find a database entry for "2014arXiv1412.6980K"
+Warning--I didn't find a database entry for "hinton2012neural"
+Warning--I didn't find a database entry for "duchi2011adaptive"
+Warning--I didn't find a database entry for "dozat2016incorporating"
+Warning--I didn't find a database entry for "2015arXiv150305671M"
+Warning--I didn't find a database entry for "wilson2017marginal"
+Warning--I didn't find a database entry for "2017arXiv171207628S"
+Warning--I didn't find a database entry for "agarwal2020revisiting"
+Warning--I didn't find a database entry for "ntk"
+Warning--I didn't find a database entry for "srivastava2014dropout"
+Warning--I didn't find a database entry for "ioffe2015batch"
+Warning--I didn't find a database entry for "2016arXiv160309382H"
+Warning--I didn't find a database entry for "autoaug"
+Warning--I didn't find a database entry for "zhang2017mixup"
+Warning--I didn't find a database entry for "2020arXiv200212047H"
+Warning--I didn't find a database entry for "dziugaite2017computing"
+Warning--I didn't find a database entry for "jiang2019fantastic"
+Warning--I didn't find a database entry for "2016arXiv161101838C"
+Warning--I didn't find a database entry for "swa"
+Warning--I didn't find a database entry for "DBLP:journals/corr/abs-1712-09913"
+Warning--I didn't find a database entry for "wrs"
+Warning--I didn't find a database entry for "Shake"
+Warning--I didn't find a database entry for "pyramid"
+Warning--I didn't find a database entry for "shakedrop"
+Warning--I didn't find a database entry for "fast_aa"
+Warning--I didn't find a database entry for "cutout"
+Warning--I didn't find a database entry for "jax2018github"
+Warning--I didn't find a database entry for "svhn"
+Warning--I didn't find a database entry for "fmnist"
+Warning--I didn't find a database entry for "resnet"
+Warning--I didn't find a database entry for "imagenet_cvpr09"
+Warning--I didn't find a database entry for "szegedy2015rethinking"
+Warning--I didn't find a database entry for "2018arXiv180508974K"
+Warning--I didn't find a database entry for "dat"
+Warning--I didn't find a database entry for "2020arXiv200311342W"
+Warning--I didn't find a database entry for "TBMSL-Net"
+Warning--I didn't find a database entry for "2020arXiv201011929D"
+Warning--I didn't find a database entry for "DBLP:journals/corr/abs-1904-11238"
+Warning--I didn't find a database entry for "DBLP:journals/corr/abs-1805-07836"
+Warning--I didn't find a database entry for "lee2019robust"
+Warning--I didn't find a database entry for "DBLP:journals/corr/abs-1905-05040"
+Warning--I didn't find a database entry for "9008796"
+Warning--I didn't find a database entry for "mentornet"
+Warning--I didn't find a database entry for "2019arXiv191109781J"
+Warning--I didn't find a database entry for "2019arXiv190110159G"
+Warning--I didn't find a database entry for "2020arXiv200209572J"
+Warning--I didn't find a database entry for "hochreiter1995simplifying"
+Warning--I didn't find a database entry for "neyshabur2017exploring"
+Warning--I didn't find a database entry for "dinh2017sharp"
+Warning--I didn't find a database entry for "hochreiter1997flat"
+Warning--I didn't find a database entry for "Mobahi2016"
+Warning--I didn't find a database entry for "2020arXiv200605620S"
+Warning--I didn't find a database entry for "Wei2020Improved"
+Warning--I didn't find a database entry for "chatterji2019intriguing"
+Warning--I didn't find a database entry for "mcallester1999pac"
+Warning--I didn't find a database entry for "langford2002not"
+Warning--I didn't find a database entry for "laurent2000adaptive"
+You've used 0 entries,
+            2773 wiz_defined-function locations,
+            676 strings with 6208 characters,
+and the built_in function-call counts, 33 in all, are:
+= -- 0
+> -- 0
+< -- 0
++ -- 0
+- -- 0
+* -- 2
+:= -- 10
+add.period$ -- 0
+call.type$ -- 0
+change.case$ -- 0
+chr.to.int$ -- 0
+cite$ -- 0
+duplicate$ -- 0
+empty$ -- 1
+format.name$ -- 0
+if$ -- 1
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 0
+newline$ -- 8
+num.names$ -- 0
+pop$ -- 0
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 1
+stack$ -- 0
+substring$ -- 0
+swap$ -- 0
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 0
+while$ -- 0
+width$ -- 0
+write$ -- 7
+(There were 2 error messages)

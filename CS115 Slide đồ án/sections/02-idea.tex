@@ -75,70 +75,425 @@
         \end{column}
     \end{columns}
 \end{frame}
+% ====================================================================
+% SLIDE 1: ĐỊNH LÝ 1 (CẬN TRÊN TỔNG QUÁT HÓA)
+% ====================================================================
 \begin{frame}{Định lý 1}
     \begin{block}{Phát biểu}
-        Đối với bất kỳ $\rho > 0$ nào, với xác suất cao trên tập huấn luyện $S$ được tạo từ phân phối $\mathcal{D}$:
+        Đối với bất kỳ $\rho > 0$ nào, với xác suất cao trên tập huấn luyện $\mathcal{S}$ được sinh từ phân phối $\mathcal{D}$ (dưới một số điều kiện kỹ thuật lên $L_{\mathcal{D}}(\boldsymbol{w})$):
         \[
-            L_{\mathcal{D}}(w) \le \max_{\|\boldsymbol{\epsilon}\|_2 \le \rho} L_S(w + \boldsymbol{\epsilon}) + h\left(\frac{\|w\|_2^2}{\rho^2}\right)
+            L_{\mathcal{D}}(\boldsymbol{w}) \le \max_{\|\boldsymbol{\epsilon}\|_2 \le \rho} L_{\mathcal{S}}(\boldsymbol{w} + \boldsymbol{\epsilon}) + h\!\left(\frac{\|\boldsymbol{w}\|_2^2}{\rho^2}\right)
         \]
     \end{block}
 
-    \begin{alertblock}{Kí hiệu}
+    \begin{alertblock}{Ký hiệu}
         \begin{itemize}
-            \item $w$: vector trọng số ; $\rho > 0$: bán kính vùng lân cận.
-            \item $\mathcal{D}, S$: phân phối dữ liệu thực tế và tập dữ liệu huấn luyện.
-            \item $L_{\mathcal{D}}(w), L_S(w)$: hàm mất mát trên phân phối thực tế $\mathcal{D}$ và tập huấn luyện $S$.
+            \item $\boldsymbol{w} \in \mathbb{R}^d$: vector trọng số; $\rho > 0$: bán kính vùng lân cận.
+            \item $\mathcal{D}, \mathcal{S}$: phân phối dữ liệu thực tế và tập dữ liệu huấn luyện.
+            \item $L_{\mathcal{D}}(\boldsymbol{w}), L_{\mathcal{S}}(\boldsymbol{w})$: hàm mất mát trên phân phối thực tế $\mathcal{D}$ và tập huấn luyện $\mathcal{S}$.
             \item $\boldsymbol{\epsilon}$: vector nhiễu tác động lên trọng số.
             \item $h: \mathbb{R}_+ \to \mathbb{R}_+$: hàm đồng biến chặt đóng vai trò thành phần phạt.
         \end{itemize}
     \end{alertblock}
 \end{frame}
+
+% ====================================================================
+% SLIDE 2: PHÂN RÃ ĐỊNH LÝ 1
+% ====================================================================
 \begin{frame}{Phân rã Định lý 1}
     \centering
     \small
-    Thêm bớt $L_S(w)$ vào bất đẳng thức ở Định lý 1 để tách thành 3 thành phần để dễ hình dung về phần sai số tăng thêm trong vùng bán kính:
+    Viết lại vế phải Định lý 1 bằng cách thêm bớt $L_{\mathcal{S}}(\boldsymbol{w})$ để làm rõ thành phần độ nhọn (\textit{sharpness}):
     \[
-        L_{\mathcal{D}}(w) \le
-        \underbrace{\left[\max_{\|\boldsymbol{\epsilon}\|_2 \le \rho} L_S(w + \boldsymbol{\epsilon}) - L_S(w)\right]}_{\text{Độ nhọn (Sharpness)}}
-        + \underbrace{L_S(w)}_{\text{Lỗi huấn luyện}}
-        + \underbrace{h\left(\frac{\|w\|_2^2}{\rho^2}\right)}_{\text{Phạt trọng số}}
+        L_{\mathcal{D}}(\boldsymbol{w}) \le
+        \underbrace{\left[\max_{\|\boldsymbol{\epsilon}\|_2 \le \rho} L_{\mathcal{S}}(\boldsymbol{w} + \boldsymbol{\epsilon}) - L_{\mathcal{S}}(\boldsymbol{w})\right]}_{\text{\textcolor{red!80!black}{Độ nhọn (Sharpness)}}}
+        + \underbrace{L_{\mathcal{S}}(\boldsymbol{w})}_{\text{Lỗi huấn luyện}}
+        + \underbrace{h\!\left(\frac{\|\boldsymbol{w}\|_2^2}{\rho^2}\right)}_{\text{Phạt trọng số}}
     \]
 
-    \vspace{0.25cm}
+    \vspace{0.15cm}
+    \resizebox{0.84\textwidth}{!}{%
+    \begin{tikzpicture}[font=\sffamily]
+        \useasboundingbox (-0.5,-0.75) rectangle (9.6,3.55);
+
+        % Vùng lân cận bán kính rho quanh đáy nhọn (x=2.2) và đáy phẳng (x=6.2)
+        \fill[red!12] (1.65,0) rectangle (2.75,1.93);
+        \draw[dashed, red!45, line width=0.6pt] (1.65,0) -- (1.65,1.93);
+        \draw[dashed, red!45, line width=0.6pt] (2.75,0) -- (2.75,1.93);
+
+        \fill[green!14] (5.65,0) rectangle (6.75,0.96);
+        \draw[dashed, green!55!black!55, line width=0.6pt] (5.65,0) -- (5.65,0.96);
+        \draw[dashed, green!55!black!55, line width=0.6pt] (6.75,0) -- (6.75,0.96);
+
+        % Hệ trục tọa độ
+        \draw[->, >=Stealth, line width=1.0pt] (0,0) -- (9.1,0) node[below left, font=\small] {$\boldsymbol{w}$};
+        \draw[->, >=Stealth, line width=1.0pt] (0,0) -- (0,3.25) node[right, font=\small] {$L_{\mathcal{S}}(\boldsymbol{w})$};
+
+        % Đường cong hàm mất mát L_S(w)
+        \draw[blue!75!black, line width=1.6pt, smooth, domain=0.45:8.7, samples=120]
+            plot (\x, {2.65 - 1.95*exp(-((\x-2.2)/0.55)*((\x-2.2)/0.55)) - 1.95*exp(-((\x-6.2)/1.45)*((\x-6.2)/1.45))});
+
+        % Đường gióng tại hai đáy và ký hiệu bán kính rho
+        \draw[dotted, gray!80, line width=0.8pt] (2.2,0) -- (2.2,0.70);
+        \draw[dashed, gray!80, line width=0.7pt] (1.65,0.70) -- (2.82,0.70);
+        \draw[<->, >=Stealth, gray!85!black, line width=0.8pt] (2.2,0.32) -- (2.75,0.32)
+            node[midway, below=0pt, font=\scriptsize] {$\rho$};
+
+        \draw[dotted, gray!80, line width=0.8pt] (6.2,0) -- (6.2,0.70);
+        \draw[dashed, gray!80, line width=0.7pt] (5.65,0.70) -- (6.82,0.70);
+        \draw[<->, >=Stealth, gray!85!black, line width=0.8pt] (6.2,0.32) -- (6.75,0.32)
+            node[midway, below=0pt, font=\scriptsize] {$\rho$};
+
+        % Độ nhọn (Sharpness) tại đáy nhọn w_1
+        \draw[<->, >=Stealth, red!80!black, line width=1.4pt] (2.75,0.72) -- (2.75,1.91);
+        \fill[blue!75!black] (2.2,0.70) circle (2.5pt);
+        \fill[red!80!black] (2.75,1.93) circle (2.7pt);
+
+        % Độ nhọn (Sharpness) tại đáy phẳng w_2
+        \draw[<->, >=Stealth, green!55!black, line width=1.4pt] (6.75,0.71) -- (6.75,0.95);
+        \fill[blue!75!black] (6.2,0.70) circle (2.5pt);
+        \fill[green!55!black] (6.75,0.96) circle (2.7pt);
+
+        % Nhãn trục hoành
+        \node[below, font=\scriptsize] at (2.2,-0.06) {$\boldsymbol{w}_1$ (Đáy nhọn)};
+        \node[below, font=\scriptsize] at (6.2,-0.06) {$\boldsymbol{w}_2$ (Đáy phẳng)};
+    \end{tikzpicture}%
+    }
+\end{frame}
+
+% ====================================================================
+% SLIDE 3: THIẾT LẬP BÀI TOÁN SAM — PHƯƠNG TRÌNH (1)
+% ====================================================================
+\begin{frame}{Bài toán tối ưu hóa của SAM}
+    \small
+    \begin{itemize}
+        \item Vì $h\!\left(\frac{\|\boldsymbol{w}\|_2^2}{\rho^2}\right)$ phụ thuộc mạnh vào kỹ thuật chứng minh, trong thực tế được thay thế bằng điều chuẩn $L_2$ $\lambda \|\boldsymbol{w}\|_2^2$ (\textit{weight decay}).
+        \begin{equation}
+            \min_{\boldsymbol{w}} L_{\mathcal{S}}^{\text{SAM}}(\boldsymbol{w}) + \lambda \|\boldsymbol{w}\|_2^2,
+            \qquad \text{với} \quad
+            L_{\mathcal{S}}^{\text{SAM}}(\boldsymbol{w}) \triangleq \max_{\|\boldsymbol{\epsilon}\|_p \le \rho} L_{\mathcal{S}}(\boldsymbol{w} + \boldsymbol{\epsilon})
+        \end{equation}
+        \item Bài toán gồm 2 bước lồng nhau:
+        \begin{enumerate}
+            \item \textbf{Vòng trong($\max$):} Tìm vector nhiễu $\boldsymbol{\epsilon}$ tệ nhất trong bán kính $\rho \ge 0$ quanh $\boldsymbol{w}$.
+            \item \textbf{Vòng ngoài ($\min$):} Tìm trọng số $\boldsymbol{w}$ sao cho giá trị loss tệ nhất $L_{\mathcal{S}}^{\text{SAM}}(\boldsymbol{w})$ đạt nhỏ nhất.
+        \end{enumerate}
+    \end{itemize}
+\end{frame}
+
+% ====================================================================
+% SLIDE 4: MINH HỌA BÀI TOÁN MIN-MAX
+% ====================================================================
+\begin{frame}{Minh họa bài toán Min-Max của SAM}
+    \small
+    \[
+        \min_{\boldsymbol{w}} \max_{\|\boldsymbol{\epsilon}\|_p \le \rho} L_{\mathcal{S}}(\boldsymbol{w} + \boldsymbol{\epsilon}) + \lambda \|\boldsymbol{w}\|_2^2, \qquad L_{\mathcal{S}}^{\text{SAM}}(\boldsymbol{w}) \triangleq \max_{\|\boldsymbol{\epsilon}\|_p \le \rho} L_{\mathcal{S}}(\boldsymbol{w} + \boldsymbol{\epsilon})
+    \]
+
+    \vspace{-0.15cm}
+    \begin{center}
+    \resizebox{0.85\textwidth}{!}{%
+    \begin{tikzpicture}[font=\sffamily]
+        \begin{axis}[
+            width=14.5cm,
+            height=5.6cm,
+            axis lines=left,
+            axis line style={->, >=Stealth, line width=1.4pt, color=black!80},
+            xmin=0.3, xmax=11.8,
+            ymin=0, ymax=4.8,
+            xtick=\empty,
+            ytick=\empty,
+            xlabel={$\boldsymbol{w}$},
+            ylabel={$L_{\mathcal{S}}(\boldsymbol{w})$},
+            xlabel style={at={(axis description cs:0.98,-0.04)}, anchor=north east, font=\normalsize},
+            ylabel style={at={(axis description cs:-0.02,0.98)}, anchor=south east, font=\normalsize},
+            clip=false
+        ]
+            \addplot[
+                domain=0.8:11.2,
+                samples=250,
+                smooth,
+                line width=2.4pt,
+                color=blue!70!black
+            ] {
+                3.6
+                - 2.9 * exp(-((x - 2.6)/0.75)^2)
+                - 2.85 * exp(-((x - 8.2)/2.3)^2)
+                + 0.35 * sin(deg(0.6*x))
+            };
+            \draw[dashed, gray!80, line width=0.9pt] (axis cs:2.6, 0) -- (axis cs:2.6, 1.04);
+            \draw[line width=1.2pt] (axis cs:2.6, -0.08) -- (axis cs:2.6, 0.08);
+            \fill[blue!75!black] (axis cs:2.6, 1.04) circle (3.5pt);
+            \node[below=4pt, font=\normalsize] at (axis cs:2.6, 0) {$\boldsymbol{w}_1$};
+
+            \draw[dashed, red!60, line width=0.9pt] (axis cs:1.95, 0) -- (axis cs:1.95, 2.55);
+            \fill[red!80!black] (axis cs:1.95, 2.55) circle (4.5pt);
+            \node[below left=2pt and 4pt, font=\normalsize, text=red!80!black] at (axis cs:1.95, 2.55) {$\boldsymbol{w}_1 + \boldsymbol{\epsilon}$};
+
+            \draw[dashed, gray!80, line width=0.9pt] (axis cs:8.2, 0) -- (axis cs:8.2, 0.41);
+            \draw[line width=1.2pt] (axis cs:8.2, -0.08) -- (axis cs:8.2, 0.08);
+            \fill[blue!75!black] (axis cs:8.2, 0.41) circle (3.5pt);
+            \node[below=4pt, font=\normalsize] at (axis cs:8.2, 0) {$\boldsymbol{w}_2$};
+
+            \draw[dashed, red!60, line width=0.9pt] (axis cs:7.55, 0) -- (axis cs:7.55, 0.63);
+            \fill[red!80!black] (axis cs:7.55, 0.63) circle (4.5pt);
+            \node[above right=4pt and 2pt, font=\normalsize, text=red!80!black] at (axis cs:7.55, 0.63) {$\boldsymbol{w}_2 + \boldsymbol{\epsilon}$};
+        \end{axis}
+    \end{tikzpicture}%
+    }
+    \end{center}
+\end{frame}
+
+% ====================================================================
+% SLIDE 5: XẤP XỈ BÀI TOÁN CỰC ĐẠI HÓA BÊN TRONG (TAYLOR + DUAL NORM)
+% ====================================================================
+\begin{frame}{Xấp xỉ bài toán cực đại hóa bên trong}
+    \footnotesize
+    \setlength{\abovedisplayskip}{3pt}
+    \setlength{\belowdisplayskip}{3pt}
+    \setlength{\itemsep}{3pt}
+
     \begin{columns}[T, onlytextwidth]
-        \begin{column}{0.32\textwidth}
-            \centering
-            \structure{\textbf{Độ nhọn (Sharpness)}}
-            \includegraphics[width=1\linewidth]{figures/Định lý 1/YtuongSAM.png}
-            \vspace{0.15cm}
-            \footnotesize
+        % CỘT TRÁI: CÔNG THỨC
+        \begin{column}{0.54\textwidth}
+            \begin{itemize}
+                \item Xấp xỉ $L_{\mathcal{S}}(\boldsymbol{w} + \boldsymbol{\epsilon})$ bằng \textbf{khai triển Taylor bậc 1} theo $\boldsymbol{\epsilon}$ quanh $\boldsymbol{0}$:
+                \[
+                \begin{aligned}
+                    \boldsymbol{\epsilon}^*(\boldsymbol{w})
+                    &\triangleq \arg\max_{\|\boldsymbol{\epsilon}\|_p \le \rho} L_{\mathcal{S}}(\boldsymbol{w} + \boldsymbol{\epsilon}) \\[-2pt]
+                    &\approx \arg\max_{\|\boldsymbol{\epsilon}\|_p \le \rho} \Big( L_{\mathcal{S}}(\boldsymbol{w}) + \boldsymbol{\epsilon}^\top \nabla_{\boldsymbol{w}} L_{\mathcal{S}}(\boldsymbol{w}) \Big) \\[-2pt]
+                    &= \arg\max_{\|\boldsymbol{\epsilon}\|_p \le \rho} \boldsymbol{\epsilon}^\top \nabla_{\boldsymbol{w}} L_{\mathcal{S}}(\boldsymbol{w})
+                \end{aligned}
+                \]
+
+                \item Giải bài toán trên (với $\frac{1}{p} + \frac{1}{q} = 1$), thu được nghiệm xấp xỉ:
+                \[
+                    \hat{\boldsymbol{\epsilon}}(\boldsymbol{w})
+                    = \rho\,\operatorname{sign}\!\big(\nabla_{\boldsymbol{w}} L_{\mathcal{S}}(\boldsymbol{w})\big)\,
+                      \frac{\left|\nabla_{\boldsymbol{w}} L_{\mathcal{S}}(\boldsymbol{w})\right|^{q-1}}{\left(\left\|\nabla_{\boldsymbol{w}} L_{\mathcal{S}}(\boldsymbol{w})\right\|_q^q\right)^{1/p}}
+                \]
+            \end{itemize}
+
+            \vspace{0.05cm}
+            \begin{block}{Trường hợp quan tâm $p = 2$ ($q = 2$)}
+                \vspace{-0.05cm}
+                Chuẩn hóa gradient về đúng độ dài $\rho$:
+                \[
+                    \hat{\boldsymbol{\epsilon}}(\boldsymbol{w})
+                    = \rho\,\frac{\nabla_{\boldsymbol{w}} L_{\mathcal{S}}(\boldsymbol{w})}{\left\|\nabla_{\boldsymbol{w}} L_{\mathcal{S}}(\boldsymbol{w})\right\|_2}
+                \]
+                \vspace{-0.2cm}
+            \end{block}
         \end{column}
 
-        \begin{column}{0.32\textwidth}
+        % CỘT PHẢI: HÌNH VẼ 3D TỐI GIẢN KÝ HIỆU
+        \begin{column}{0.44\textwidth}
             \centering
-            \structure{\textbf{Lỗi huấn luyện}}
-            \includegraphics[width=1\linewidth]{figures/Định lý 1/YtuongSAM.png}
             \vspace{0.15cm}
-            \footnotesize
-        \end{column}
-        \begin{column}{0.32\textwidth}
-            \centering
-            \structure{\textbf{Phạt trọng số}}
-            \includegraphics[width=1\linewidth]{figures/Định lý 1/YtuongSAM.png}
-            \vspace{0.15cm}
-            \footnotesize
+            \resizebox{\linewidth}{!}{%
+            \begin{tikzpicture}[font=\sffamily]
+                \begin{axis}[
+                    width=8.2cm,
+                    height=6.8cm,
+                    view={42}{24},
+                    axis lines=left,
+                    axis line style={->, >=Stealth, line width=0.9pt, black!75},
+                    xtick=\empty, ytick=\empty, ztick=\empty,
+                    xmin=-2.0, xmax=2.2,
+                    ymin=-2.0, ymax=2.2,
+                    zmin=0.2, zmax=3.0,
+                    clip=false
+                ]
+                    % 1. Bề mặt cong úp xuống
+                    \addplot3[
+                        surf,
+                        domain=-1.75:1.75,
+                        y domain=-1.75:1.75,
+                        samples=15,
+                        shader=faceted,
+                        fill=cyan!40!blue!35,
+                        draw=blue!55!cyan!80!black,
+                        line width=0.4pt,
+                        opacity=0.82
+                    ] {2.2 - 0.18*x^2 - 0.32*y^2};
+
+                    % 2. Mặt phẳng tiếp tuyến Taylor bậc 1 tại w = (0.7, -0.6)
+                    \addplot3[
+                        surf,
+                        domain=-0.25:1.65,
+                        y domain=-1.55:0.35,
+                        samples=2,
+                        shader=flat,
+                        fill=orange!45,
+                        draw=orange!80!black,
+                        line width=0.9pt,
+                        opacity=0.72
+                    ] {1.9966 - 0.252*(x - 0.7) + 0.384*(y + 0.6)};
+
+                    % 3. Vòng tròn bán kính rho nằm trên mặt phẳng tiếp tuyến
+                    \addplot3[
+                        domain=0:360,
+                        samples=56,
+                        samples y=0,
+                        black!85,
+                        line width=0.8pt,
+                        dashed
+                    ] (
+                        {0.7 + 0.65*cos(x)},
+                        {-0.6 + 0.65*sin(x)},
+                        {1.9966 - 0.252*(0.65*cos(x)) + 0.384*(0.65*sin(x))}
+                    );
+
+                    % 4. Mũi tên bán kính rho nét đứt
+                    \draw[->, >=Stealth, black!80, dashed, line width=0.75pt]
+                        (axis cs:0.7, -0.6, 1.9966) -- (axis cs:1.289, -0.325, 1.9538);
+                    \node[font=\small, below=1pt] at (axis cs:1.05, -0.45, 1.97) {$\rho$};
+
+                    % 5. Mũi tên đỏ theo hướng gradient tới w + epsilon_hat
+                    \draw[->, >=Stealth, red!85!black, line width=1.8pt]
+                        (axis cs:0.7, -0.6, 1.9966) -- (axis cs:0.343, -0.057, 2.2951);
+
+                    % 6. Điểm w (đen) và w + epsilon_hat (đỏ)
+                    \fill[black!85] (axis cs:0.7, -0.6, 1.9966) circle (2.6pt);
+                    \node[font=\small, below left=-1pt] at (axis cs:0.7, -0.6, 1.9966) {$\boldsymbol{w}$};
+
+                    \fill[red!85!black] (axis cs:0.343, -0.057, 2.2951) circle (2.8pt);
+                    \node[font=\small, text=red!85!black, above right=-2pt] at (axis cs:0.343, -0.057, 2.2951) {$\boldsymbol{w} + \hat{\boldsymbol{\epsilon}}$};
+                \end{axis}
+            \end{tikzpicture}%
+            }
         \end{column}
     \end{columns}
 \end{frame}
-\begin{frame}{Bài toán cần giải}
+% ====================================================================
+% SLIDE 6: XẤP XỈ GRADIENT CỦA SAM — PHƯƠNG TRÌNH (2) & (3)
+% ====================================================================
+\begin{frame}{Tìm nghiệm}
     \small
     \begin{itemize}
-        \item Ta không thể tìm trực tiếp $w$ để làm nhỏ $L_{\mathcal{D}}(w)$. Thay vào đó, vì $L_{\mathcal{D}}(w)$ bị chặn trên bởi $\max_{\|\boldsymbol{\epsilon}\|_2 \le \rho} L_S(w + \boldsymbol{\epsilon}) + h\left(\frac{\|w\|_2^2}{\rho^2}\right)$, ta chuyển sang tìm $w$ sao cho $\max_{\|\boldsymbol{\epsilon}\|_2 \le \rho} L_S(w + \boldsymbol{\epsilon}) + h\left(\frac{\|w\|_2^2}{\rho^2}\right)$ đạt nhỏ $\implies L_{\mathcal{D}}(w)$ cũng nhỏ theo.
-        \vspace{0.2cm}
-        \item Ở phần định lý này, $h\left(\frac{\|w\|_2^2}{\rho^2}\right)$ được thay bằng $\lambda \|w\|_2^2$ theo dạng \textit{weight decay} quen thuộc:
-        \[
-            \min_{w} \max_{\|\boldsymbol{\epsilon}\|_2 \le \rho} L_S(w + \boldsymbol{\epsilon}) + \lambda \|w\|_2^2, \quad \text{với } L_S^{\text{SAM}}(w) = \max_{\|\boldsymbol{\epsilon}\|_2 \le \rho} L_S(w + \boldsymbol{\epsilon}).
-        \]
-        $L_S^{\text{SAM}}(w)$: lỗi tệ nhất xung quanh $w$.
+        \item Thế $\hat{\boldsymbol{\epsilon}}(\boldsymbol{w})$ trở lại Phương trình (1) và lấy đạo hàm theo $\boldsymbol{w}$:
+        \begin{align}
+            \nabla_{\boldsymbol{w}} L_{\mathcal{S}}^{\text{SAM}}(\boldsymbol{w})
+            &\approx \nabla_{\boldsymbol{w}} L_{\mathcal{S}}\big(\boldsymbol{w} + \hat{\boldsymbol{\epsilon}}(\boldsymbol{w})\big)
+            = \frac{d\big(\boldsymbol{w} + \hat{\boldsymbol{\epsilon}}(\boldsymbol{w})\big)}{d\boldsymbol{w}} \left.\nabla_{\boldsymbol{w}} L_{\mathcal{S}}(\boldsymbol{w})\right|_{\boldsymbol{w} + \hat{\boldsymbol{\epsilon}}(\boldsymbol{w})} \nonumber \\
+            &= \left.\nabla_{\boldsymbol{w}} L_{\mathcal{S}}(\boldsymbol{w})\right|_{\boldsymbol{w} + \hat{\boldsymbol{\epsilon}}(\boldsymbol{w})}
+            + \underbrace{\frac{d\hat{\boldsymbol{\epsilon}}(\boldsymbol{w})}{d\boldsymbol{w}} \left.\nabla_{\boldsymbol{w}} L_{\mathcal{S}}(\boldsymbol{w})\right|_{\boldsymbol{w} + \hat{\boldsymbol{\epsilon}}(\boldsymbol{w})}}_{\text{Hessian}}
+        \end{align}
+        \item Để tăng tốc tính toán, SAM lược bỏ thành phần Hessian trong phần thực nghiệm cũng cho thấy được khả năng tổng quát hóa tốt hơn khi bỏ đi. 
+        \begin{equation}
+            \nabla_{\boldsymbol{w}} L_{\mathcal{S}}^{\text{SAM}}(\boldsymbol{w})
+            \approx \left.\nabla_{\boldsymbol{w}} L_{\mathcal{S}}(\boldsymbol{w})\right|_{\boldsymbol{w} + \hat{\boldsymbol{\epsilon}}(\boldsymbol{w})}
+        \end{equation}
     \end{itemize}
+\end{frame}
+\begin{frame}{Thuật toán Sharpness-Aware Minimization (SAM)}
+    \footnotesize
+    \begin{columns}[T, onlytextwidth]
+        % CỘT TRÁI: ALGORITHM 1 (NHÚNG TRỰC TIẾP KHÔNG CẦN GÓI PHỤ)
+        \begin{column}{0.54\textwidth}
+            \begin{block}{Algorithm 1: Thuật toán SAM}
+                \scriptsize
+                \textbf{Input:} Tập huấn luyện $\mathcal{S} \triangleq \bigcup_{i=1}^{n}\{(\boldsymbol{x}_i, \boldsymbol{y}_i)\}$, hàm mất mát $l: \mathcal{W} \times \mathcal{X} \times \mathcal{Y} \to \mathbb{R}_+$, kích thước batch $b$, tốc độ học $\eta > 0$, bán kính $\rho > 0$.\\[3pt]
+                \textbf{Output:} Mô hình được huấn luyện bằng SAM.\\[3pt]
+                Khởi tạo trọng số $\boldsymbol{w}_0$, $t = 0$;\\[2pt]
+                \textbf{while} \textit{chưa hội tụ} \textbf{do}\\[2pt]
+                \hspace*{0.25cm}\begin{tabular}{|p{0.89\linewidth}}
+                    Lấy mẫu mini-batch $\mathcal{B} = \{(\boldsymbol{x}_1, \boldsymbol{y}_1), \dots, (\boldsymbol{x}_b, \boldsymbol{y}_b)\}$;\\[2pt]
+                    Tính gradient $\nabla_{\boldsymbol{w}} L_{\mathcal{B}}(\boldsymbol{w}_t)$ trên batch $\mathcal{B}$;\\[2pt]
+                    Tính vector nhiễu: $\hat{\boldsymbol{\epsilon}}(\boldsymbol{w}_t) = \rho\,\dfrac{\nabla_{\boldsymbol{w}} L_{\mathcal{B}}(\boldsymbol{w}_t)}{\|\nabla_{\boldsymbol{w}} L_{\mathcal{B}}(\boldsymbol{w}_t)\|_2}$;\\[5pt]
+                    Tính xấp xỉ gradient của SAM:
+                    $\boldsymbol{g} = \left.\nabla_{\boldsymbol{w}} L_{\mathcal{B}}(\boldsymbol{w})\right|_{\boldsymbol{w}_t + \hat{\boldsymbol{\epsilon}}(\boldsymbol{w}_t)}$;\\[3pt]
+                    Cập nhật trọng số: $\boldsymbol{w}_{t+1} = \boldsymbol{w}_t - \eta \boldsymbol{g}$;\\[2pt]
+                    $t = t + 1$;
+                \end{tabular}\\[2pt]
+                \textbf{end}\\[2pt]
+                \textbf{return} $\boldsymbol{w}_t$
+            \end{block}
+        \end{column}
+
+        % CỘT PHẢI: FIGURE 2 (MINH HỌA BƯỚC CẬP NHẬT SAM)
+        \begin{column}{0.44\textwidth}
+            \centering
+            \vspace{0.15cm}
+            \resizebox{\linewidth}{!}{%
+            \begin{tikzpicture}[font=\sffamily]
+                % Khung đồ thị
+                \draw[black!70, line width=0.7pt] (0,0) rectangle (5.6,4.0);
+
+                % Các đường đồng mức (contour lines)
+                \begin{scope}
+                    \clip (0,0) rectangle (5.6,4.0);
+                    \draw[gray!35, line width=0.6pt] (0.2,4.1) .. controls (0.6,2.3) and (0.9,1.0) .. (0.7,-0.1);
+                    \draw[gray!40, line width=0.6pt] (0.9,4.1) .. controls (1.3,2.3) and (1.5,1.0) .. (1.4,-0.1);
+                    \draw[gray!45, line width=0.6pt] (1.7,4.1) .. controls (2.2,2.4) and (2.3,1.1) .. (2.2,-0.1);
+                    \draw[gray!50, line width=0.6pt] (2.6,4.1) .. controls (3.3,2.6) and (3.5,1.5) .. (3.9,-0.1);
+                    \draw[gray!55, line width=0.6pt] (3.6,4.1) .. controls (4.3,3.1) and (4.8,2.6) .. (5.7,2.4);
+                    \draw[gray!55, line width=0.6pt] (3.2,-0.1) .. controls (4.0,0.8) and (4.8,1.3) .. (5.7,1.5);
+                    \draw[gray!55, line width=0.6pt] (4.3,-0.1) .. controls (4.8,0.4) and (5.3,0.7) .. (5.7,0.8);
+                \end{scope}
+
+                % Tọa độ các điểm
+                \coordinate (wt)   at (2.65, 2.25);
+                \coordinate (wadv) at (0.85, 1.15);
+                \coordinate (w1)   at (4.05, 3.10);
+                \coordinate (wsam) at (4.95, 2.15);
+                \coordinate (wadv2) at (3.15, 1.05);
+
+                % Mũi tên cam: bước tiến lên w_adv và bước SGD chuẩn tới w_{t+1}
+                \draw[->, >=Stealth, orange!90!red, line width=1.1pt] (wt) -- (wadv);
+                \draw[->, >=Stealth, orange!90!red, line width=1.1pt] (wt) -- (w1);
+
+                % Mũi tên xanh: bước gradient tại w_adv và tịnh tiến về w_t -> w_{t+1}^{SAM}
+                \draw[->, >=Stealth, blue!65!cyan!85!black, line width=1.1pt] (wadv) -- (wadv2);
+                \draw[->, >=Stealth, blue!65!cyan!85!black, line width=1.1pt] (wt) -- (wsam);
+
+                % Đánh dấu các điểm
+                \fill[black] (wt) circle (2.2pt);
+                \fill[green!55!black] (wadv) circle (2.2pt);
+                \fill[black] (w1) circle (2.2pt);
+                \fill[black] (wsam) circle (2.2pt);
+
+                % Nhãn điểm
+                \node[above left=1pt and -1pt, font=\small\bfseries] at (wt) {$\boldsymbol{w}_t$};
+                \node[above=2pt, font=\small\bfseries, text=green!55!black] at (wadv) {$\boldsymbol{w}_{\text{adv}}$};
+                \node[above=2pt, font=\small\bfseries] at (w1) {$\boldsymbol{w}_{t+1}$};
+                \node[above=2pt, font=\small\bfseries] at (wsam) {$\boldsymbol{w}_{t+1}^{\text{SAM}}$};
+
+                % Nhãn vector
+                \node[left=2pt, font=\scriptsize\bfseries, text=orange!90!red] at (1.85, 2.05)
+                    {$\frac{\rho}{\|\nabla L(\boldsymbol{w}_t)\|_2}\nabla L(\boldsymbol{w}_t)$};
+                \node[above left=1pt and -2pt, font=\scriptsize\bfseries, text=orange!90!red] at (3.45, 2.85)
+                    {$-\eta\nabla L(\boldsymbol{w}_t)$};
+                \node[above=2pt, font=\scriptsize\bfseries, text=blue!65!cyan!85!black] at (3.75, 1.15)
+                    {$-\eta\nabla L(\boldsymbol{w}_{\text{adv}})$};
+            \end{tikzpicture}%
+            }
+
+            \vspace{0.15cm}
+            {\scriptsize \textbf{Hình:} Minh họa một bước cập nhật tham số của SAM so với SGD chuẩn.}
+        \end{column}
+    \end{columns}
+\end{frame}
+\begin{frame}{Cài đặt thuật toán SAM}
+    \scriptsize
+    \begin{block}{}
+        \ttfamily\scriptsize
+        \setlength{\tabcolsep}{4pt}
+        \begin{tabular}{@{}r l@{}}
+            \textcolor{gray}{1}  & \textcolor{blue!75!black}{\textbf{for}} x, y \textcolor{blue!75!black}{\textbf{in}} dataloader: \\
+            \textcolor{gray}{2}  & \quad loss = criterion(model(x), y) \\
+            \textcolor{gray}{3}  & \quad loss.backward() \\
+            \textcolor{gray}{4}  & \quad \textcolor{blue!75!black}{\textbf{with}} torch.no\_grad(): \\
+            \textcolor{gray}{5}  & \qquad grad\_norm = torch.norm(torch.stack([p.grad.norm(2) \textcolor{blue!75!black}{\textbf{for}} p \textcolor{blue!75!black}{\textbf{in}} model.parameters()]), 2) \\
+            \textcolor{gray}{6}  & \qquad scale = rho / (grad\_norm + 1e-12) \\
+            \textcolor{gray}{7}  & \qquad eps\_list = [p.grad * scale \textcolor{blue!75!black}{\textbf{for}} p \textcolor{blue!75!black}{\textbf{in}} model.parameters()] \\
+            \textcolor{gray}{8}  & \qquad \textcolor{blue!75!black}{\textbf{for}} p, e\_w \textcolor{blue!75!black}{\textbf{in}} zip(model.parameters(), eps\_list): p.add\_(e\_w) \\
+            \textcolor{gray}{9}  & \quad optimizer.zero\_grad() \\
+            \textcolor{gray}{10} & \quad criterion(model(x), y).backward() \\
+            \textcolor{gray}{11} & \quad \textcolor{blue!75!black}{\textbf{with}} torch.no\_grad(): \\
+            \textcolor{gray}{12} & \qquad \textcolor{blue!75!black}{\textbf{for}} p, e\_w \textcolor{blue!75!black}{\textbf{in}} zip(model.parameters(), eps\_list): p.sub\_(e\_w) \\
+            \textcolor{gray}{13} & \quad optimizer.step(); optimizer.zero\_grad()
+        \end{tabular}
+    \end{block}
 \end{frame}
