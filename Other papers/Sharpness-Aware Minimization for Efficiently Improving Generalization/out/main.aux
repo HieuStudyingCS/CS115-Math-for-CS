@@ -1,0 +1,226 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{rethinking_generalization}
+\citation{efficientnet,bitm,gpipe}
+\citation{keshar}
+\citation{10029946121}
+\citation{2014arXiv1412.6980K}
+\citation{hinton2012neural}
+\citation{duchi2011adaptive,dozat2016incorporating,2015arXiv150305671M}
+\citation{keshar,wilson2017marginal,2017arXiv171207628S,agarwal2020revisiting,ntk}
+\citation{srivastava2014dropout}
+\citation{ioffe2015batch}
+\citation{2016arXiv160309382H}
+\citation{autoaug}
+\citation{zhang2017mixup,2020arXiv200212047H}
+\citation{keshar,dziugaite2017computing,jiang2019fantastic}
+\citation{2016arXiv161101838C,swa}
+\providecommand \oddpage@label [2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces (left) Error rate reduction obtained by switching to SAM. Each point is a different dataset / model / data augmentation. (middle) A sharp minimum to which a ResNet trained with SGD converged. (right) A wide minimum to which the same ResNet trained with SAM converged.}}{2}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:sam_schema}{{1}{2}{(left) Error rate reduction obtained by switching to SAM. Each point is a different dataset / model / data augmentation. (middle) A sharp minimum to which a ResNet trained with SGD converged. (right) A wide minimum to which the same ResNet trained with SAM converged}{figure.caption.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Sharpness-Aware Minimization~(SAM)}{2}{section.2}\protected@file@percent }
+\citation{DBLP:journals/corr/abs-1712-09913}
+\newlabel{sam-loss}{{1}{3}{Sharpness-Aware Minimization~(SAM)}{equation.1}{}}
+\newlabel{eq:dual-solution}{{2}{3}{Sharpness-Aware Minimization~(SAM)}{equation.2}{}}
+\citation{wrs,Shake}
+\citation{pyramid,shakedrop}
+\citation{autoaug,fast_aa}
+\citation{cutout}
+\citation{autoaug}
+\newlabel{eq:sam-gradient}{{3}{4}{Sharpness-Aware Minimization~(SAM)}{equation.3}{}}
+\@writefile{loa}{\contentsline {algocf}{\numberline {1}{\ignorespaces SAM algorithm}}{4}{algocf.1}\protected@file@percent }
+\newlabel{alg:sam-algorithm}{{1}{4}{Sharpness-Aware Minimization~(SAM)}{algocf.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Schematic of the SAM parameter update.}}{4}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:sam-step-schematic}{{2}{4}{Schematic of the SAM parameter update}{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Empirical Evaluation}{4}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Image Classification From Scratch}{4}{subsection.3.1}\protected@file@percent }
+\citation{jax2018github}
+\citation{svhn}
+\citation{fmnist}
+\citation{resnet}
+\citation{imagenet_cvpr09}
+\citation{resnet,szegedy2015rethinking}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Results for SAM on state-of-the-art models on CIFAR-\{10, 100\} (WRN = WideResNet; AA = AutoAugment; SGD is the standard non-SAM procedure used to train these models).}}{5}{table.caption.3}\protected@file@percent }
+\newlabel{tab:cifar}{{1}{5}{Results for SAM on state-of-the-art models on CIFAR-\{10, 100\} (WRN = WideResNet; AA = AutoAugment; SGD is the standard non-SAM procedure used to train these models)}{table.caption.3}{}}
+\citation{efficientnet,2018arXiv180508974K,gpipe}
+\citation{efficientnet}
+\citation{gpipe}
+\citation{dat}
+\citation{bitm}
+\citation{2020arXiv200311342W}
+\citation{TBMSL-Net}
+\citation{2020arXiv201011929D}
+\citation{efficientnet}
+\citation{gpipe}
+\citation{dat}
+\citation{bitm}
+\citation{2020arXiv200311342W}
+\citation{TBMSL-Net}
+\citation{2020arXiv201011929D}
+\citation{DBLP:journals/corr/abs-1904-11238}
+\citation{DBLP:journals/corr/abs-1805-07836}
+\citation{lee2019robust}
+\citation{DBLP:journals/corr/abs-1905-05040}
+\citation{9008796}
+\citation{mentornet}
+\citation{zhang2017mixup}
+\citation{2019arXiv191109781J}
+\citation{2019arXiv191109781J}
+\citation{2019arXiv191109781J}
+\citation{2019arXiv191109781J}
+\citation{zhang2017mixup}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Test error rates for ResNets trained on ImageNet, with and without SAM.}}{6}{table.caption.4}\protected@file@percent }
+\newlabel{tab:imagenet_table}{{2}{6}{Test error rates for ResNets trained on ImageNet, with and without SAM}{table.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Finetuning}{6}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Robustness to Label Noise}{6}{subsection.3.3}\protected@file@percent }
+\citation{2019arXiv191109781J}
+\citation{jiang2019fantastic}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Top-1 error rates for finetuning EfficientNet-b7 (left; ImageNet pretraining only) and EfficientNet-L2 (right; pretraining on ImageNet plus additional data, such as JFT) on various downstream tasks. Previous state-of-the-art (SOTA) includes EfficientNet (EffNet)~\citep  {efficientnet}, Gpipe~\citep  {gpipe}, DAT~\citep  {dat}, BiT-M/L~\citep  {bitm}, KDforAA \citep  {2020arXiv200311342W}, TBMSL-Net~\citep  {TBMSL-Net}, and ViT \citep  {2020arXiv201011929D}.}}{7}{table.caption.5}\protected@file@percent }
+\newlabel{tab:finetuning}{{3}{7}{Top-1 error rates for finetuning EfficientNet-b7 (left; ImageNet pretraining only) and EfficientNet-L2 (right; pretraining on ImageNet plus additional data, such as JFT) on various downstream tasks. Previous state-of-the-art (SOTA) includes EfficientNet (EffNet)~\citep {efficientnet}, Gpipe~\citep {gpipe}, DAT~\citep {dat}, BiT-M/L~\citep {bitm}, KDforAA \citep {2020arXiv200311342W}, TBMSL-Net~\citep {TBMSL-Net}, and ViT \citep {2020arXiv201011929D}}{table.caption.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Test accuracy on the clean test set for models trained on CIFAR-10 with noisy labels. Lower block is our implementation, upper block gives scores from the literature, per \cite  {2019arXiv191109781J}.}}{7}{table.caption.6}\protected@file@percent }
+\newlabel{tab:noisy_cifar}{{4}{7}{Test accuracy on the clean test set for models trained on CIFAR-10 with noisy labels. Lower block is our implementation, upper block gives scores from the literature, per \cite {2019arXiv191109781J}}{table.caption.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Sharpness and Generalization Through the Lens of SAM}{7}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}$m$-sharpness}{7}{subsection.4.1}\protected@file@percent }
+\citation{2019arXiv190110159G}
+\citation{2020arXiv200209572J}
+\citation{hochreiter1995simplifying}
+\citation{keshar,dziugaite2017computing,neyshabur2017exploring,dinh2017sharp}
+\citation{jiang2019fantastic}
+\citation{hochreiter1997flat}
+\citation{Mobahi2016}
+\citation{2016arXiv161101838C}
+\citation{swa}
+\citation{2020arXiv200605620S}
+\citation{Wei2020Improved}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces (left) Evolution of the spectrum of the Hessian during training of a model with standard SGD (lefthand column) or SAM (righthand column). (middle) Test error as a function of $\rho $ for different values of $m$. (right) Predictive power of $m$-sharpness for the generalization gap, for different values of $m$ (higher means the sharpness measure is more correlated with actual generalization gap).}}{8}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:msharpness}{{3}{8}{(left) Evolution of the spectrum of the Hessian during training of a model with standard SGD (lefthand column) or SAM (righthand column). (middle) Test error as a function of $\rho $ for different values of $m$. (right) Predictive power of $m$-sharpness for the generalization gap, for different values of $m$ (higher means the sharpness measure is more correlated with actual generalization gap)}{figure.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Hessian Spectra}{8}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Related Work}{8}{section.5}\protected@file@percent }
+\newlabel{sec:related}{{5}{8}{Related Work}{section.5}{}}
+\bibstyle{iclr2021_conference}
+\bibdata{iclr2021_conference}
+\bibcite{agarwal2020revisiting}{{1}{2020}{{Agarwal et~al.}}{{Agarwal, Anil, Hazan, Koren, and Zhang}}}
+\bibcite{jax2018github}{{2}{2018}{{Bradbury et~al.}}{{Bradbury, Frostig, Hawkins, Johnson, Leary, Maclaurin, and Wanderman-Milne}}}
+\bibcite{chatterji2019intriguing}{{3}{2020}{{Chatterji et~al.}}{{Chatterji, Neyshabur, and Sedghi}}}
+\bibcite{2016arXiv161101838C}{{4}{2016}{{{Chaudhari} et~al.}}{{{Chaudhari}, {Choromanska}, {Soatto}, {LeCun}, {Baldassi}, {Borgs}, {Chayes}, {Sagun}, and {Zecchina}}}}
+\bibcite{DBLP:journals/corr/abs-1905-05040}{{5}{2019}{{Chen et~al.}}{{Chen, Liao, Chen, and Zhang}}}
+\bibcite{autoaug}{{6}{2018}{{Cubuk et~al.}}{{Cubuk, Zoph, Man{\'{e}}, Vasudevan, and Le}}}
+\bibcite{imagenet_cvpr09}{{7}{2009}{{Deng et~al.}}{{Deng, Dong, Socher, Li, Li, and Fei-Fei}}}
+\bibcite{cutout}{{8}{2017}{{Devries \& Taylor}}{{Devries and Taylor}}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion and Future Work}{9}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Acknowledgments}{9}{section.7}\protected@file@percent }
+\bibcite{dinh2017sharp}{{9}{2017}{{Dinh et~al.}}{{Dinh, Pascanu, Bengio, and Bengio}}}
+\bibcite{2020arXiv201011929D}{{10}{2020}{{{Dosovitskiy} et~al.}}{{{Dosovitskiy}, {Beyer}, {Kolesnikov}, {Weissenborn}, {Zhai}, {Unterthiner}, {Dehghani}, {Minderer}, {Heigold}, {Gelly}, {Uszkoreit}, and {Houlsby}}}}
+\bibcite{dozat2016incorporating}{{11}{2016}{{Dozat}}{{}}}
+\bibcite{duchi2011adaptive}{{12}{2011}{{Duchi et~al.}}{{Duchi, Hazan, and Singer}}}
+\bibcite{dziugaite2017computing}{{13}{2017}{{Dziugaite \& Roy}}{{Dziugaite and Roy}}}
+\bibcite{Shake}{{14}{2017}{{Gastaldi}}{{}}}
+\bibcite{2019arXiv190110159G}{{15}{2019}{{{Ghorbani} et~al.}}{{{Ghorbani}, {Krishnan}, and {Xiao}}}}
+\bibcite{pyramid}{{16}{2016}{{Han et~al.}}{{Han, Kim, and Kim}}}
+\bibcite{2020arXiv200212047H}{{17}{2020}{{{Harris} et~al.}}{{{Harris}, {Marcu}, {Painter}, {Niranjan}, {Pr{\"u}gel-Bennett}, and {Hare}}}}
+\bibcite{resnet}{{18}{2015}{{He et~al.}}{{He, Zhang, Ren, and Sun}}}
+\bibcite{hinton2012neural}{{19}{}{{Hinton et~al.}}{{Hinton, Srivastava, and Swersky}}}
+\bibcite{hochreiter1995simplifying}{{20}{1995}{{Hochreiter \& Schmidhuber}}{{Hochreiter and Schmidhuber}}}
+\bibcite{hochreiter1997flat}{{21}{1997}{{Hochreiter \& Schmidhuber}}{{Hochreiter and Schmidhuber}}}
+\bibcite{2016arXiv160309382H}{{22}{2016}{{{Huang} et~al.}}{{{Huang}, {Sun}, {Liu}, {Sedra}, and {Weinberger}}}}
+\bibcite{9008796}{{23}{2019}{{{Huang} et~al.}}{{{Huang}, {Qu}, {Jia}, and {Zhao}}}}
+\bibcite{gpipe}{{24}{2018}{{{Huang} et~al.}}{{{Huang}, {Cheng}, {Bapna}, {Firat}, {Chen}, {Chen}, {Lee}, {Ngiam}, {Le}, {Wu}, and {Chen}}}}
+\bibcite{ioffe2015batch}{{25}{2015}{{Ioffe \& Szegedy}}{{Ioffe and Szegedy}}}
+\bibcite{swa}{{26}{2018}{{{Izmailov} et~al.}}{{{Izmailov}, {Podoprikhin}, {Garipov}, {Vetrov}, and {Wilson}}}}
+\bibcite{ntk}{{27}{2018}{{Jacot et~al.}}{{Jacot, Gabriel, and Hongler}}}
+\bibcite{2020arXiv200209572J}{{28}{2020}{{{Jastrzebski} et~al.}}{{{Jastrzebski}, {Szymczak}, {Fort}, {Arpit}, {Tabor}, {Cho}, and {Geras}}}}
+\bibcite{mentornet}{{29}{2017}{{Jiang et~al.}}{{Jiang, Zhou, Leung, Li, and Fei{-}Fei}}}
+\bibcite{2019arXiv191109781J}{{30}{2019}{{{Jiang} et~al.}}{{{Jiang}, {Huang}, {Liu}, and {Yang}}}}
+\bibcite{jiang2019fantastic}{{31}{2019}{{Jiang et~al.}}{{Jiang, Neyshabur, Mobahi, Krishnan, and Bengio}}}
+\bibcite{2014arXiv1412.6980K}{{32}{2014}{{{Kingma} \& {Ba}}}{{{Kingma} and {Ba}}}}
+\bibcite{bitm}{{33}{2020}{{Kolesnikov et~al.}}{{Kolesnikov, Beyer, Zhai, Puigcerver, Yung, Gelly, and Houlsby}}}
+\bibcite{2018arXiv180508974K}{{34}{2018}{{{Kornblith} et~al.}}{{{Kornblith}, {Shlens}, and {Le}}}}
+\bibcite{langford2002not}{{35}{2002}{{Langford \& Caruana}}{{Langford and Caruana}}}
+\bibcite{laurent2000adaptive}{{36}{2000}{{Laurent \& Massart}}{{Laurent and Massart}}}
+\bibcite{lee2019robust}{{37}{2019}{{Lee et~al.}}{{Lee, Yun, Lee, Lee, Li, and Shin}}}
+\bibcite{DBLP:journals/corr/abs-1712-09913}{{38}{2017}{{Li et~al.}}{{Li, Xu, Taylor, and Goldstein}}}
+\bibcite{fast_aa}{{39}{2019}{{Lim et~al.}}{{Lim, Kim, Kim, Kim, and Kim}}}
+\bibcite{2015arXiv150305671M}{{40}{2015}{{{Martens} \& {Grosse}}}{{{Martens} and {Grosse}}}}
+\bibcite{mcallester1999pac}{{41}{1999}{{McAllester}}{{}}}
+\bibcite{Mobahi2016}{{42}{2016}{{Mobahi}}{{}}}
+\bibcite{10029946121}{{43}{1983}{{Nesterov}}{{}}}
+\bibcite{svhn}{{44}{2011}{{Netzer et~al.}}{{Netzer, Wang, Coates, Bissacco, Wu, and Ng}}}
+\bibcite{neyshabur2017exploring}{{45}{2017}{{Neyshabur et~al.}}{{Neyshabur, Bhojanapalli, McAllester, and Srebro}}}
+\bibcite{dat}{{46}{2018}{{Ngiam et~al.}}{{Ngiam, Peng, Vasudevan, Kornblith, Le, and Pang}}}
+\bibcite{DBLP:journals/corr/abs-1904-11238}{{47}{2019}{{Sanchez et~al.}}{{Sanchez, Ortego, Albert, O'Connor, and McGuinness}}}
+\bibcite{2017arXiv171207628S}{{48}{2017}{{{Shirish Keskar} \& {Socher}}}{{{Shirish Keskar} and {Socher}}}}
+\bibcite{keshar}{{49}{2016}{{{Shirish Keskar} et~al.}}{{{Shirish Keskar}, {Mudigere}, {Nocedal}, {Smelyanskiy}, and {Tang}}}}
+\bibcite{srivastava2014dropout}{{50}{2014}{{Srivastava et~al.}}{{Srivastava, Hinton, Krizhevsky, Sutskever, and Salakhutdinov}}}
+\bibcite{2020arXiv200605620S}{{51}{2020}{{{Sun} et~al.}}{{{Sun}, {Zhang}, {Ren}, {Luo}, and {Li}}}}
+\bibcite{szegedy2015rethinking}{{52}{2015}{{Szegedy et~al.}}{{Szegedy, Vanhoucke, Ioffe, Shlens, and Wojna}}}
+\bibcite{efficientnet}{{53}{2019}{{{Tan} \& {Le}}}{{{Tan} and {Le}}}}
+\bibcite{Wei2020Improved}{{54}{2020}{{Wei \& Ma}}{{Wei and Ma}}}
+\bibcite{2020arXiv200311342W}{{55}{2020}{{{Wei} et~al.}}{{{Wei}, {Xiao}, {Xie}, {Chen}, {Zhang}, and {Tian}}}}
+\bibcite{wilson2017marginal}{{56}{2017}{{Wilson et~al.}}{{Wilson, Roelofs, Stern, Srebro, and Recht}}}
+\bibcite{fmnist}{{57}{2017}{{Xiao et~al.}}{{Xiao, Rasul, and Vollgraf}}}
+\bibcite{shakedrop}{{58}{2018}{{Yamada et~al.}}{{Yamada, Iwamura, and Kise}}}
+\bibcite{wrs}{{59}{2016}{{Zagoruyko \& Komodakis}}{{Zagoruyko and Komodakis}}}
+\bibcite{rethinking_generalization}{{60}{2016}{{Zhang et~al.}}{{Zhang, Bengio, Hardt, Recht, and Vinyals}}}
+\bibcite{TBMSL-Net}{{61}{2020}{{Zhang et~al.}}{{Zhang, Li, Zhai, and Liu}}}
+\bibcite{zhang2017mixup}{{62}{2017}{{Zhang et~al.}}{{Zhang, Cisse, Dauphin, and Lopez-Paz}}}
+\bibcite{DBLP:journals/corr/abs-1805-07836}{{63}{2018}{{Zhang \& Sabuncu}}{{Zhang and Sabuncu}}}
+\citation{chatterji2019intriguing}
+\citation{mcallester1999pac}
+\citation{dziugaite2017computing}
+\citation{langford2002not}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Appendix}{13}{appendix.A}\protected@file@percent }
+\newlabel{appendix:theorem}{{A}{13}{Appendix}{appendix.A}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}PAC Bayesian Generalization Bound}{13}{subsection.A.1}\protected@file@percent }
+\newlabel{eq:weight_upper}{{7}{13}{PAC Bayesian Generalization Bound}{equation.7}{}}
+\citation{laurent2000adaptive}
+\newlabel{eq:almost_theorem}{{13}{14}{PAC Bayesian Generalization Bound}{equation.13}{}}
+\citation{autoaug}
+\citation{cutout}
+\citation{efficientnet}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Additional Experimental Results}{15}{appendix.B}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.1}SVHN and Fashion-MNIST}{15}{subsection.B.1}\protected@file@percent }
+\newlabel{appendix:svhn}{{B.1}{15}{SVHN and Fashion-MNIST}{subsection.B.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Results on SVHN and Fashion-MNIST.}}{15}{table.caption.9}\protected@file@percent }
+\newlabel{tab:svhn_results}{{5}{15}{Results on SVHN and Fashion-MNIST}{table.caption.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Experiment Details}{15}{appendix.C}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.1}Hyperparameters for Experiments}{15}{subsection.C.1}\protected@file@percent }
+\newlabel{appendix:cifar_hparams}{{C.1}{15}{Hyperparameters for Experiments}{subsection.C.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Hyper-parameter used to produce the CIFAR-\{10,100\} results}}{16}{table.caption.10}\protected@file@percent }
+\newlabel{tab:cifar_hparam}{{6}{16}{Hyper-parameter used to produce the CIFAR-\{10,100\} results}{table.caption.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Hyper-parameter used to produce the SVHN and Fashion-MNIST results}}{16}{table.caption.11}\protected@file@percent }
+\newlabel{tab:mnist_hparam}{{7}{16}{Hyper-parameter used to produce the SVHN and Fashion-MNIST results}{table.caption.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.2}Finetuning Details}{16}{subsection.C.2}\protected@file@percent }
+\newlabel{appendix:finetuning}{{C.2}{16}{Finetuning Details}{subsection.C.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.3}Experimental results with $\rho =0.05$}{16}{subsection.C.3}\protected@file@percent }
+\newlabel{appendix:no_rho_tuning}{{C.3}{16}{Experimental results with $\rho =0.05$}{subsection.C.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.4}Ablation of the Second Order Terms}{16}{subsection.C.4}\protected@file@percent }
+\newlabel{appendix:second_order}{{C.4}{16}{Ablation of the Second Order Terms}{subsection.C.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Validation accuracy of the bootstrapped-SAM for different levels of noise and different $\rho $}}{17}{table.caption.12}\protected@file@percent }
+\newlabel{tab:val_noise}{{8}{17}{Validation accuracy of the bootstrapped-SAM for different levels of noise and different $\rho $}{table.caption.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Results for the CIFAR-10/CIFAR-100 experiments, using $\rho =0.05$ for all models/datasets/augmentations}}{17}{table.caption.13}\protected@file@percent }
+\newlabel{tab:cifar_no_rho_tuning}{{9}{17}{Results for the CIFAR-10/CIFAR-100 experiments, using $\rho =0.05$ for all models/datasets/augmentations}{table.caption.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.5}Choice of p-norm}{17}{subsection.C.5}\protected@file@percent }
+\newlabel{appendix:pnorm}{{C.5}{17}{Choice of p-norm}{subsection.C.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.6}Several Iterations in the Inner Maximization}{17}{subsection.C.6}\protected@file@percent }
+\newlabel{appendix:inner_grad}{{C.6}{17}{Several Iterations in the Inner Maximization}{subsection.C.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Results for the finetuning experiments, using $\rho =0.05$ for all datasets.}}{18}{table.caption.14}\protected@file@percent }
+\newlabel{tab:finetuning_no_rho_tuning}{{10}{18}{Results for the finetuning experiments, using $\rho =0.05$ for all datasets}{table.caption.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Training and test error for the first   and second order version of the algorithm.}}{18}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:SAM_visual}{{4}{18}{Training and test error for the first \\ and second order version of the algorithm}{figure.caption.15}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Cosine similarity between the first and second order updates.}}{18}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:cosine_fo_so}{{5}{18}{Cosine similarity between the first and second order updates}{figure.caption.15}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Test error rate and estimated sharpness ($\max _\epsilon L(w+\epsilon ) - L(w)$) at the end of the training.}}{18}{table.caption.18}\protected@file@percent }
+\newlabel{tab:projected}{{11}{18}{Test error rate and estimated sharpness ($\max _\epsilon L(w+\epsilon ) - L(w)$) at the end of the training}{table.caption.18}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Test accuracy for a WideResNet trained on CIFAR-10 with SAM, for different perturbation norms.}}{19}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:pnorm}{{6}{19}{Test accuracy for a WideResNet trained on CIFAR-10 with SAM, for different perturbation norms}{figure.caption.16}{}}
+\newlabel{fig:sub1}{{\caption@xref {??}{ on input line 638}}{19}{Several Iterations in the Inner Maximization}{figure.caption.17}{}}
+\newlabel{sub@fig:sub1}{{}{19}{Several Iterations in the Inner Maximization}{figure.caption.17}{}}
+\newlabel{fig:sub2}{{\caption@xref {??}{ on input line 643}}{19}{Several Iterations in the Inner Maximization}{figure.caption.17}{}}
+\newlabel{sub@fig:sub2}{{}{19}{Several Iterations in the Inner Maximization}{figure.caption.17}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Evolution of $\max _{\bm  {\epsilon }} L(\bm  {w}+\bm  {\epsilon }) - L(\bm  {w})$ vs.~training step, for different numbers of inner projected gradient steps.}}{19}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:projected}{{7}{19}{Evolution of $\max _{\boldsymbol {\epsilon }} L(\boldsymbol {w}+\boldsymbol {\epsilon }) - L(\boldsymbol {w})$ vs.~training step, for different numbers of inner projected gradient steps}{figure.caption.17}{}}
+\gdef \@abspage@last{19}
