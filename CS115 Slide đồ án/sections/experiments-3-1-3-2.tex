@@ -4,8 +4,6 @@
 \newcommand{\samcontextsource}[1]{\vfill{\raggedright\fontsize{6}{7}\selectfont\color{black!65}Nguồn: #1\par}}
 \section{Đánh giá thực nghiệm}
 
-
-
 \begin{frame}[t]{Đánh giá thực nghiệm}
     \begin{block}{Mục tiêu}
         SAM có cải thiện khả năng dự đoán trên dữ liệu chưa dùng để huấn luyện?
@@ -35,8 +33,6 @@
     \samresultsource{Phần 3 và Mục 3.1--3.2, tr. 4--7}
 \end{frame}
 
-
-
 \begin{frame}[t]{Thiết bị và công cụ thực nghiệm}
     \small
     \textbf{Thư viện sử dụng: JAX}\par
@@ -60,8 +56,6 @@
     \end{itemize}
     \samresultsource{Mục 3.1, tr. 5; Phụ lục C.1--C.2, tr. 15--16}
 \end{frame}
-
-
 
 \begin{frame}[t]{Quy trình huấn luyện từ đầu}
     \small
@@ -103,8 +97,6 @@
     \samresultsource{Mục 3.1, tr. 5; Thuật toán 1, tr. 4}
 \end{frame}
 
-
-
 \begin{frame}[t]{Các mô hình dùng trên CIFAR}
     \small
     WideResNet và PyramidNet đều dùng các khối residual với đường nối tắt.
@@ -145,8 +137,6 @@
     Han và cộng sự (2017), \href{https://arxiv.org/abs/1610.02915}{Deep Pyramidal Residual Networks}.}
 \end{frame}
 
-
-
 \begin{frame}[t]{Tăng cường dữ liệu ảnh}
     \small
     Tạo các biến thể từ ảnh $32\times32$ pixel trong quá trình huấn luyện.
@@ -177,8 +167,6 @@
     \href{https://arxiv.org/abs/1708.04552}{Cutout}; \href{https://arxiv.org/abs/1805.09501}{AutoAugment}.
     Ảnh Chelsea: Stefan van der Walt, CC0, \href{https://scikit-image.org/docs/stable/api/skimage.data.html\#skimage.data.chelsea}{scikit-image}.}
 \end{frame}
-
-
 
 \begin{frame}[t]{Thiết lập huấn luyện từ đầu}
     \begin{columns}[T,onlytextwidth]
@@ -213,8 +201,6 @@
     {\fontsize{8}{9.5}\selectfont\textbf{Đánh giá:} 5 lần chạy độc lập, báo cáo trung bình và khoảng tin cậy 95\%.\par}
     \samresultsource{Mục 3.1, tr. 5; Phụ lục C.1, tr. 15--16}
 \end{frame}
-
-
 
 \begin{frame}[t]{Huấn luyện từ đầu: CIFAR}
     \small
@@ -261,8 +247,6 @@
     \samresultsource{Mục 3.1, Bảng 1 (Basic)}
 \end{frame}
 
-
-
 \begin{frame}[t]{Ví dụ tính top-1 và top-5 error}
     \begin{columns}[T,onlytextwidth]
         \begin{column}{0.30\textwidth}
@@ -301,8 +285,6 @@
     \samcontextsource{Foret và cộng sự (2021), Mục 3.1 và Bảng 2.
     Hình ngựa: Andreas Preuss (marauder), CC0, \href{https://scikit-image.org/docs/stable/api/skimage.data.html\#skimage.data.horse}{scikit-image}.}
 \end{frame}
-
-
 
 \begin{frame}[t]{Huấn luyện từ đầu: ImageNet}
     \small
@@ -343,8 +325,6 @@
     \end{columns}
     \samresultsource{Mục 3.1, Bảng 2 (ResNet-101, top-1)}
 \end{frame}
-
-
 
 \begin{frame}[t]{Tinh chỉnh từ mô hình đã học}
     \small
@@ -395,8 +375,6 @@
     \end{columns}
     \samresultsource{Mục 3.2, tr. 6--7; Phụ lục C.2, tr. 16}
 \end{frame}
-
-
 
 \begin{frame}[t]{Tinh chỉnh mô hình (fine-tuning)}
     \small
