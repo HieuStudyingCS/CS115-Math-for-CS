@@ -54,7 +54,7 @@
     \begin{itemize}\setlength{\itemsep}{5pt}
         \item Với nhiều bộ tăng tốc: chia batch, tính gradient SAM riêng trên từng phần rồi lấy trung bình.
     \end{itemize}
-    \samresultsource{Mục 3.1, tr. 5; Phụ lục C.1--C.2, tr. 15--16}
+    \samresultsource{Mục 3.1, tr. 5, Phụ lục C.1--C.2, tr. 15--16}
 \end{frame}
 
 \begin{frame}[t]{Quy trình huấn luyện từ đầu}
@@ -94,7 +94,7 @@
       \textbf{Run:} một lần huấn luyện hoàn chỉnh.\par}
     \medskip
     \textbf{Chi phí:} SAM cần hai lần lan truyền ngược cho mỗi bước cập nhật.
-    \samresultsource{Mục 3.1, tr. 5; Thuật toán 1, tr. 4}
+    \samresultsource{Mục 3.1, tr. 5, Thuật toán 1, tr. 4}
 \end{frame}
 
 \begin{frame}[t]{Các mô hình dùng trên CIFAR}
@@ -131,7 +131,7 @@
             Tăng số kênh từng chút qua các khối, thay cho chỉ tăng mạnh ở một vài vị trí.
         \end{column}
     \end{columns}
-    \samcontextsource{Zagoruyko và Komodakis (2016), \href{https://arxiv.org/abs/1605.07146}{Wide Residual Networks};
+    \samcontextsource{Zagoruyko và Komodakis (2016), \href{https://arxiv.org/abs/1605.07146}{Wide Residual Networks},
     Han và cộng sự (2017), \href{https://arxiv.org/abs/1610.02915}{Deep Pyramidal Residual Networks}.}
 \end{frame}
 
@@ -162,7 +162,7 @@
         \end{column}
     \end{columns}
     \samcontextsource{Foret và cộng sự (2021), Mục 3.1.
-    \href{https://arxiv.org/abs/1708.04552}{Cutout}; \href{https://arxiv.org/abs/1805.09501}{AutoAugment}.
+    \href{https://arxiv.org/abs/1708.04552}{Cutout}, \href{https://arxiv.org/abs/1805.09501}{AutoAugment}.
     Ảnh Chelsea: Stefan van der Walt, CC0, \href{https://scikit-image.org/docs/stable/api/skimage.data.html\#skimage.data.chelsea}{scikit-image}.}
 \end{frame}
 
@@ -175,7 +175,7 @@
                 \item WideResNet, Shake-Shake, PyramidNet và PyramidNet + ShakeDrop.
                 \item Basic: lật ngang, đệm 4 pixel, cắt ngẫu nhiên. Khảo sát thêm Cutout và AutoAugment.
                 \item Tìm $\rho$ trên lưới
-                    $\{0{,}01;0{,}02;0{,}05;0{,}1;0{,}2;0{,}5\}$,
+                    $\{0{,}01,\,0{,}02,\,0{,}05,\,0{,}1,\,0{,}2,\,0{,}5\}$,
                     dùng 10\% tập huấn luyện làm validation.
                 \item Batch size 256.
             \end{itemize}
@@ -197,12 +197,12 @@
     learning rate điều chỉnh độ lớn bước cập nhật.\par}
     \smallskip
     {\fontsize{8}{9.5}\selectfont\textbf{Đánh giá:} 5 lần chạy độc lập, báo cáo trung bình và khoảng tin cậy 95\%.\par}
-    \samresultsource{Mục 3.1, tr. 5; Phụ lục C.1, tr. 15--16}
+    \samresultsource{Mục 3.1, tr. 5, Phụ lục C.1, tr. 15--16}
 \end{frame}
 
 \begin{frame}[t]{Huấn luyện từ đầu: CIFAR}
     \small
-    WRN-28-10 và PyramidNet; khởi tạo ngẫu nhiên; Basic augmentation; 5 lần chạy.
+    WRN-28-10 và PyramidNet, khởi tạo ngẫu nhiên, Basic augmentation, 5 lần chạy.
     \medskip
     \begin{columns}[T,onlytextwidth]
         \begin{column}{0.55\textwidth}
@@ -211,10 +211,10 @@
             \includegraphics[width=\linewidth,height=4.0cm,keepaspectratio]{figures/experiments-3-1-3-2/cifar_basic.pdf}\par
             \raggedright
             {\fontsize{7}{8.5}\selectfont
-                Cột: lỗi trung bình; thanh sai số: khoảng tin cậy 95\%. WRN 200/1800 là số epoch của SAM.\par}
+                Cột: lỗi trung bình, thanh sai số: khoảng tin cậy 95\%. WRN 200/1800 là số epoch của SAM.\par}
             \smallskip
             {\fontsize{7}{8.5}\selectfont
-                SAM cần hai lần lan truyền ngược mỗi bước. SGD được chạy số epoch chuẩn và gấp đôi; báo cáo kết quả tốt hơn.\par}
+                SAM cần hai lần lan truyền ngược mỗi bước. SGD được chạy số epoch chuẩn và gấp đôi, báo cáo kết quả tốt hơn.\par}
         \end{column}
         \begin{column}{0.41\textwidth}
             \begin{block}{\small Đối chiếu trên PyramidNet}
@@ -232,7 +232,7 @@
                 \end{tabular}
                 \par\smallskip
                 \raggedright
-                {\fontsize{7}{8.5}\selectfont Tỉ lệ lỗi (\%); $\pm$: khoảng tin cậy 95\%.\par}
+                {\fontsize{7}{8.5}\selectfont Tỉ lệ lỗi (\%), $\pm$: khoảng tin cậy 95\%.\par}
             \end{block}
             \begin{alertblock}{\small Kết quả}
                 \fontsize{8}{9.5}\selectfont
@@ -286,7 +286,7 @@
 
 \begin{frame}[t]{Huấn luyện từ đầu: ImageNet}
     \small
-    ResNet-101 trên ImageNet; ảnh 224 pixel; batch 4096; $\rho=0{,}05$; 5 lần chạy.
+    ResNet-101 trên ImageNet, ảnh 224 pixel, batch 4096, $\rho=0{,}05$, 5 lần chạy.
     \medskip
     \begin{columns}[T,onlytextwidth]
         \begin{column}{0.55\textwidth}
@@ -317,7 +317,7 @@
                 \fontsize{8}{9.5}\selectfont
                 Ở 400 epoch, SAM giảm lỗi từ $22{,}3\%$ xuống $19{,}0\%$: \textbf{3,3 điểm phần trăm}.
                 \par\smallskip
-                Từ 200 lên 400 epoch, lỗi SAM tiếp tục giảm; lỗi không SAM tăng.
+                Từ 200 lên 400 epoch, lỗi SAM tiếp tục giảm, lỗi không SAM tăng.
             \end{alertblock}
         \end{column}
     \end{columns}
@@ -327,7 +327,7 @@
 \begin{frame}[t]{Tinh chỉnh từ mô hình đã học}
     \small
     {\fontsize{8}{9.5}\selectfont
-        \textbf{Checkpoint tiền huấn luyện:} b7 từ ImageNet (RandAugment); L2 từ ImageNet và JFT không nhãn (Noisy Student).\par}
+        \textbf{Checkpoint tiền huấn luyện:} b7 từ ImageNet (RandAugment), L2 từ ImageNet và JFT không nhãn (Noisy Student).\par}
     \medskip
     \begin{columns}[T,onlytextwidth]
         \begin{column}{0.44\textwidth}
@@ -371,7 +371,7 @@
             \end{itemize}
         \end{column}
     \end{columns}
-    \samresultsource{Mục 3.2, tr. 6--7; Phụ lục C.2, tr. 16}
+    \samresultsource{Mục 3.2, tr. 6--7, Phụ lục C.2, tr. 16}
 \end{frame}
 
 \begin{frame}[t]{Tinh chỉnh mô hình (fine-tuning)}
@@ -385,7 +385,7 @@
             \includegraphics[width=\linewidth,height=4.9cm,keepaspectratio]{figures/experiments-3-1-3-2/finetuning.pdf}\par
             \raggedright
             {\fontsize{7}{8.5}\selectfont
-                Giá trị trung bình; khoảng tin cậy thể hiện trong bảng.\par}
+                Giá trị trung bình, khoảng tin cậy thể hiện trong bảng.\par}
         \end{column}
         \begin{column}{0.47\textwidth}
             \centering\textbf{Top-1 test error (\%)}\par\smallskip
@@ -423,4 +423,5 @@
     \samresultsource{Mục 3.2, Bảng 3 (ba tập đích)}
 \end{frame}
 \endgroup
+
 
