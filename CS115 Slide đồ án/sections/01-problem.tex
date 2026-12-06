@@ -1,11 +1,10 @@
 \section{Đặt vấn đề}
 \begin{frame}{Tổng quát hóa}
     \begin{itemize}
-        \item Xét các giả thuyết $h_\mathbf{w}\in\mathcal{H}$ được tham số hóa bởi bộ trọng số $\mathbf{w}$ và tập dữ liệu huấn luyện $\mathcal{S} = \{(x_i, y_i)\}_{i=1}^n$ được lấy mẫu \textbf{i.i.d} từ phân phối chưa biết $\mathcal{D}$.
-        \item Lỗi huấn luyện $L_\mathcal{S}(\mathbf{w}) = \frac{1}{n}\sum_{i=1}^n \ell(\mathbf{w}, x_i, y_i)$: phản ánh khả năng dự đoán của mô hình trên tập dữ liệu huấn luyện $\mathcal{S}$ (memorizing aspect).
-        \item Lỗi tổng quát hóa $L_\mathcal{D}(\mathbf{w}) = \mathbb{E}_{(x,y)\sim\mathcal{D}}[\ell(\mathbf{w}, x, y)]$: phản ánh khả năng dự đoán của mô hình trên dữ liệu chưa từng thấy (generalization aspect).
+        \item Xét các giả thuyết $h_{\boldsymbol{w}}\in\mathcal{H}$ được tham số hóa bởi bộ trọng số $\boldsymbol{w}$ và tập dữ liệu huấn luyện $\mathcal{S} = \{(x_i, y_i)\}_{i=1}^n$ được lấy mẫu \textbf{i.i.d} từ phân phối chưa biết $\mathcal{D}$.
+        \item Lỗi huấn luyện $L_\mathcal{S}(\boldsymbol{w}) = \frac{1}{n}\sum_{i=1}^n \ell(\boldsymbol{w}, x_i, y_i)$: phản ánh khả năng dự đoán của mô hình trên tập dữ liệu huấn luyện $\mathcal{S}$ (memorizing aspect).
+        \item Lỗi tổng quát hóa $L_\mathcal{D}(\boldsymbol{w}) = \mathbb{E}_{(x,y)\sim\mathcal{D}}[\ell(\boldsymbol{w}, x, y)]$: phản ánh khả năng dự đoán của mô hình trên dữ liệu chưa từng thấy (generalization aspect).
         \item Dự đoán tốt trên dữ liệu huấn luyện ($L_\mathcal{S} \approx 0$) chỉ là điều kiện cần, một mô hình tốt phải đáp ứng thêm  $L_\mathcal{D} \approx L_\mathcal{S}$.
-        % \item Nếu xét trên lĩnh vực Deep learning nói chung hay Deep Neural Networks nói riêng bài toán này khó giải quyết hơn rất nhiều.
     \end{itemize}
 \end{frame}
 

@@ -1,10 +1,149 @@
-\section{Phụ lục}
+\section{Các kiến thức liên quan}
+
+\begin{frame}{Học có giám sát \& Chặn PAC-Bayes}
+   \begin{itemize}
+    \item Xét các giả thuyết $h_{\boldsymbol{w}}\in\mathcal{H}$ được tham số hóa bởi bộ trọng số $\boldsymbol{w}$ và tập dữ liệu huấn luyện $\mathcal{S} = \{z_1, z_2, \dots, z_m\} \stackrel{\text{i.i.d}}{\sim} \mathcal{D}$ trên không gian mẫu $\mathcal{Z} = \mathcal{X}\times \mathcal{Y}$. Lỗi huấn luyện và lỗi tổng quát hóa của mỗi giả thuyết $h$ cố định lần lượt là:
+    
+    $$
+        L_\mathcal{S}(h) \stackrel{\Delta}{=} \frac{1}{m}\sum_{i=1}^m \ell(h, z_i) \qquad L_\mathcal{D}(h) \stackrel{\Delta}{=} \mathbb{E}_{z\sim\mathcal{D}}[\ell(h, z)]
+    $$
+    \item Trong quá trình học, ta xác định một phân phối xác suất (hậu nghiệm) $Q$ trên $\mathcal{H}$. Mỗi khi nhận một đầu vào $x_i$, ta sẽ chọn ra một giả thuyết $h\in\mathcal{H}$ dựa trên phân phối $Q$ rồi dùng giả thuyết này để dự đoán đầu ra. Ta định nghĩa độ lỗi của $Q$ trên một điểm dữ liệu $z$ bất kỳ là $\ell(Q, z) \stackrel{\Delta}{=} \mathbb{E}_{h\sim Q}[\ell(h, z)]$. Theo tính chất tuyến tính của kỳ vọng, ta thu được lỗi tổng quát hóa và lỗi huấn luyện của $Q$ lần lượt như sau
+    
+    \begin{block}{Lỗi tổng quát hóa và lỗi huấn luyện của $Q$}
+
+    $$
+        L_\mathcal{D}(Q) \stackrel{\Delta}{=} \underset{h\sim Q}{\mathbb{E}}[L_\mathcal{D}(h)] \qquad L_\mathcal{S}(Q) \stackrel{\Delta}{=} \underset{h\sim Q}{\mathbb{E}}[L_\mathcal{S}(h)]
+    $$
+
+    \end{block}
+   \end{itemize} 
+\end{frame}
+
+\begin{frame}{Chứng minh lỗi tổng quát hóa và lỗi huấn luyện của $Q$}
+    \begin{block}{Lỗi tổng quát hóa và lỗi huấn luyện của $Q$}
+        
+    $$
+        L_\mathcal{D}(Q) \stackrel{\Delta}{=} \underset{h\sim Q}{\mathbb{E}}[L_\mathcal{D}(h)] \qquad L_\mathcal{S}(Q) \stackrel{\Delta}{=} \underset{h\sim Q}{\mathbb{E}}[L_\mathcal{S}(h)]
+    $$
+
+    \end{block}    
+    \textit{Chứng minh.}
+
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.48\textwidth}
+        \begin{align*}
+            L_{\mathcal{S}}(Q) &\stackrel{\Delta}{=} \frac{1}{m} \sum_{i=1}^m \ell(Q, z_i) \\ 
+            &= \frac{1}{m} \sum_{i=1}^m \underset{h\sim Q}{\mathbb{E}}[\ell(h, z_i)]  \\ 
+            &= \underset{h\sim Q}{\mathbb{E}}\left[\frac{1}{m}\sum_{i=1}^m \ell(h, z_i)\right] \\ 
+            &= \underset{h\sim Q}{\mathbb{E}}[L_\mathcal{S}(h)]
+        \end{align*}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{align*}
+                L_{\mathcal{D}}(Q) &\stackrel{\Delta}{=} \underset{z \sim \mathcal{D}}{\mathbb{E}}[\ell(Q, z)] \\
+                &= \underset{z \sim \mathcal{D}}{\mathbb{E}} \left[\underset{h \sim Q}{\mathbb{E}}[\ell(h, z)] \right] \\
+                &= \int_{\mathcal{Z}} \left( \int_{\mathcal{H}} \ell(h, z)\, dQ(h) \right) d\mathcal{D}(z) \\ 
+                &\stackrel{\text{Fubini-Tonelli}}{=} \int_{\mathcal{H}} \left(\int_{\mathcal{Z}} \ell(h, z)\, d\mathcal{D}(z) \right) dQ(h) \\
+                &= \underset{h \sim Q}{\mathbb{E}} \left[ \underset{z \sim \mathcal{D}}{\mathbb{E}}[\ell(h, z)] \right] = \underset{h \sim Q}{\mathbb{E}}[L_{\mathcal{D}}(h)]
+            \end{align*}
+            
+        \end{column}
+    \end{columns}
 
 
 
+\end{frame}
 
 
 
+\begin{frame}{PAC-Bayes}
+    \begin{block}{Định lý PAC-Bayes}
+        Cho phân phối dữ liệu $\mathcal{D}$ trên không gian mẫu $\mathcal{Z}$, lớp giả thuyết $\mathcal{H}$, hàm mất mát $\ell: \mathcal{H} \times \mathcal{Z} \to [0, 1]$, và một phân phối tiên nghiệm $P$ cố định trên $\mathcal{H}$ trước khi nhìn thấy tập dữ liệu huấn luyện $\mathcal{S} = \{z_1, z_2, \dots, z_m\}$ được lấy ngẫu nhiên, độc lập từ cùng phân phối dữ liệu $\mathcal{D}$ (i.i.d). Khi đó, với mọi $\delta \in (0, 1)$ và $m \geq 2$, với xác suất ít nhất $1-\delta$ trên $\mathcal{S}$, đồng thời với mọi phân phối hậu nghiệm $Q$ trên $\mathcal{H}$ (kể cả khi $Q$ phụ thuộc vào $\mathcal{S}$), ta có \cite{shalev-shwartzUnderstandingMachineLearning2014}:
+        $$
+            L_D(Q) \leq L_S(Q) + \sqrt{\frac{D_{\text{KL}}(Q\Vert{}P) + \ln (m/\delta)}{2(m-1)}}
+        $$
+    \end{block}
+    Trong đó, $D_{\text{KL}}(Q\Vert{}P) \stackrel{\Delta}{=} \underset{h\sim Q}{\mathbb{E}}\left[\ln\frac{ Q(h)}{P(h)}\right]$ được gọi là phân kỳ Kullback-Leibler.\\
+    \textit{Chứng minh.}
+\end{frame}
+
+\begin{frame}{Định lý cận tổng quát hóa PAC-Bayes}
+    \begin{itemize}
+        \item Với mỗi giả thuyết $h \in \mathcal{H}$ cố định: đặt $\Delta(h) \coloneqq L_{\mathcal{D}}(h) - L_S(h)$.
+        \item Với phân phối hậu nghiệm $Q$: đặt $\Delta(Q) \coloneqq L_{\mathcal{D}}(Q) - L_S(Q)$.
+        \item Từ $L_{\mathcal{D}}(Q) = \E_{h \sim Q}[L_{\mathcal{D}}(h)]$, $L_S(Q) = \E_{h \sim Q}[L_S(h)]$ và \textbf{tính tuyến tính của kỳ vọng}:
+        \begin{equation*}
+            \Delta(Q) = L_{\mathcal{D}}(Q) - L_S(Q) = \E_{h \sim Q}[L_{\mathcal{D}}(h)] - \E_{h \sim Q}[L_S(h)] = \E_{h \sim Q}\big[L_{\mathcal{D}}(h) - L_S(h)\big] = \E_{h \sim Q}[\Delta(h)].
+        \end{equation*}
+    \end{itemize}
+    
+    \begin{itemize}
+        \item \textbf{Mục tiêu:} Chứng minh $\Prob_S\!\left(\forall Q,\; \Delta(Q) \le \sqrt{\dfrac{D(Q\|P) + \ln(m/\delta)}{2(m-1)}}\right) \ge 1 - \delta$.
+        \vspace{0.15cm}
+        \item Khi $\Delta(Q) \le 0$, bất đẳng thức hiển nhiên đúng; xét $\Delta(Q) > 0$:
+    \end{itemize}
+    \begin{align*}
+        \Delta(Q) > \sqrt{\frac{D(Q\|P) + \ln(m/\delta)}{2(m-1)}}
+        &\iff 2(m-1)\big(\Delta(Q)\big)^2 - D(Q\|P) > \ln\frac{m}{\delta}.
+    \end{align*}
+    Đặt $\Delta_+(h) \coloneqq \max\{0, \Delta(h)\}$. Vì $\Delta(h) \le \Delta_+(h)$ và hàm $x \mapsto x^2$ lồi, áp dụng \textbf{bất đẳng thức Jensen}:
+    \begin{equation*}
+        \big(\Delta(Q)\big)^2 = \Big(\E_{h \sim Q}[\Delta(h)]\Big)^2 \le \Big(\E_{h \sim Q}[\Delta_+(h)]\Big)^2 \le \E_{h \sim Q}\big[\Delta_+(h)^2\big].
+    \end{equation*}
+\end{frame}
+
+\begin{frame}{Chứng minh PAC-Bayes}
+    Để chặn đồng thời cho \textbf{mọi} phân phối $Q$ (kể cả $Q$ chọn dựa trên $S$), ta lấy cận trên đúng theo $Q$:
+    \begin{block}{Định nghĩa hàm ngẫu nhiên phụ thuộc dữ liệu $f(S)$}
+        \begin{equation*}
+            f(S) \coloneqq \sup_{Q} \Big( 2(m-1)\,\E_{h \sim Q}\big[\Delta_+(h)^2\big] - D(Q\|P) \Big).
+        \end{equation*}
+    \end{block}
+    Khi đó: $\Prob_S\!\left(\exists Q:\, \Delta(Q) > \sqrt{\dfrac{D(Q\|P) + \ln(m/\delta)}{2(m-1)}}\right) \le \Prob_S\!\left(f(S) \ge \ln\dfrac{m}{\delta}\right)$. Ta chỉ cần chặn vế phải bởi $\delta$.
+    \textbf{Áp dụng bất đẳng thức Markov:} Với mọi $\epsilon > 0$, vì hàm $x \mapsto e^x$ tăng ngặt và luôn dương:
+    \begin{equation}
+        \Prob_S\big[f(S) \ge \epsilon\big] = \Prob_S\big[e^{f(S)} \ge e^{\epsilon}\big] \le \frac{\E_S\big[e^{f(S)}\big]}{e^{\epsilon}}.
+    \end{equation}
+\end{frame}
+
+\begin{frame}{Chứng minh PAC-Bayes}
+    Đặt $\phi(h) = 2(m-1)\,\Delta_+(h)^2$. Với mọi phân phối $Q$ (có hỗ trợ nằm trong $P$), áp dụng Jensen cho hàm lõm $\ln$:
+    \begin{align*}
+        \E_{h \sim Q}[\phi(h)] - D(Q\|P)
+        &= \E_{h \sim Q}\!\left[\ln e^{\phi(h)} - \ln\frac{Q(h)}{P(h)}\right]
+        = \E_{h \sim Q}\!\left[\ln\left(\frac{P(h)}{Q(h)}\,e^{\phi(h)}\right)\right] \\
+        &\le \ln \E_{h \sim Q}\!\left[\frac{P(h)}{Q(h)}\,e^{\phi(h)}\right]
+        = \ln \E_{h \sim P}\big[e^{\phi(h)}\big].
+    \end{align*}
+
+    \begin{block}{Kết quả chuyển sang tiên nghiệm $P$ (độc lập với $S$)}
+        Lấy $\sup_Q$ ở vế trái rồi mũ hóa hai vế, ta loại bỏ hoàn toàn sự phụ thuộc của $Q$ vào $S$:
+        \begin{equation*}
+            f(S) \le \ln \E_{h \sim P}\!\left[e^{2(m-1)\Delta_+(h)^2}\right] \implies e^{f(S)} \le \E_{h \sim P}\!\left[e^{2(m-1)\Delta_+(h)^2}\right].
+        \end{equation*}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Chứng minh PAC-Bayes: Fubini, Hoeffding \& Kết luận}    
+    Vì phân phối tiên nghiệm $P$ \textbf{không phụ thuộc} vào $S$ và hàm dưới dấu kỳ vọng không âm:
+    \begin{equation*}
+        \E_S\big[e^{f(S)}\big] \le \E_S\!\left[\E_{h \sim P}\!\left[e^{2(m-1)\Delta_+(h)^2}\right]\right] = \E_{h \sim P}\!\left[\E_S\!\left[e^{2(m-1)\Delta_+(h)^2}\right]\right].
+    \end{equation*}
+
+    
+    Cố định một $h \in \mathcal{H}$. Do $\ell(h, z_i) \in [0, 1]$ i.i.d., Hoeffding một phía cho $\Prob_S[\Delta_+(h) \ge t] \le e^{-2mt^2}$ ($\forall t > 0$). Áp dụng công thức tích phân đuôi $\E[X] = \int_0^\infty \Prob[X \ge u]\,du$ (với $X = e^{2(m-1)\Delta_+(h)^2} \ge 1$):
+    \begin{align*}
+        \E_S\!\left[e^{2(m-1)\Delta_+(h)^2}\right]
+        &= 1 + \int_1^\infty \Prob_S\!\left[\Delta_+(h) \ge \sqrt{\frac{\ln u}{2(m-1)}}\right] du \\
+        &\le 1 + \int_1^\infty \exp\!\left(-2m\cdot\frac{\ln u}{2(m-1)}\right) du = 1 + \int_1^\infty u^{-\frac{m}{m-1}}\,du = 1 + (m-1) = m.
+    \end{align*}
+
+    \textbf{Kết luận:} Thay $\E_S[e^{f(S)}] \le m$ vào (1) và chọn $\epsilon = \ln(m/\delta)$:
+    \begin{equation*}
+        \Prob_S\!\left[f(S) \ge \ln\frac{m}{\delta}\right] \le \frac{m}{e^{\ln(m/\delta)}} = \delta \implies L_{\mathcal{D}}(Q) \le L_S(Q) + \sqrt{\frac{D(Q\|P) + \ln(m/\delta)}{2(m-1)}} \quad \text{với XS } \ge 1 - \delta.
+    \end{equation*}
+\end{frame}
 
 
 
