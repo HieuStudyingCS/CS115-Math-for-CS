@@ -1,0 +1,338 @@
+\section{Sharpness và khả năng tổng quát hóa}
+
+\begin{frame}{Bối cảnh: Từ thực nghiệm đến lý thuyết tổng quát hóa}
+    \small
+    Sau khi SAM cho thấy hiệu quả thực nghiệm ở Phần 3, Section 4 xem xét hai câu hỏi: độ nhọn liên hệ thế nào với khả năng tổng quát hóa, và hình học quanh nghiệm có thực sự phẳng hơn?
+
+    \vspace{0.25cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{1. Khái niệm $m$-sharpness}
+                \begin{itemize}
+                    \item Định lý 1 đo độ nhọn trên toàn bộ tập dữ liệu $n$ mẫu.
+                    \item Khi huấn luyện song song, mỗi bộ xử lý chỉ dùng một phần dữ liệu gồm $m$ mẫu.
+                    \item Cần đánh giá việc chia nhỏ dữ liệu ảnh hưởng thế nào đến khả năng tổng quát hóa.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{2. Phổ trị riêng Hessian}
+                \begin{itemize}
+                    \item Điểm số kiểm thử tốt là kết quả đầu ra, chưa cho biết hình học nghiệm.
+                    \item Phổ Hessian cung cấp bằng chứng trực tiếp về độ cong quanh nghiệm.
+                    \item Câu hỏi: SAM có hội tụ về vùng cực tiểu phẳng, thay vì chỉ tình cờ đạt điểm số tốt?
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{m-sharpness: Đo độ nhọn theo tập con}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.55\textwidth}
+            \footnotesize
+            \begin{block}{Độ nhọn toàn tập ($m=n$)}
+                Một nhiễu chung $\boldsymbol{\epsilon}$ cho cả tập, với
+                $L_{\mathcal S}(w)=\frac{1}{n}\sum_{i=1}^{n}\ell(w,x_i,y_i)$:
+                \[
+                    \operatorname{Sharp}_{n}(w)
+                    =\max_{\|\boldsymbol{\epsilon}\|_2\le\rho}
+                    \left[
+                        L_{\mathcal S}(w+\boldsymbol{\epsilon})
+                        -L_{\mathcal S}(w)
+                    \right].
+                \]
+            \end{block}
+            \begin{block}{$m$-sharpness ($m<n$)}
+                Chia $\mathcal S$ thành $K$ tập con $B_k$, mỗi tập có nhiễu riêng.
+                Với $L_{B_k}(w)=\frac{1}{m}\sum_{i\in B_k}\ell(w,x_i,y_i)$:
+                \[
+                    \operatorname{m\text{-}sharpness}(w)
+                    =\frac{1}{K}\sum_{k=1}^{K}
+                    \max_{\|\boldsymbol{\epsilon}_k\|_2\le\rho}
+                    \left[
+                        L_{B_k}(w+\boldsymbol{\epsilon}_k)
+                        -L_{B_k}(w)
+                    \right].
+                \]
+            \end{block}
+        \end{column}
+        \begin{column}{0.43\textwidth}
+            \small
+            \begin{block}{Algorithm 1: SAM algorithm}
+                \begin{algorithmic}[1]
+                    \Require Weights $w_t$, batch size $b$, radius $\rho$, step size $\eta_t$
+                    \For{$t=0,1,\ldots,T-1$}
+                        \State Sample mini-batch $\mathcal B_t$, $|\mathcal B_t|=b$
+                        \State $g_t \gets \nabla L_{\mathcal B_t}(w_t)$
+                        \State $\boldsymbol{\epsilon}_t \gets
+                            \rho\,g_t/\|g_t\|_2$
+                        \State $w_{t+1} \gets w_t-\eta_t g_t^{\mathrm{SAM}}$
+                        \Statex \hspace{\algorithmicindent}
+                            $g_t^{\mathrm{SAM}} \gets
+                            \nabla L_{\mathcal B_t}(w_t+\boldsymbol{\epsilon}_t)$
+                    \EndFor
+                    \State \Return $w_T$
+                \end{algorithmic}
+            \end{block}
+            \footnotesize
+            SAM estimates the ascent direction from a mini-batch, not the full dataset.
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Tại sao không dùng toàn bộ tập dữ liệu ($m=n$)?}
+    \small
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.39\textwidth}
+            \setlength{\itemsep}{2pt}
+            \begin{enumerate}
+                \item \textbf{Tính toán và phần cứng:} toàn tập tốn kém; chia nhỏ tận dụng xử lý song song trên GPU/TPU.
+                \pause
+                \item \textbf{Generalization gap:} $m$ nhỏ có thể phản ánh khoảng cách tổng quát hóa sát hơn.
+                \pause
+                \item \textbf{Tránh triệt tiêu hướng nhiễu:} gộp gradient có thể che khuất độ nhọn của từng tập con.
+            \end{enumerate}
+        \end{column}
+        \begin{column}{0.59\textwidth}
+            \footnotesize
+            \begin{block}{Vì sao gộp gradient có thể đánh giá thấp sharpness?}
+                Xét hai nhóm con có gradient $g_1,g_2$ và $\rho>0$. Với xấp xỉ bậc nhất, sharpness tỷ lệ với $\rho\|g\|_2$.
+
+                \vspace{0.1cm}
+                \[
+                    S_{\mathrm{full}}
+                    =\rho\left\|\frac{g_1+g_2}{2}\right\|_2,
+                    \qquad
+                    S_{\mathrm{sub}}
+                    =\rho\left(\frac{\|g_1\|_2+\|g_2\|_2}{2}\right).
+                \]
+                Bất đẳng thức tam giác cho:
+                \[
+                    \boxed{S_{\mathrm{full}}\le S_{\mathrm{sub}}.}
+                \]
+                Khi $g_1,g_2$ ngược hướng, phép gộp có thể triệt tiêu vector và làm độ nhọn trông nhỏ giả tạo. Đo riêng từng nhóm rồi lấy trung bình bảo toàn mức tăng loss.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Đánh đổi kích thước tập con: Tại sao không chọn $m=1$?}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.49\textwidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=0.74\linewidth]{figures/lens-of-sam/m_sharpness_rho.png}
+                \caption{Tỷ lệ lỗi theo bán kính $\rho$ với các kích thước tập con $m$.}
+                \label{fig:m-sharpness-rho}
+            \end{figure}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \footnotesize
+            \begin{itemize}
+                \item \textbf{$m=1$ (xanh dương):} lỗi thấp nhất khoảng $\rho=0.03$--$0.04$, nhưng tăng mạnh khi $\rho\gtrsim0.075$. Nhiễu có phương sai lớn, nhạy với ngoại lệ.
+                \item \textbf{$m=256$ (tím):} ổn định hơn theo $\rho$, nhưng lỗi cao hơn quanh vùng tối ưu của $m=1$.
+            \end{itemize}
+            \begin{alertblock}{Lựa chọn cân bằng}
+                Sub-batch vừa phải (chẳng hạn $m=32,64,128$) cân bằng tổng quát hóa, độ ổn định gradient và xử lý song song.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Ma trận Hessian: Thước đo độ cong cục bộ}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.45\textwidth}
+            \small
+            Hessian $H=\nabla^2L(w)$ gồm các đạo hàm riêng bậc hai, mô tả độ cong cục bộ của loss:
+            \[
+                H=
+                \begin{bmatrix}
+                    \frac{\partial^2L}{\partial w_1^2} &
+                    \frac{\partial^2L}{\partial w_1\partial w_2} &
+                    \cdots &
+                    \frac{\partial^2L}{\partial w_1\partial w_d}\\
+                    \frac{\partial^2L}{\partial w_2\partial w_1} &
+                    \frac{\partial^2L}{\partial w_2^2} &
+                    \cdots &
+                    \frac{\partial^2L}{\partial w_2\partial w_d}\\
+                    \vdots & \vdots & \ddots & \vdots\\
+                    \frac{\partial^2L}{\partial w_d\partial w_1} &
+                    \frac{\partial^2L}{\partial w_d\partial w_2} &
+                    \cdots &
+                    \frac{\partial^2L}{\partial w_d^2}
+                \end{bmatrix}.
+            \]
+            \begin{alertblock}{Vì sao không chỉ dùng gradient?}
+                Tại cực tiểu $w^*$, $\nabla L(w^*)\approx0$; đạo hàm bậc nhất không cho biết đáy phẳng hay nhọn.
+            \end{alertblock}
+        \end{column}
+        \begin{column}{0.53\textwidth}
+            \begin{block}{Khai triển Taylor quanh nghiệm}
+                Với dịch chuyển nhỏ $\boldsymbol{\epsilon}\in\mathbb R^d$:
+                \[
+                    L(w^*+\boldsymbol{\epsilon})\approx
+                    L(w^*)+\boldsymbol{\epsilon}^{T}\nabla L(w^*)
+                    +\frac{1}{2}\boldsymbol{\epsilon}^{T}H\boldsymbol{\epsilon}.
+                \]
+                Do $\nabla L(w^*)\approx0$:
+                \[
+                    \Delta L
+                    =L(w^*+\boldsymbol{\epsilon})-L(w^*)
+                    \approx\frac{1}{2}\boldsymbol{\epsilon}^{T}H\boldsymbol{\epsilon}.
+                \]
+                \centering
+                Độ cong quanh $w^*$ được quyết định bởi Hessian $H$.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Hessian Spectrum: Chứng minh vai trò của trị riêng}
+    \scriptsize
+    \setlength{\abovedisplayskip}{2pt}
+    \setlength{\belowdisplayskip}{2pt}
+    \begin{block}{Bước 1 — Phân rã phổ ma trận đối xứng ($H=Q\Lambda Q^T$)}
+        Vì $H=H^T$, định lý phổ cho phép viết
+        $H=Q\Lambda Q^T$, trong đó
+        $\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_d)$ chứa các trị riêng
+        và $Q$ là ma trận trực giao, xoay hệ trục sang các trục chính.
+    \end{block}
+
+    \begin{block}{Bước 2 — Xoay hệ trục tọa độ ($z=Q^T\boldsymbol{\epsilon}$)}
+        Thay phân rã phổ vào
+        $\Delta L\approx\frac{1}{2}\boldsymbol{\epsilon}^T H\boldsymbol{\epsilon}$:
+        \[
+            \Delta L\approx\frac{1}{2}\boldsymbol{\epsilon}^T(Q\Lambda Q^T)\boldsymbol{\epsilon}
+            =\frac{1}{2}(\boldsymbol{\epsilon}^TQ)\Lambda(Q^T\boldsymbol{\epsilon})
+            =\frac{1}{2}z^T\Lambda z.
+        \]
+        Do $Q$ trực giao, phép đổi trục bảo toàn độ dài:
+        $\|z\|_2=\|\boldsymbol{\epsilon}\|_2$.
+    \end{block}
+
+    \begin{block}{Bước 3 — Bung tích ma trận đường chéo}
+        Với $d=2$, phép nhân ma trận cho:
+        \[
+            \Delta L\approx\frac{1}{2}
+            \begin{bmatrix}z_1&z_2\end{bmatrix}
+            \begin{bmatrix}\lambda_1&0\\0&\lambda_2\end{bmatrix}
+            \begin{bmatrix}z_1\\z_2\end{bmatrix}
+            =\frac{1}{2}(\lambda_1z_1^2+\lambda_2z_2^2).
+        \]
+        Tổng quát trong $d$ chiều:
+        $\displaystyle\Delta L\approx\frac{1}{2}\sum_{i=1}^{d}\lambda_i z_i^2$.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Hessian Spectrum: Vai trò của từng trị riêng $\lambda_i$}
+    \footnotesize
+    Từ công thức tổng quát ở slide trước,
+    $\Delta L\approx\frac{1}{2}\sum_{i=1}^{d}\lambda_i z_i^2$,
+    mức chênh lệch loss là tổng độc lập theo từng trục chính $i$;
+    $\lambda_i$ chính là \textbf{hệ số độ cong} theo phương đó.
+
+    \begin{block}{Khi $\lambda_i>0$ rất lớn}
+        Chỉ dịch chuyển một đoạn $z_i$ nhỏ cũng làm
+        $\lambda_i z_i^2$ tăng mạnh, khiến $\Delta L$ tăng vọt:
+        bề mặt uốn cong dốc đứng, tức \textbf{sắc nhọn}.
+    \end{block}
+
+    \begin{block}{Khi $\lambda_i\approx0$}
+        Ta có $\lambda_i z_i^2\approx0$ dù dịch chuyển theo phương này;
+        $\Delta L$ hầu như không đổi, nên bề mặt \textbf{bằng phẳng}.
+    \end{block}
+
+    \begin{block}{Khi $\lambda_i<0$}
+        Dịch chuyển theo phương này làm $\Delta L<0$ (loss giảm),
+        biểu thị \textbf{điểm yên ngựa hoặc đỉnh đồi}.
+    \end{block}
+
+    \begin{alertblock}{Điều kiện cực tiểu phẳng lý tưởng}
+        Tại $w^*$, toàn bộ trị riêng phải không âm ($\lambda_i\geq0$)
+        và tiến gần $0$ trên hầu hết các chiều không gian
+        ($\lambda_{\max}\approx0$).
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Hessian Spectrum: Đọc vị độ cong bề mặt qua 4 trường hợp}
+    \centering
+    \includegraphics[width=0.9\textwidth,height=2.8cm,keepaspectratio]{figures/lens-of-sam/hessian_spectrum_3d.png}
+
+    \vspace{-0.1cm}
+    \scriptsize
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}p{0.13\textwidth}@{\hspace{0.01\textwidth}}p{0.23\textwidth}@{\hspace{0.01\textwidth}}p{0.62\textwidth}@{}}
+        \toprule
+        Cặp trị riêng $(\lambda_1,\lambda_2)$
+        & Công thức $\Delta L$
+        & Hình dáng bề mặt và ý nghĩa tối ưu hóa\\
+        \midrule
+        $(1,1)$
+        & $\frac{1}{2}(z_1^2+z_2^2)$
+        & \textbf{Cái bát dốc đứng (đáy nhọn):} Nhích nhẹ $z_1,z_2$ làm loss tăng vọt.\\
+        $(1,0)$
+        & $\frac{1}{2}z_1^2$
+        & \textbf{Cái máng trượt (đáy phẳng theo $y$):} Di chuyển dọc $y$ không làm đổi loss.\\
+        $(1,-1)$
+        & $\frac{1}{2}(z_1^2-z_2^2)$
+        & \textbf{Yên ngựa (saddle point):} Lõm theo $x$ nhưng lồi theo $y$; chưa phải cực tiểu.\\
+        $(-1,-1)$
+        & $-\frac{1}{2}(z_1^2+z_2^2)$
+        & \textbf{Đỉnh đồi úp ngược (cực đại):} Mọi hướng dịch chuyển đều làm giảm loss.\\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+
+\begin{frame}{Thiết lập thực nghiệm đo phổ Hessian}
+    \small
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.32\textwidth}
+            \begin{block}{Mô hình và dữ liệu}
+                WideResNet-40-10 trên CIFAR-10, huấn luyện 300 epochs. So sánh phổ Hessian của SGD và SAM.
+            \end{block}
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \begin{block}{Loại bỏ Batch Normalization}
+                BatchNorm tạo bất biến theo phép co giãn tham số, làm độ lớn trị riêng Hessian phụ thuộc cách tham số hóa. Bỏ BatchNorm để phép so sánh hình học có ý nghĩa hơn.
+            \end{block}
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \begin{block}{Xấp xỉ bằng Lanczos}
+                Với khoảng $10^7$ tham số, không thể lưu Hessian dày $d\times d$. Lanczos ước lượng phổ qua các tích Hessian-vector, không cần dựng toàn bộ ma trận.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Kết quả: SAM hội tụ về vùng cực tiểu phẳng}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.55\textwidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=0.88\linewidth,height=4.1cm,keepaspectratio]{figures/lens-of-sam/hessian_epochs.png}
+                \caption{Phổ Hessian của SGD và SAM tại các epoch 1, 50 và 300.}
+                \label{fig:hessian-epochs}
+            \end{figure}
+        \end{column}
+        \begin{column}{0.43\textwidth}
+            \small
+            \begin{table}
+                \centering
+                \caption{Chỉ số phổ tại epoch 300.}
+                \label{tab:hessian-epoch-300}
+                \begin{tabular}{lcc}
+                    \toprule
+                    Chỉ số & SGD & SAM\\
+                    \midrule
+                    $\lambda_{\max}$ & 24.2 & 1.0\\
+                    $\lambda_{\max}/\lambda_5$ & 11.4 & 2.6\\
+                    \bottomrule
+                \end{tabular}
+            \end{table}
+            \begin{alertblock}{Kết luận}
+                SAM giảm $\lambda_{\max}$ hơn 24 lần và làm các trị riêng đầu đồng đều hơn, phù hợp với hội tụ về vùng loss phẳng hơn.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
