@@ -1,0 +1,450 @@
+\begingroup
+\definecolor{sam3132blue}{HTML}{3432AE}
+\newcommand{\samresultsource}[1]{\vfill{\raggedright\fontsize{6}{7}\selectfont\color{black!65}Nguồn: Foret và cộng sự, ICLR 2021, #1. \href{https://arxiv.org/abs/2010.01412}{arXiv:2010.01412}.\par}}
+\newcommand{\samcontextsource}[1]{\vfill{\raggedright\fontsize{6}{7}\selectfont\color{black!65}Nguồn: #1\par}}
+\section{Đánh giá thực nghiệm}
+
+
+
+\begin{frame}[t]{Đánh giá thực nghiệm}
+    \begin{block}{Mục tiêu}
+        SAM có cải thiện khả năng dự đoán trên dữ liệu chưa dùng để huấn luyện?
+    \end{block}
+    \medskip
+    \small
+    Giữ kiến trúc mô hình và thay quy trình tối ưu bằng SAM để đối chiếu khả năng khái quát hóa.
+    \bigskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.47\textwidth}
+            \textbf{Huấn luyện từ đầu}
+            \begin{itemize}\setlength{\itemsep}{6pt}
+                \item Khởi tạo trọng số ngẫu nhiên.
+                \item Phân loại ảnh trên CIFAR-10, CIFAR-100 và ImageNet.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \textbf{Tinh chỉnh mô hình}
+            \begin{itemize}\setlength{\itemsep}{6pt}
+                \item Bắt đầu từ mô hình đã tiền huấn luyện.
+                \item EfficientNet-b7 và EfficientNet-L2 trên các tập dữ liệu đích.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \bigskip
+    \textbf{Chỉ số đối chiếu:} tỉ lệ lỗi trên tập kiểm tra. Lỗi thấp hơn là tốt hơn.
+    \samresultsource{Phần 3 và Mục 3.1--3.2, tr. 4--7}
+\end{frame}
+
+
+
+\begin{frame}[t]{Thiết bị và công cụ thực nghiệm}
+    \small
+    \textbf{Thư viện sử dụng: JAX}\par
+    \medskip
+    \centering
+    \renewcommand{\arraystretch}{1.45}
+    \begin{tabular}{p{5.3cm}p{7.8cm}}
+        \toprule
+        Thí nghiệm & Thiết bị huấn luyện\\
+        \midrule
+        CIFAR-10 và CIFAR-100 & Một máy có \textbf{8 GPU NVIDIA V100}\\
+        ImageNet, các mô hình ResNet & Google Cloud \textbf{TPUv3, 32 lõi}\\
+        Fine-tuning EfficientNet-b7 & Google Cloud \textbf{TPUv3, 64 lõi}\\
+        Fine-tuning EfficientNet-L2 & Google Cloud \textbf{TPUv3, 128 lõi}\\
+        \bottomrule
+    \end{tabular}
+    \par\medskip
+    \raggedright
+    \begin{itemize}\setlength{\itemsep}{5pt}
+        \item Với nhiều bộ tăng tốc: chia batch, tính gradient SAM riêng trên từng phần rồi lấy trung bình.
+    \end{itemize}
+    \samresultsource{Mục 3.1, tr. 5; Phụ lục C.1--C.2, tr. 15--16}
+\end{frame}
+
+
+
+\begin{frame}[t]{Quy trình huấn luyện từ đầu}
+    \small
+    Khởi tạo ngẫu nhiên trọng số $w_0$. Với mỗi batch ảnh và nhãn, lặp lại quy trình:
+    \medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.46\textwidth}
+            \centering\textbf{Huấn luyện thông thường}\par\smallskip
+            \begin{tikzpicture}[font=\fontsize{8}{9.5}\selectfont,
+                b/.style={draw=gray,rounded corners,fill=gray!5,align=center,text width=5.2cm,minimum height=0.52cm},
+                a/.style={->,>=stealth,thick,gray}]
+                \node[b] (a) at (0,0) {Mô hình dự đoán từ batch ảnh};
+                \node[b] (b) at (0,-0.82) {So với nhãn để tính loss};
+                \node[b] (c) at (0,-1.64) {Lan truyền ngược, lấy gradient tại $w$};
+                \node[b] (d) at (0,-2.46) {Bộ tối ưu cập nhật trọng số $w$};
+                \draw[a] (a)--(b);\draw[a] (b)--(c);\draw[a] (c)--(d);
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.50\textwidth}
+            \centering\textbf{Huấn luyện với SAM}\par\smallskip
+            \begin{tikzpicture}[font=\fontsize{8}{9.5}\selectfont,
+                b/.style={draw=sam3132blue,rounded corners,fill=sam3132blue!5,align=center,text width=5.8cm,minimum height=0.52cm},
+                a/.style={->,>=stealth,thick,sam3132blue}]
+                \node[b] (a) at (0,0) {Dự đoán, tính loss và gradient tại $w$};
+                \node[b] (b) at (0,-0.82) {Tạo nhiễu trọng số $\hat\epsilon$, thử $w+\hat\epsilon$};
+                \node[b] (c) at (0,-1.64) {Tính lại loss và gradient tại $w+\hat\epsilon$};
+                \node[b] (d) at (0,-2.46) {Quay về $w$, cập nhật bằng gradient mới};
+                \draw[a] (a)--(b);\draw[a] (b)--(c);\draw[a] (c)--(d);
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+    \medskip
+    {\fontsize{8}{9.5}\selectfont
+      \textbf{Batch:} một nhóm mẫu dùng trong một bước cập nhật.
+      \quad\textbf{Epoch:} một lượt qua tập huấn luyện.\par
+      \textbf{Run:} một lần huấn luyện hoàn chỉnh.\par}
+    \medskip
+    \textbf{Chi phí:} SAM cần hai lần lan truyền ngược cho mỗi bước cập nhật.
+    \samresultsource{Mục 3.1, tr. 5; Thuật toán 1, tr. 4}
+\end{frame}
+
+
+
+\begin{frame}[t]{Các mô hình dùng trên CIFAR}
+    \small
+    WideResNet và PyramidNet đều dùng các khối residual với đường nối tắt.
+    \medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.47\textwidth}
+            \centering\textbf{WideResNet: tăng độ rộng}\par\medskip
+            \begin{tikzpicture}[font=\fontsize{8}{9.5}\selectfont,
+                a/.style={->,>=stealth,thick,gray}]
+                \node[draw=sam3132blue,fill=sam3132blue!10,minimum width=3.8cm,minimum height=0.55cm] (a) at (0,0) {Khối residual};
+                \node[draw=sam3132blue,fill=sam3132blue!10,minimum width=3.8cm,minimum height=0.55cm] (b) at (0,-1) {Khối residual};
+                \node[draw=sam3132blue,fill=sam3132blue!10,minimum width=3.8cm,minimum height=0.55cm] (c) at (0,-2) {Khối residual};
+                \draw[a] (a)--(b);\draw[a] (b)--(c);
+                \node[align=center] at (0,-2.75) {Độ rộng cố định trong từng nhóm khối};
+            \end{tikzpicture}
+            \par\smallskip
+            \raggedright
+            Tăng số kênh trong các khối để mở rộng khả năng biểu diễn của mạng.
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \centering\textbf{PyramidNet: rộng dần theo độ sâu}\par\medskip
+            \begin{tikzpicture}[font=\fontsize{8}{9.5}\selectfont,
+                a/.style={->,>=stealth,thick,gray}]
+                \node[draw=sam3132blue,fill=sam3132blue!10,minimum width=2cm,minimum height=0.55cm] (a) at (0,0) {$C_1$ kênh};
+                \node[draw=sam3132blue,fill=sam3132blue!10,minimum width=2.9cm,minimum height=0.55cm] (b) at (0,-1) {$C_2$ kênh};
+                \node[draw=sam3132blue,fill=sam3132blue!10,minimum width=3.8cm,minimum height=0.55cm] (c) at (0,-2) {$C_3$ kênh};
+                \draw[a] (a)--(b);\draw[a] (b)--(c);
+                \node at (0,-2.75) {$C_1<C_2<C_3$};
+            \end{tikzpicture}
+            \par\smallskip
+            \raggedright
+            Tăng số kênh từng chút qua các khối, thay cho chỉ tăng mạnh ở một vài vị trí.
+        \end{column}
+    \end{columns}
+    \medskip
+    {\fontsize{8}{9.5}\selectfont\textbf{Đối chiếu SAM:} so sánh có và không có SAM trong cùng một cấu hình mô hình.\par}
+    \samcontextsource{Zagoruyko và Komodakis (2016), \href{https://arxiv.org/abs/1605.07146}{Wide Residual Networks};
+    Han và cộng sự (2017), \href{https://arxiv.org/abs/1610.02915}{Deep Pyramidal Residual Networks}.}
+\end{frame}
+
+
+
+\begin{frame}[t]{Tăng cường dữ liệu ảnh}
+    \small
+    Tạo các biến thể từ ảnh $32\times32$ pixel trong quá trình huấn luyện.
+    \medskip
+    \centering
+    \includegraphics[width=\linewidth,height=3.15cm,keepaspectratio]{figures/experiments-3-1-3-2/augmentation_demo.pdf}\par
+    \medskip
+    \raggedright
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.47\textwidth}
+            \small
+            \textbf{Basic và Cutout}
+            \begin{itemize}\setlength{\itemsep}{4pt}
+                \item Basic: lật ngang, đệm 4 pixel và cắt ngẫu nhiên.
+                \item Cutout: che ngẫu nhiên một vùng vuông trong ảnh khi học.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \small
+            \textbf{AutoAugment}
+            \begin{itemize}\setlength{\itemsep}{4pt}
+                \item Tìm chính sách gồm các phép biến đổi, xác suất áp dụng và mức độ biến đổi.
+                \item Đánh giá chính sách bằng độ chính xác trên tập validation.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \samcontextsource{Foret và cộng sự (2021), Mục 3.1.
+    \href{https://arxiv.org/abs/1708.04552}{Cutout}; \href{https://arxiv.org/abs/1805.09501}{AutoAugment}.
+    Ảnh Chelsea: Stefan van der Walt, CC0, \href{https://scikit-image.org/docs/stable/api/skimage.data.html\#skimage.data.chelsea}{scikit-image}.}
+\end{frame}
+
+
+
+\begin{frame}[t]{Thiết lập huấn luyện từ đầu}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \small
+            \textbf{CIFAR-10 và CIFAR-100}
+            \begin{itemize}\setlength{\itemsep}{5pt}
+                \item WideResNet, Shake-Shake, PyramidNet và PyramidNet + ShakeDrop.
+                \item Basic: lật ngang, đệm 4 pixel, cắt ngẫu nhiên. Khảo sát thêm Cutout và AutoAugment.
+                \item Tìm $\rho$ trên lưới
+                    $\{0{,}01;0{,}02;0{,}05;0{,}1;0{,}2;0{,}5\}$,
+                    dùng 10\% tập huấn luyện làm validation.
+                \item Batch size 256 (Phụ lục C.1).
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \small
+            \textbf{ImageNet}
+            \begin{itemize}\setlength{\itemsep}{5pt}
+                \item ResNet-50, 101, 152. Ảnh 224 pixel sau đổi cỡ và cắt, có chuẩn hóa.
+                \item Batch size 4096. Huấn luyện 100, 200 hoặc 400 epoch.
+                \item SGD, momentum $0{,}9$. Learning rate ban đầu $1{,}0$, giảm theo cosine.
+                \item Label smoothing $0{,}1$, weight decay $0{,}0001$.
+                \item $\rho=0{,}05$, chọn trên ResNet-50 chạy 100 epoch.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \medskip
+    {\fontsize{8}{9.5}\selectfont\textbf{Hai tham số khác nhau:} $\rho$ xác định vùng thử quanh trọng số,
+    learning rate điều chỉnh độ lớn bước cập nhật.\par}
+    \smallskip
+    {\fontsize{8}{9.5}\selectfont\textbf{Đánh giá:} 5 lần chạy độc lập, báo cáo trung bình và khoảng tin cậy 95\%.\par}
+    \samresultsource{Mục 3.1, tr. 5; Phụ lục C.1, tr. 15--16}
+\end{frame}
+
+
+
+\begin{frame}[t]{Huấn luyện từ đầu: CIFAR}
+    \small
+    WRN-28-10 và PyramidNet; khởi tạo ngẫu nhiên; Basic augmentation; 5 lần chạy.
+    \medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.55\textwidth}
+            \centering
+            \textbf{So sánh SGD và SAM}\par\smallskip
+            \includegraphics[width=\linewidth,height=4.0cm,keepaspectratio]{figures/experiments-3-1-3-2/cifar_basic.pdf}\par
+            \raggedright
+            {\fontsize{7}{8.5}\selectfont
+                Cột: lỗi trung bình; thanh sai số: khoảng tin cậy 95\%. WRN 200/1800 là số epoch của SAM.\par}
+            \smallskip
+            {\fontsize{7}{8.5}\selectfont
+                SAM cần hai lần lan truyền ngược mỗi bước. SGD được chạy số epoch chuẩn và gấp đôi; báo cáo kết quả tốt hơn.\par}
+        \end{column}
+        \begin{column}{0.41\textwidth}
+            \begin{block}{\small Đối chiếu trên PyramidNet}
+                \centering
+                \fontsize{8}{9.5}\selectfont
+                \renewcommand{\arraystretch}{1.2}
+                \setlength{\tabcolsep}{3pt}
+                \begin{tabular}{lcc}
+                    \toprule
+                    Dữ liệu & SGD & SAM\\
+                    \midrule
+                    CIFAR-10 & $4{,}0\pm0{,}1$ & \textcolor{sam3132blue}{$2{,}7\pm0{,}1$}\\
+                    CIFAR-100 & $19{,}7\pm0{,}3$ & \textcolor{sam3132blue}{$14{,}6\pm0{,}4$}\\
+                    \bottomrule
+                \end{tabular}
+                \par\smallskip
+                \raggedright
+                {\fontsize{7}{8.5}\selectfont Tỉ lệ lỗi (\%); $\pm$: khoảng tin cậy 95\%.\par}
+            \end{block}
+            \begin{alertblock}{\small Kết quả}
+                \fontsize{8}{9.5}\selectfont
+                Trên PyramidNet, SAM giảm lỗi \textbf{1,3 điểm phần trăm} ở CIFAR-10 và \textbf{5,1 điểm phần trăm} ở CIFAR-100.
+                \par\smallskip
+                Lỗi giảm ở cả ba cấu hình Basic được đối chiếu, trên cả hai bộ dữ liệu.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+    \samresultsource{Mục 3.1, Bảng 1 (Basic)}
+\end{frame}
+
+
+
+\begin{frame}[t]{Ví dụ tính top-1 và top-5 error}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.30\textwidth}
+            \small
+            \textbf{Ảnh đầu vào}\par\medskip
+            \includegraphics[width=3.7cm]{figures/experiments-3-1-3-2/horse.png}\par\smallskip
+            Nhãn thật: \textbf{ngựa}.
+        \end{column}
+        \begin{column}{0.30\textwidth}
+            \small
+            \textbf{Xếp hạng dự đoán}\par\medskip
+            \renewcommand{\arraystretch}{1.4}
+            \begin{tabular}{cl}
+                \toprule
+                Hạng & Lớp dự đoán\\
+                \midrule
+                1 & Chó\\
+                2 & Nai\\
+                3 & \textcolor{sam3132blue}{\textbf{Ngựa}}\\
+                4 & Bò\\
+                5 & Hươu\\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+        \begin{column}{0.33\textwidth}
+            \small
+            \textbf{Cách tính lỗi}
+            \begin{itemize}\setlength{\itemsep}{6pt}
+                \item \textbf{Top-1: sai}, vì lớp đứng đầu là chó.
+                \item \textbf{Top-5: đúng}, vì ngựa nằm trong năm lớp đầu.
+            \end{itemize}
+            \medskip
+            Tỉ lệ lỗi: số ảnh sai chia tổng số ảnh kiểm tra, nhân $100\%$.
+        \end{column}
+    \end{columns}
+    \samcontextsource{Foret và cộng sự (2021), Mục 3.1 và Bảng 2.
+    Hình ngựa: Andreas Preuss (marauder), CC0, \href{https://scikit-image.org/docs/stable/api/skimage.data.html\#skimage.data.horse}{scikit-image}.}
+\end{frame}
+
+
+
+\begin{frame}[t]{Huấn luyện từ đầu: ImageNet}
+    \small
+    ResNet-101 trên ImageNet; ảnh 224 pixel; batch 4096; $\rho=0{,}05$; 5 lần chạy.
+    \medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.55\textwidth}
+            \centering
+            \textbf{Ảnh hưởng của thời lượng huấn luyện}\par\smallskip
+            \includegraphics[width=\linewidth,height=4.3cm,keepaspectratio]{figures/experiments-3-1-3-2/imagenet_resnet101.pdf}\par
+            \raggedright
+            {\fontsize{7}{8.5}\selectfont
+                Biểu đồ thể hiện lỗi trung bình. Mỗi thời lượng là một cấu hình huấn luyện độc lập.\par}
+        \end{column}
+        \begin{column}{0.41\textwidth}
+            \begin{block}{\small Top-1 test error (\%)}
+                \centering
+                \fontsize{8}{9.5}\selectfont
+                \renewcommand{\arraystretch}{1.35}
+                \setlength{\tabcolsep}{6pt}
+                \begin{tabular}{ccc}
+                    \toprule
+                    Epoch & Không SAM & SAM\\
+                    \midrule
+                    100 & $21{,}2$ & \textcolor{sam3132blue}{$20{,}2$}\\
+                    200 & $20{,}9$ & \textcolor{sam3132blue}{$19{,}4$}\\
+                    400 & $22{,}3$ & \textcolor{sam3132blue}{$19{,}0$}\\
+                    \bottomrule
+                \end{tabular}
+            \end{block}
+            \begin{alertblock}{\small Kết quả}
+                \fontsize{8}{9.5}\selectfont
+                Ở 400 epoch, SAM giảm lỗi từ $22{,}3\%$ xuống $19{,}0\%$: \textbf{3,3 điểm phần trăm}.
+                \par\smallskip
+                Từ 200 lên 400 epoch, lỗi SAM tiếp tục giảm; lỗi không SAM tăng.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+    \samresultsource{Mục 3.1, Bảng 2 (ResNet-101, top-1)}
+\end{frame}
+
+
+
+\begin{frame}[t]{Tinh chỉnh từ mô hình đã học}
+    \small
+    {\fontsize{8}{9.5}\selectfont
+        \textbf{Checkpoint tiền huấn luyện:} b7 từ ImageNet (RandAugment); L2 từ ImageNet và JFT không nhãn (Noisy Student).\par}
+    \medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.44\textwidth}
+            \small
+            \textbf{Từ tiền huấn luyện đến tinh chỉnh}\par\medskip
+            \centering
+            \begin{tikzpicture}[font=\fontsize{8}{9.5}\selectfont,
+                b/.style={draw=sam3132blue,rounded corners,fill=sam3132blue!5,align=center,text width=5.4cm,minimum height=0.72cm,inner ysep=3pt},
+                a/.style={->,>=stealth,thick,sam3132blue}]
+                \node[b] (a) at (0,0) {\textbf{Pretraining}\\Học trọng số trên dữ liệu nguồn};
+                \node[b,anchor=north] (b) at ([yshift=-3mm]a.south) {\textbf{Checkpoint}\\Lưu và nạp lại trọng số đã học};
+                \node[b,anchor=north] (c) at ([yshift=-3mm]b.south) {\textbf{Fine-tuning}\\Học tiếp trên dữ liệu đích, có/không SAM};
+                \draw[a] (a.south)--(b.north);\draw[a] (b.south)--(c.north);
+            \end{tikzpicture}
+            \par\medskip
+            \raggedright
+            {\fontsize{7.5}{9}\selectfont
+              Với các tập đích ngoài ImageNet, khởi tạo ngẫu nhiên lớp dense cuối theo số lớp mới.
+              Riêng ImageNet giữ lớp cuối từ checkpoint.\par}
+        \end{column}
+        \begin{column}{0.52\textwidth}
+            \small
+            \textbf{Thiết lập cho các tập đích ngoài ImageNet}\par\medskip
+            \centering
+            \renewcommand{\arraystretch}{1.35}
+            \setlength{\tabcolsep}{5pt}
+            \begin{tabular}{lrr}
+                \toprule
+                Mô hình & Batch & Learning rate\\
+                \midrule
+                EfficientNet-b7 & 1024 & $0{,}016$\\
+                EfficientNet-L2 & 512 & $0{,}008$\\
+                \bottomrule
+            \end{tabular}
+            \par\medskip
+            \raggedright
+            \begin{itemize}\setlength{\itemsep}{5pt}
+                \item SGD, momentum $0{,}9$, learning rate giảm theo cosine. Weight decay $10^{-5}$.
+                \item Giữ cố định thống kê BatchNorm khi tinh chỉnh.
+                \item \textbf{Riêng ImageNet:} 10 epoch, learning rate $0{,}1$, $\rho=0{,}05$.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \samresultsource{Mục 3.2, tr. 6--7; Phụ lục C.2, tr. 16}
+\end{frame}
+
+
+
+\begin{frame}[t]{Tinh chỉnh mô hình (fine-tuning)}
+    \small
+    So sánh có và không có SAM trên cùng tập dữ liệu đích.
+    \smallskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.49\textwidth}
+            \centering
+            \small\textbf{Kết quả sau tinh chỉnh}\par\smallskip
+            \includegraphics[width=\linewidth,height=4.9cm,keepaspectratio]{figures/experiments-3-1-3-2/finetuning.pdf}\par
+            \raggedright
+            {\fontsize{7}{8.5}\selectfont
+                Giá trị trung bình; khoảng tin cậy thể hiện trong bảng.\par}
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \centering\textbf{Top-1 test error (\%)}\par\smallskip
+            \begingroup
+                \centering
+                \fontsize{7}{8.5}\selectfont
+                \renewcommand{\arraystretch}{1.1}
+                \setlength{\tabcolsep}{3pt}
+                \begin{tabular}{lcc}
+                    \toprule
+                    Dữ liệu đích & Không SAM & SAM\\
+                    \midrule
+                    \multicolumn{3}{l}{\textbf{EfficientNet-b7}}\\[2pt]
+                    CIFAR-10 & $0{,}95\pm0{,}03$ & \textcolor{sam3132blue}{$0{,}88\pm0{,}02$}\\
+                    CIFAR-100 & $7{,}68\pm0{,}06$ & \textcolor{sam3132blue}{$7{,}44\pm0{,}06$}\\
+                    ImageNet & $15{,}30^{*}$ & \textcolor{sam3132blue}{$15{,}14\pm0{,}03$}\\
+                    \addlinespace[4pt]
+                    \multicolumn{3}{l}{\textbf{EfficientNet-L2}}\\[2pt]
+                    CIFAR-10 & $0{,}34\pm0{,}02$ & \textcolor{sam3132blue}{$0{,}30\pm0{,}01$}\\
+                    CIFAR-100 & $4{,}07\pm0{,}08$ & \textcolor{sam3132blue}{$3{,}92\pm0{,}06$}\\
+                    ImageNet & $11{,}80^{*}$ & \textcolor{sam3132blue}{$11{,}39\pm0{,}02$}\\
+                    \bottomrule
+                \end{tabular}
+                \par\smallskip
+                \raggedright
+                {\fontsize{7}{8.5}\selectfont
+                    $\pm$: khoảng tin cậy 95\%. $^{*}$: không kèm khoảng tin cậy.\par}
+            \endgroup
+            \begin{alertblock}{\small Kết quả}
+                \fontsize{8}{9.5}\selectfont
+                SAM giảm lỗi trung bình ở cả hai mô hình trên ba tập đích được đối chiếu.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+    \samresultsource{Mục 3.2, Bảng 3 (ba tập đích)}
+\end{frame}
+\endgroup
+
