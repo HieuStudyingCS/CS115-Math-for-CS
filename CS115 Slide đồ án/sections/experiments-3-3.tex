@@ -1,0 +1,190 @@
+\begingroup
+\definecolor{sam33blue}{HTML}{3432AE}
+\definecolor{sam33teal}{HTML}{168E91}
+\newcommand{\samnoisesource}[1]{\vfill{\raggedright\fontsize{6}{7}\selectfont\color{black!65}Nguồn: Foret và cộng sự, ICLR 2021, #1. \href{https://arxiv.org/abs/2010.01412}{arXiv:2010.01412}.\par}}
+
+\begin{frame}[t]{Thiết lập thí nghiệm nhiễu nhãn}
+    \small
+    Ảnh không thay đổi, một phần nhãn huấn luyện bị đổi ngẫu nhiên.
+    \medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.46\textwidth}
+            \centering\textbf{Huấn luyện với nhãn nhiễu}\par\medskip
+            \begin{tikzpicture}[
+                font=\fontsize{9}{11}\selectfont,
+                box/.style={draw=sam33blue,fill=sam33blue!5,rounded corners=2pt,
+                    text width=5.5cm,align=center,inner sep=4pt},
+                arr/.style={->,>=Stealth,thick,gray}]
+                \node[box] (train) {\textbf{Tập huấn luyện CIFAR-10}\\
+                    Đổi nhãn ở mức 20\%, 40\%, 60\%, 80\%};
+                \node[box,anchor=north] (model) at ([yshift=-3mm]train.south)
+                    {\textbf{ResNet-32}\\Huấn luyện trong 200 epoch};
+                \node[box,anchor=north] (test) at ([yshift=-3mm]model.south)
+                    {\textbf{Tập kiểm tra sạch}\\Giữ nguyên ảnh và nhãn đúng};
+                \draw[arr] (train)--(model);
+                \draw[arr] (model)--(test);
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.50\textwidth}
+            \textbf{Cấu hình so sánh}\par\medskip
+            {\fontsize{9}{11.5}\selectfont
+            \renewcommand{\arraystretch}{1.15}
+            \begin{tabular}{@{}p{2.0cm}p{4.7cm}@{}}
+                \toprule
+                Dữ liệu & CIFAR-10\\
+                Mô hình & ResNet-32\\
+                Thời lượng & 200 epoch\\
+                SAM & $\rho=0{,}1$ ở mức nhiễu 20--60\%\\
+                    & $\rho=0{,}05$ ở mức nhiễu 80\%\\
+                Chọn $\rho$ & Dùng tập validation sạch,\\
+                    & gồm 10\% dữ liệu huấn luyện\\
+                \bottomrule
+            \end{tabular}\par}
+        \end{column}
+    \end{columns}
+    \medskip
+    \begin{alertblock}{\small Chỉ số đánh giá}
+        \fontsize{9}{11}\selectfont
+        Độ chính xác trên tập kiểm tra sạch (\%), giá trị càng cao càng tốt.
+    \end{alertblock}
+    \samnoisesource{Mục 3.3, Bảng 4 và Phụ lục C.1}
+\end{frame}
+
+\begin{frame}[t]{Mixup và Bootstrap}
+    \small
+    Hai cách xử lý dữ liệu được dùng trong các cấu hình so sánh.
+    \medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.47\textwidth}
+            \begin{block}{\small Mixup}
+                \fontsize{9}{11}\selectfont
+                Trộn hai ảnh và hai nhãn theo cùng một tỉ lệ.
+                \[
+                    \widetilde{x}=\lambda x_i+(1-\lambda)x_j
+                \]
+                \[
+                    \widetilde{y}=\lambda y_i+(1-\lambda)y_j
+                \]
+            \end{block}
+            \smallskip
+            {\fontsize{9}{11}\selectfont
+            \textbf{Ví dụ với $\lambda=0{,}7$}\par\smallskip
+            Ảnh trộn: $0{,}7\,x_{\text{mèo}}+0{,}3\,x_{\text{chó}}$.\par\smallskip
+            Nhãn trộn: 70\% mèo, 30\% chó.\par\medskip
+            Thử $\alpha\in\{1,8,16,32\}$, chọn kết quả tốt nhất ở mỗi mức nhiễu.\par}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \centering\textbf{Bootstrap: huấn luyện hai lượt}\par\medskip
+            \begin{tikzpicture}[
+                font=\fontsize{9}{11}\selectfont,
+                box/.style={draw=sam33blue,fill=sam33blue!5,rounded corners=2pt,
+                    text width=5.7cm,align=center,inner sep=6pt},
+                arr/.style={->,>=Stealth,thick,gray}]
+                \node[box] (first) {\textbf{Lượt 1}\\Huấn luyện mô hình $M_1$\\trên nhãn nhiễu};
+                \node[box,anchor=north] (predict) at ([yshift=-3mm]first.south)
+                    {Dùng $M_1$ dự đoán lại nhãn\\cho tập huấn luyện};
+                \node[box,anchor=north] (second) at ([yshift=-3mm]predict.south)
+                    {\textbf{Lượt 2}\\Khởi tạo mô hình $M_2$ từ đầu,\\huấn luyện bằng các nhãn vừa dự đoán};
+                \draw[arr] (first)--(predict);
+                \draw[arr] (predict)--(second);
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+    \samnoisesource{Mục 3.3. Mixup: \href{https://arxiv.org/abs/1710.09412}{Zhang và cộng sự, 2017}}
+\end{frame}
+
+\begin{frame}[t]{Kết quả với các mức nhiễu nhãn}
+    \small
+    Độ chính xác trên tập kiểm tra sạch (\%), giá trị càng cao càng tốt.\par
+    \medskip
+    \centering
+    \begingroup
+    \renewcommand{\arraystretch}{1.65}
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{@{}p{4.5cm}cccc@{}}
+        \toprule
+        \textbf{Phương pháp}
+        & \makebox[1.7cm][c]{\textbf{Nhiễu 20\%}}
+        & \makebox[1.7cm][c]{\textbf{Nhiễu 40\%}}
+        & \makebox[1.7cm][c]{\textbf{Nhiễu 60\%}}
+        & \makebox[1.7cm][c]{\textbf{Nhiễu 80\%}}\\
+        \midrule
+        SGD & 84,8 & 68,8 & 48,2 & 26,2\\
+        Mixup & 93,0 & 90,0 & 83,8 & 70,2\\
+        Bootstrap + Mixup & 93,3 & 92,0 & 87,6 & 72,0\\
+        \textcolor{sam33blue}{SAM} & \textcolor{sam33blue}{95,1} & \textcolor{sam33blue}{93,4} & \textcolor{sam33blue}{90,5} & \textcolor{sam33blue}{77,9}\\
+        \textcolor{sam33blue}{\textbf{Bootstrap + SAM}} & \textcolor{sam33blue}{\textbf{95,4}} & \textcolor{sam33blue}{\textbf{94,2}} & \textcolor{sam33blue}{\textbf{91,8}} & \textcolor{sam33blue}{\textbf{79,9}}\\
+        \bottomrule
+    \end{tabular}
+    \endgroup
+    \par\medskip
+    \raggedright
+    \begin{alertblock}{\small Nhận xét}
+        \fontsize{9}{11}\selectfont
+        SAM đạt độ chính xác cao hơn SGD và Mixup ở cả bốn mức nhiễu.
+    \end{alertblock}
+    \samnoisesource{Bảng 4, năm phương pháp ở phần dưới bảng}
+\end{frame}
+
+\begin{frame}[t]{SAM khi tỷ lệ nhiễu tăng}
+    \small
+    So sánh các cách huấn luyện trên cùng kiến trúc ResNet-32.
+    \medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.60\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{figures/experiments-3-3/label-noise-accuracy.pdf}
+        \end{column}
+        \begin{column}{0.37\textwidth}
+            \begin{block}{\small Khi 80\% nhãn bị đổi}
+                \fontsize{9}{11}\selectfont
+                \renewcommand{\arraystretch}{1.45}
+                \begin{tabular}{@{}lr@{}}
+                    SGD & 26,2\%\\
+                    Mixup & 70,2\%\\
+                    Bootstrap + Mixup & 72,0\%\\
+                    \textcolor{sam33blue}{\textbf{SAM}} & \textcolor{sam33blue}{\textbf{77,9\%}}\\
+                \end{tabular}\par
+            \end{block}
+            \smallskip
+            \begin{alertblock}{\small Kết quả}
+                \fontsize{9}{11}\selectfont
+                Ở mức nhiễu 80\%, SAM cao hơn SGD \textbf{51,7 điểm phần trăm}.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+    \samnoisesource{Bảng 4, nhóm kết quả ở phần dưới bảng}
+\end{frame}
+
+\begin{frame}[t]{Kết hợp Bootstrap với SAM}
+    \small
+    Bootstrap cải thiện độ chính xác của SAM ở cả bốn mức nhiễu.
+    \medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.60\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{figures/experiments-3-3/bootstrap-sam.pdf}
+        \end{column}
+        \begin{column}{0.37\textwidth}
+            \begin{block}{\small Khi 80\% nhãn bị đổi}
+                \fontsize{9}{11}\selectfont
+                \renewcommand{\arraystretch}{1.45}
+                \begin{tabular}{@{}lr@{}}
+                    SAM & 77,9\%\\
+                    \textcolor{sam33teal}{\textbf{Bootstrap + SAM}} & \textcolor{sam33teal}{\textbf{79,9\%}}\\
+                    MentorMix$^{*}$ & 81,0\%\\
+                \end{tabular}\par
+            \end{block}
+            \smallskip
+            \begin{alertblock}{\small Kết quả}
+                \fontsize{9}{11}\selectfont
+                Ở mức nhiễu 80\%, Bootstrap giúp SAM tăng thêm \textbf{2,0 điểm phần trăm}.
+            \end{alertblock}
+            \smallskip
+            {\fontsize{7}{8.5}\selectfont
+                $^{*}$MentorMix là kết quả tham khảo từ nghiên cứu trước, ở phần trên Bảng 4.\par}
+        \end{column}
+    \end{columns}
+    \samnoisesource{Bảng 4, Mục 3.3}
+\end{frame}
+\endgroup
