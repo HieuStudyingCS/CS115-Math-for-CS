@@ -7,7 +7,7 @@
 \usepackage{graphicx}
 \usepackage{tikz}
 \usepackage{booktabs}
-\definecolor{MyBlue}{RGB}{51,51,178} % màu xanh giống theme Madrid
+\definecolor{MyBlue}{RGB}{51,51,178} 
 \title[CS115 - Toán cho KHMT]{Sharpness-Aware Minimization (SAM)}
 \author[Nhóm 2]{Nhóm 2}
 \institute[UIT]{Trường Đại học Công nghệ Thông tin - ĐHQG TP.HCM}
@@ -17,13 +17,12 @@
 \begin{frame}
     \frametitle{Đo độ nhọn của nghiệm cuối: so sánh SAM với SGD trên CIFAR-100}
 
-    % Đưa mục lớn lên làm tiêu đề phụ nổi bật (không dùng dấu chấm tròn)
     \small
     {\large \bfseries \color{MyBlue} Chuẩn bị thực nghiệm}
     \vspace{0.1cm}
 
     \begin{itemize}
-        \setlength\itemsep{0.08cm} % Giãn dòng cho thoáng slide
+        \setlength\itemsep{0.08cm} 
         \item \textbf{Tập dữ liệu:} CIFAR-100.
         \item \textbf{Bộ tối ưu (Optimizers):} So sánh giữa \textbf{SAM} và \textbf{SGD}.
         \item \textbf{Mô hình huấn luyện:} \textit{ResNet-9}.
@@ -34,7 +33,7 @@
     \vspace{0.1cm}
 
     \begin{itemize}
-        \setlength\itemsep{0.08cm} % Giãn dòng cho thoáng slide
+        \setlength\itemsep{0.08cm} 
         \item \textbf{Độ chênh lệch trung bình($\Delta$):}  độ nhọn trung bình của SAM trừ độ nhọn trung bình của SGD.
         \item \textbf{Thống kê kiểm định ($z$):} Đánh giá độ chênh lệch có ý nghĩa thống kê hay chỉ do ngẫu nhiên ($|z| > 2$: độ tin cậy cao; $|z| \le 2$: nằm trong vùng nhiễu, chưa kết luận).
         \item \textbf{Bán kính ($\rho$):} bán kính vùng lân cận xung quanh trọng số $w$ dùng để đo độ nhọn.
