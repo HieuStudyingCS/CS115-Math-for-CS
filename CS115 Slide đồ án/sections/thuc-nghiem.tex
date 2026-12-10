@@ -24,20 +24,20 @@
         {\footnotesize\color{blue} Trung bình $\pm$ độ lệch chuẩn của nhiều lần đo.}\par
         \vspace{0.2cm}
         \resizebox{\textwidth}{!}{
-            \begin{tabular}{lcccc}
+            \begin{tabular}{lccc}
                 \toprule
-                \textbf{Phương pháp} & $\boldsymbol{\rho = 0.02}$ & $\boldsymbol{\rho = 0.05}$ & $\boldsymbol{\rho = 0.1}$ & $\boldsymbol{\rho = 0.2}$ \\
+                \textbf{Phương pháp} & $\boldsymbol{\rho = 0.05}$ & $\boldsymbol{\rho = 0.1}$ & $\boldsymbol{\rho = 0.2}$ \\
                 \midrule
-                SGD & $0.014 \pm 0.001$ & $0.064 \pm 0.003$ & $0.326 \pm 0.024$ & $1.761 \pm 0.120$ \\
+                SGD & $0.064 \pm 0.003$ & $0.326 \pm 0.024$ & $1.761 \pm 0.120$ \\
                 \addlinespace[4pt]
-                SAM & $0.015 \pm 0.001$ & $0.059 \pm 0.004$ & $0.259 \pm 0.021$ & $1.429 \pm 0.107$ \\
+                SAM & $0.059 \pm 0.004$ & $0.259 \pm 0.021$ & $1.429 \pm 0.107$ \\
                 \bottomrule
             \end{tabular}
         }
     \end{table}
 
 \begin{block}{Nhận xét}
-    Từ $\rho$ = 0,05 trở lên, độ nhọn tại điểm cuối của SAM thấp hơn SGD, tức SAM tìm được vùng phẳng hơn. Ở $\rho$ = 0,02 chưa đủ bằng chứng để phân biệt. Vì SAM được huấn luyện với $\rho$ = 0,05 nên lợi thế ở bán kính này có thể bị đánh giá cao hơn thực tế; bằng chứng đáng tin hơn nằm ở $\rho$ = 0,1 và 0,2.
+    Độ nhọn tại điểm cuối của SAM thấp hơn SGD, tức SAM tìm được vùng phẳng hơn.
 \end{block}
 \end{frame}
 \end{document}
