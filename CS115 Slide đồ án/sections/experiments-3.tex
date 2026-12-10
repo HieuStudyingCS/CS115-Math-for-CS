@@ -1,0 +1,243 @@
+\begingroup
+\definecolor{samsummaryblue}{HTML}{3937C8}
+\definecolor{samsummaryteal}{HTML}{14979D}
+\definecolor{samsummaryred}{HTML}{C00000}
+\newcommand{\samsummaryresultstyle}{%
+    \setbeamercolor{block title}{fg=white,bg=samsummaryred}%
+    \setbeamercolor{block body}{fg=black,bg=samsummaryred!8}%
+    \setbeamercolor{itemize item}{fg=samsummaryred}%
+    \setbeamertemplate{itemize item}[ball]%
+}
+\newcommand{\samsummarysource}[1]{\vfill{\raggedright\fontsize{6}{7}\selectfont\color{black!65}Nguồn: Foret và cộng sự, ICLR 2021, #1. \href{https://arxiv.org/abs/2010.01412}{arXiv:2010.01412}.\par}}
+\AtBeginSection[]{}
+\section{Đánh giá thực nghiệm}
+
+\begin{frame}[t]{Thiết lập thực nghiệm}
+    \small
+    So sánh huấn luyện có và không dùng SAM trên cùng kiến trúc mô hình.
+    \medskip
+    \begingroup
+    \fontsize{9}{11.5}\selectfont
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{@{}p{2.8cm}p{7.0cm}p{3.8cm}@{}}
+        \toprule
+        \textbf{Thí nghiệm} & \textbf{Dữ liệu và mô hình} & \textbf{Khởi tạo}\\
+        \midrule
+        Huấn luyện từ đầu & CIFAR-10/100, WRN-28-10 và PyramidNet & Trọng số ngẫu nhiên\\
+        Huấn luyện từ đầu & ImageNet, ResNet-101 & Trọng số ngẫu nhiên\\
+        Tinh chỉnh & CIFAR-10/100 và ImageNet, EfficientNet-b7/L2 & \raggedright Trọng số đã học\tabularnewline
+        Nhãn nhiễu & CIFAR-10, ResNet-32, 200 epoch & Trọng số ngẫu nhiên\\
+        \bottomrule
+    \end{tabular}\par
+    \endgroup
+    \medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{\small Tiêu chí đánh giá}
+                \fontsize{9}{11.5}\selectfont
+                \textbf{Huấn luyện từ đầu và tinh chỉnh:} tỉ lệ dự đoán sai trên tập kiểm tra (\%), càng thấp càng tốt.\par\smallskip
+                \textbf{Nhãn nhiễu:} độ chính xác trên tập kiểm tra sạch (\%), càng cao càng tốt.
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{\small Thiết bị và công cụ}
+                \fontsize{9}{11.5}\selectfont
+                \textbf{Thư viện:} JAX.\par\smallskip
+                \textbf{CIFAR:} 8 GPU NVIDIA V100.\par\smallskip
+                \textbf{ImageNet và tinh chỉnh:} Google Cloud TPUv3.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \samsummarysource{Mục 3.1--3.3, Phụ lục C.1--C.2}
+\end{frame}
+
+\begin{frame}[t]{Huấn luyện từ đầu trên CIFAR}
+    \small
+    WRN-28-10 và PyramidNet, tăng cường dữ liệu cơ bản, 5 lần chạy độc lập.
+    \medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.56\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{figures/experiments-3/cifar_basic.pdf}\par
+            \smallskip
+            \raggedright
+            {\fontsize{7.5}{9}\selectfont
+            Thanh sai số biểu diễn khoảng tin cậy 95\%. WRN với SAM chạy 200 và 1800 epoch.\par\smallskip
+            SAM cần hai lần lan truyền ngược mỗi bước. SGD được chạy số epoch chuẩn và gấp đôi, báo cáo kết quả tốt hơn.\par}
+        \end{column}
+        \begin{column}{0.41\textwidth}
+            \begin{block}{\small Tỉ lệ lỗi trên PyramidNet (\%)}
+                \centering
+                \fontsize{8.5}{10.5}\selectfont
+                \renewcommand{\arraystretch}{1.4}
+                \setlength{\tabcolsep}{3pt}
+                \begin{tabular}{@{}lcc@{}}
+                    \toprule
+                    Dữ liệu & SGD & SAM\\
+                    \midrule
+                    CIFAR-10 & $4{,}0\pm0{,}1$ & \textcolor{samsummaryblue}{$2{,}7\pm0{,}1$}\\
+                    CIFAR-100 & $19{,}7\pm0{,}3$ & \textcolor{samsummaryblue}{$14{,}6\pm0{,}4$}\\
+                    \bottomrule
+                \end{tabular}\par
+                \raggedright\smallskip
+                {\fontsize{7.5}{9}\selectfont $\pm$: khoảng tin cậy 95\%.\par}
+            \end{block}
+            \begingroup
+            \samsummaryresultstyle
+            \begin{block}{\small Kết quả}
+                \begin{itemize}
+                    \fontsize{8.5}{10.5}\selectfont
+                    \setlength{\itemsep}{2pt}
+                    \setlength{\parskip}{0pt}
+                    \item Với PyramidNet, SAM giảm lỗi \textbf{1,3 điểm phần trăm} trên CIFAR-10.
+                    \item Trên CIFAR-100, mức giảm là \textbf{5,1 điểm phần trăm}.
+                \end{itemize}
+            \end{block}
+            \endgroup
+        \end{column}
+    \end{columns}
+    \samsummarysource{Mục 3.1, Bảng 1, các cấu hình Basic}
+\end{frame}
+
+\begin{frame}[t]{Huấn luyện từ đầu trên ImageNet}
+    \small
+    ResNet-101, batch 4096, $\rho=0{,}05$, trung bình 5 lần chạy độc lập.
+    \medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.56\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,height=4.8cm,keepaspectratio]{figures/experiments-3/imagenet_resnet101.pdf}\par
+            \smallskip
+            \raggedright
+            {\fontsize{7.5}{9}\selectfont
+                Mỗi mốc epoch tương ứng với một lần huấn luyện riêng.\par}
+        \end{column}
+        \begin{column}{0.41\textwidth}
+            \begin{block}{\small Tỉ lệ lỗi top-1 (\%)}
+                \centering
+                \fontsize{9}{11}\selectfont
+                \renewcommand{\arraystretch}{1.25}
+                \setlength{\tabcolsep}{5pt}
+                \begin{tabular}{@{}ccc@{}}
+                    \toprule
+                    Epoch & Không SAM & SAM\\
+                    \midrule
+                    100 & $21{,}2$ & \textcolor{samsummaryblue}{$20{,}2$}\\
+                    200 & $20{,}9$ & \textcolor{samsummaryblue}{$19{,}4$}\\
+                    400 & $22{,}3$ & \textcolor{samsummaryblue}{$19{,}0$}\\
+                    \bottomrule
+                \end{tabular}\par
+            \end{block}
+            \begingroup
+            \samsummaryresultstyle
+            \begin{block}{\small Kết quả}
+                \begin{itemize}
+                    \fontsize{8.5}{10.5}\selectfont
+                    \setlength{\itemsep}{2pt}
+                    \setlength{\parskip}{0pt}
+                    \item Ở 400 epoch, SAM giảm lỗi \textbf{3,3 điểm phần trăm} so với không dùng SAM.
+                    \item Từ 200 lên 400 epoch, lỗi giảm khi dùng SAM và tăng khi không dùng SAM.
+                \end{itemize}
+            \end{block}
+            \endgroup
+        \end{column}
+    \end{columns}
+    \samsummarysource{Mục 3.1, Bảng 2, ResNet-101, top-1}
+\end{frame}
+
+\begin{frame}[t]{Tinh chỉnh mô hình (fine-tuning)}
+    \small
+    So sánh có và không có SAM trên cùng tập dữ liệu đích.
+    \medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,height=4.2cm,keepaspectratio]{figures/experiments-3/finetuning.pdf}\par
+            \begingroup
+            \samsummaryresultstyle
+            \begin{block}{\small Kết quả}
+                \begin{itemize}
+                    \fontsize{8.5}{10.5}\selectfont
+                    \setlength{\itemsep}{2pt}
+                    \setlength{\parskip}{0pt}
+                    \item Trên cả ba tập dữ liệu, hai mô hình đều có lỗi trung bình thấp hơn khi dùng SAM.
+                \end{itemize}
+            \end{block}
+            \endgroup
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Tỉ lệ lỗi top-1 (\%)}
+                \centering
+                \fontsize{8}{10}\selectfont
+                \renewcommand{\arraystretch}{1.12}
+                \setlength{\tabcolsep}{3pt}
+                \begin{tabular}{@{}lcc@{}}
+                    \toprule
+                    Dữ liệu đích & Không SAM & SAM\\
+                    \midrule
+                    \multicolumn{3}{l}{\textbf{EfficientNet-b7}}\\[2pt]
+                    CIFAR-10 & $0{,}95\pm0{,}03$ & \textcolor{samsummaryblue}{$0{,}88\pm0{,}02$}\\
+                    CIFAR-100 & $7{,}68\pm0{,}06$ & \textcolor{samsummaryblue}{$7{,}44\pm0{,}06$}\\
+                    ImageNet & $15{,}30^{*}$ & \textcolor{samsummaryblue}{$15{,}14\pm0{,}03$}\\
+                    \addlinespace[3pt]
+                    \multicolumn{3}{l}{\textbf{EfficientNet-L2}}\\[2pt]
+                    CIFAR-10 & $0{,}34\pm0{,}02$ & \textcolor{samsummaryblue}{$0{,}30\pm0{,}01$}\\
+                    CIFAR-100 & $4{,}07\pm0{,}08$ & \textcolor{samsummaryblue}{$3{,}92\pm0{,}06$}\\
+                    ImageNet & $11{,}80^{*}$ & \textcolor{samsummaryblue}{$11{,}39\pm0{,}02$}\\
+                    \bottomrule
+                \end{tabular}\par
+                \smallskip\raggedright
+                {\fontsize{7}{8.5}\selectfont
+                    $\pm$: khoảng tin cậy 95\%. $^{*}$: không báo cáo khoảng tin cậy.\par}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \samsummarysource{Mục 3.2, Bảng 3, ba tập dữ liệu đích}
+\end{frame}
+
+\begin{frame}[t]{Kết quả khi nhãn bị nhiễu}
+    \small
+    ResNet-32 trên CIFAR-10, huấn luyện 200 epoch, đánh giá trên tập kiểm tra có nhãn đúng.
+    \medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.58\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,height=4.8cm,keepaspectratio]{figures/experiments-3/label-noise-combined.pdf}\par
+            \smallskip\raggedright
+            {\fontsize{7.5}{9}\selectfont
+                Bootstrap: mô hình đầu dự đoán lại nhãn, mô hình mới học từ đầu bằng các nhãn này.\par}
+        \end{column}
+        \begin{column}{0.39\textwidth}
+            \begin{block}{\small Khi 80\% nhãn bị đổi}
+                \centering
+                \fontsize{8.5}{10.5}\selectfont
+                \renewcommand{\arraystretch}{1.2}
+                \setlength{\tabcolsep}{3pt}
+                \begin{tabular}{@{}lr@{}}
+                    \toprule
+                    SGD & 26,2\%\\
+                    Mixup & 70,2\%\\
+                    Bootstrap + Mixup & 72,0\%\\
+                    \textcolor{samsummaryblue}{\textbf{SAM}} & \textcolor{samsummaryblue}{\textbf{77,9\%}}\\
+                    \textcolor{samsummaryteal}{\textbf{Bootstrap + SAM}} & \textcolor{samsummaryteal}{\textbf{79,9\%}}\\
+                    \bottomrule
+                \end{tabular}\par
+            \end{block}
+            \begingroup
+            \samsummaryresultstyle
+            \begin{block}{\small Kết quả}
+                \begin{itemize}
+                    \fontsize{8.5}{10.5}\selectfont
+                    \setlength{\itemsep}{2pt}
+                    \setlength{\parskip}{0pt}
+                    \item SAM cao hơn SGD \textbf{51,7 điểm phần trăm}.
+                    \item Kết hợp Bootstrap giúp SAM tăng thêm \textbf{2,0 điểm phần trăm}.
+                \end{itemize}
+            \end{block}
+            \endgroup
+        \end{column}
+    \end{columns}
+    \samsummarysource{Mục 3.3, Bảng 4, năm phương pháp ở phần dưới bảng}
+\end{frame}
+\endgroup
