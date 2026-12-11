@@ -188,6 +188,52 @@
     \end{columns}
 \end{frame}
 
+\begin{frame}{Công cụ toán học: Định lý phổ (Spectral Theorem)}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.50\textwidth}
+            \footnotesize
+            \begin{block}{Định lý phổ}
+                Vì ma trận Hessian $H$ có các phần tử thực và đối xứng
+                ($H=H^T$), ta luôn phân rã được:
+                \[
+                    H=Q\Lambda Q^T.
+                \]
+                $\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_d)$ chứa các
+                \textbf{trị riêng thực} ($\lambda_i\in\mathbb R$), còn
+                $Q=[q_1,\dots,q_d]$ là ma trận trực giao
+                ($Q^TQ=I$) gồm các vector riêng vuông góc từng đôi một.
+            \end{block}
+
+            \begin{enumerate}
+                \item \textbf{Trị riêng thực ($\lambda_i\in\mathbb R$):}
+                    Cho phép so sánh trực tiếp độ dốc bề mặt theo từng hướng.
+                \pause
+                \item \textbf{Xoay trục chính ($Q$):}
+                    Chuyển hệ tọa độ gốc sang các trục đối xứng độc lập.
+                \pause
+                \item \textbf{Bảo toàn độ dài:}
+                    Phép đổi trục $z=Q^T\boldsymbol{\epsilon}$ chỉ xoay hướng,
+                    giữ nguyên độ dài
+                    $\|z\|_2=\|\boldsymbol{\epsilon}\|_2$.
+            \end{enumerate}
+        \end{column}
+        \begin{column}{0.43\textwidth}
+            \centering
+            \includegraphics[
+                width=1.05\linewidth,
+                height=0.55\textheight,
+                keepaspectratio
+            ]{figures/lens-of-sam/spectral_theorem.png}
+
+            \vspace{0.08cm}
+            \scriptsize
+            \textit{Minh họa $H=Q\Lambda Q^T$: vector riêng trực giao
+            (mũi tên xanh) là hai trục chính vuông góc của elip; độ kéo giãn
+            tỷ lệ với $\lambda_1=3,\lambda_2=1$.}
+        \end{column}
+    \end{columns}
+\end{frame}
+
 \begin{frame}{Hessian Spectrum: Chứng minh vai trò của trị riêng}
     \scriptsize
     \setlength{\abovedisplayskip}{2pt}
